@@ -206,6 +206,24 @@
           "f": 2,
           "src": "mx0q6vhsdu8z41"
         }
+      ],
+      "janta": [
+        {
+          "n": "Pizza napolitana (1/2 pizza)",
+          "k": 450,
+          "p": 18,
+          "c": 58,
+          "f": 15,
+          "src": "joao-mx0wwqquwbyr7p"
+        },
+        {
+          "n": "Crosta/borda de pizza (1/2 porção)",
+          "k": 120,
+          "p": 4,
+          "c": 22,
+          "f": 2,
+          "src": "joao-mx0wwqquwbyr7p"
+        }
       ]
     }
   },
@@ -347,6 +365,11 @@
       "d": "2026-11-28",
       "slot": "lt",
       "k": 35
+    },
+    "joao-mx0wwqquwbyr7p": {
+      "d": "2026-11-28",
+      "slot": "janta",
+      "k": 570
     }
   },
   "totais": {
@@ -363,10 +386,10 @@
       "f": 62
     },
     "2026-11-28": {
-      "k": 1013,
-      "p": 69,
-      "c": 120,
-      "f": 28
+      "k": 1583,
+      "p": 91,
+      "c": 200,
+      "f": 45
     }
   }
 }
