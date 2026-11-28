@@ -239,9 +239,57 @@
         ]
       ],
       "recebido": "2026-11-28T12:33"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx0wu8hljoz9b0",
+      "d": "2026-11-28",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-11-28T21:16"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx0wubz9kk9uut",
+      "d": "2026-11-28",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-11-28T21:16"
+    },
+    {
+      "t": "dieta",
+      "id": "mx0wuvfor9q17y",
+      "d": "2026-11-28",
+      "ts": "2026-11-28T18:16",
+      "texto": "Almoço foram 220 g de frango com 220 g de arroz ainda no café da manhã eu tomei meia xícara de café com leite",
+      "recebido": "2026-11-28T21:16"
+    },
+    {
+      "t": "dieta",
+      "id": "mx0wv9l0s9zca7",
+      "d": "2026-11-28",
+      "ts": "2026-11-28T18:17",
+      "texto": "À tarde eu comi 3/4 de um Alfajor chamado Juana Lá Loca",
+      "recebido": "2026-11-28T21:17"
+    },
+    {
+      "t": "dieta",
+      "id": "mx0wwqquwbyr7p",
+      "d": "2026-11-28",
+      "ts": "2026-11-28T18:18",
+      "texto": "Pode inserir como janta meia crosta e meia pizza napolitana",
+      "recebido": "2026-11-28T21:18"
     }
   ],
-  "ultimoId": "PxCp9jHcxxbJ",
+  "ultimoId": "R5guY7pSRAT5",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
