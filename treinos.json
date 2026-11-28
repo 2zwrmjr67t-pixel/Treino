@@ -203,9 +203,45 @@
       "c": 69,
       "f": 6,
       "recebido": "2026-11-27T21:54"
+    },
+    {
+      "t": "treino",
+      "id": "mx0e6354bv520h",
+      "d": "2026-11-28",
+      "dia": "Costas",
+      "ini": "08:37",
+      "dur": 57.0,
+      "ex": [
+        [
+          "Puxada articulada pegada aberta (anilhas",
+          100.0,
+          1
+        ],
+        [
+          "Remada articulada com apoio peitoral (an",
+          80.0,
+          0
+        ],
+        [
+          "Remada polia baixa pegada neutra",
+          60.0,
+          0
+        ],
+        [
+          "Rosca direta barra EZ",
+          34.0,
+          0
+        ],
+        [
+          "Rosca martelo simultânea",
+          null,
+          0
+        ]
+      ],
+      "recebido": "2026-11-28T12:33"
     }
   ],
-  "ultimoId": "7bVmEH4fYoXh",
+  "ultimoId": "PxCp9jHcxxbJ",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
