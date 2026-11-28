@@ -82,6 +82,130 @@
           "f": 0,
           "src": "mwzgbqf69ar28c"
         }
+      ],
+      "janta": [
+        {
+          "n": "Pizza carne de panela (1 pedaço)",
+          "k": 290,
+          "p": 14,
+          "c": 30,
+          "f": 12,
+          "src": "mx0b3kw0us70o2"
+        },
+        {
+          "n": "Pizza pepperoni (1 pedaço pequeno)",
+          "k": 200,
+          "p": 9,
+          "c": 21,
+          "f": 9,
+          "src": "mx0b3kw0us70o2"
+        },
+        {
+          "n": "Pizza doce chocolate branco (1 fatia)",
+          "k": 330,
+          "p": 6,
+          "c": 45,
+          "f": 14,
+          "src": "mx0b3kw0us70o2"
+        },
+        {
+          "n": "Sorvete (1 bola, ~60 g)",
+          "k": 120,
+          "p": 2,
+          "c": 14,
+          "f": 6,
+          "src": "mx0b3kw0us70o2"
+        },
+        {
+          "n": "Calda de frutas vermelhas (~20 g)",
+          "k": 50,
+          "p": 0,
+          "c": 12,
+          "f": 0,
+          "src": "mx0b3kw0us70o2"
+        }
+      ]
+    },
+    "2026-11-28": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, whey 1 scoop, psyllium 1 scoop pequeno, banana)",
+          "k": 269,
+          "p": 25,
+          "c": 40,
+          "f": 2,
+          "src": "mx0b5ly4kwcafv"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Pão caseiro de milho (2 fatias, ~80 g)",
+          "k": 230,
+          "p": 6,
+          "c": 44,
+          "f": 3,
+          "src": "mx0q6c342b31ck"
+        },
+        {
+          "n": "Nata (pouco, ~10 g)",
+          "k": 45,
+          "p": 0,
+          "c": 0,
+          "f": 5,
+          "src": "mx0q6c342b31ck"
+        },
+        {
+          "n": "Presunto (1 fatia)",
+          "k": 16,
+          "p": 2,
+          "c": 0,
+          "f": 1,
+          "src": "mx0q6c342b31ck"
+        },
+        {
+          "n": "Queijo (1 fatia)",
+          "k": 70,
+          "p": 5,
+          "c": 0,
+          "f": 5,
+          "src": "mx0q6c342b31ck"
+        },
+        {
+          "n": "Café com leite (~60 ml)",
+          "k": 30,
+          "p": 2,
+          "c": 3,
+          "f": 1,
+          "src": "mx0q6c342b31ck"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "mx0q6c342b31ck"
+        },
+        {
+          "n": "Coxa e sobrecoxa desossada sem pele (100 g)",
+          "k": 190,
+          "p": 26,
+          "c": 0,
+          "f": 9,
+          "src": "mx0q6c342b31ck"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Alfajor clássico negro (~8 g)",
+          "k": 35,
+          "p": 0,
+          "c": 5,
+          "f": 2,
+          "src": "mx0q6vhsdu8z41"
+        }
       ]
     }
   },
@@ -180,6 +304,9 @@
     },
     "2026-11-27": {
       "musc": "Superiores B · Costas"
+    },
+    "2026-11-28": {
+      "cardio": "Zona 2 — Opcional"
     }
   },
   "exames": [],
@@ -200,6 +327,26 @@
       "d": "2026-11-27",
       "slot": "lt",
       "k": 168
+    },
+    "mx0b3kw0us70o2": {
+      "d": "2026-11-27",
+      "slot": "janta",
+      "k": 990
+    },
+    "mx0b5ly4kwcafv": {
+      "d": "2026-11-28",
+      "slot": "cafe",
+      "k": 269
+    },
+    "mx0q6c342b31ck": {
+      "d": "2026-11-28",
+      "slot": "lm",
+      "k": 709
+    },
+    "mx0q6vhsdu8z41": {
+      "d": "2026-11-28",
+      "slot": "lt",
+      "k": 35
     }
   },
   "totais": {
@@ -210,10 +357,16 @@
       "f": 2
     },
     "2026-11-27": {
-      "k": 1034,
-      "p": 79,
-      "c": 134,
-      "f": 21
+      "k": 2024,
+      "p": 110,
+      "c": 256,
+      "f": 62
+    },
+    "2026-11-28": {
+      "k": 1013,
+      "p": 69,
+      "c": 120,
+      "f": 28
     }
   }
 }

@@ -2609,6 +2609,80 @@
           "f": 0
         }
       ]
+    },
+    "2026-11-28": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mx0wu8hljoz9b0"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mx0wubz9kk9uut"
+        },
+        {
+          "n": "Café com leite (1/2 xícara, ~80 ml)",
+          "k": 50,
+          "p": 2,
+          "c": 4,
+          "f": 2,
+          "src": "mx0wuvfor9q17y"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 350,
+          "p": 70,
+          "c": 0,
+          "f": 6,
+          "src": "mx0wuvfor9q17y"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 0,
+          "src": "mx0wuvfor9q17y"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Alfajor Juana La Loca (3/4 un., ~52 g)",
+          "k": 230,
+          "p": 3,
+          "c": 32,
+          "f": 10,
+          "src": "mx0wv9l0s9zca7"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Pizza napolitana (1/2 pizza)",
+          "k": 450,
+          "p": 18,
+          "c": 58,
+          "f": 15,
+          "src": "mx0wwqquwbyr7p"
+        },
+        {
+          "n": "Crosta/borda de pizza (1/2 porção)",
+          "k": 120,
+          "p": 4,
+          "c": 22,
+          "f": 2,
+          "src": "mx0wwqquwbyr7p"
+        }
+      ]
     }
   },
   "dobras": [
@@ -3126,6 +3200,12 @@
       "p": 236,
       "c": 387,
       "f": 155
+    },
+    "2026-11-28": {
+      "k": 2006,
+      "p": 143,
+      "c": 242,
+      "f": 46
     }
   },
   "avaliacoesProf": [
@@ -3267,6 +3347,9 @@
     "2026-11-27": {
       "musc": "Posterior",
       "cardio": "Capacidade (rumo aos 60s)"
+    },
+    "2026-11-28": {
+      "musc": "Costas"
     }
   },
   "exames": [
@@ -3312,6 +3395,31 @@
       "d": "2026-11-27",
       "slot": "lt",
       "k": 683
+    },
+    "mx0wu8hljoz9b0": {
+      "d": "2026-11-28",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mx0wubz9kk9uut": {
+      "d": "2026-11-28",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mx0wuvfor9q17y": {
+      "d": "2026-11-28",
+      "slot": "cafe",
+      "k": 682
+    },
+    "mx0wv9l0s9zca7": {
+      "d": "2026-11-28",
+      "slot": "lt",
+      "k": 230
+    },
+    "mx0wwqquwbyr7p": {
+      "d": "2026-11-28",
+      "slot": "janta",
+      "k": 570
     }
   }
 }
