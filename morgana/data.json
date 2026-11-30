@@ -225,6 +225,116 @@
           "src": "joao-mx0wwqquwbyr7p"
         }
       ]
+    },
+    "2026-11-29": {
+      "cafe": [
+        {
+          "n": "Cacetinho",
+          "k": 150,
+          "p": 4,
+          "c": 29,
+          "f": 2,
+          "src": "mx370k53yoae5n"
+        },
+        {
+          "n": "Presunto (1 fatia)",
+          "k": 16,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mx370k53yoae5n"
+        },
+        {
+          "n": "Queijo (1 fatia)",
+          "k": 60,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mx370k53yoae5n"
+        },
+        {
+          "n": "Café com leite",
+          "k": 65,
+          "p": 3,
+          "c": 5,
+          "f": 4,
+          "src": "mx370k53yoae5n"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Carne bovina assada (200 g)",
+          "k": 520,
+          "p": 52,
+          "c": 0,
+          "f": 34,
+          "src": "mx370k53yoae5n"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Sorvete Eskibon (4 quadradinhos ~40 g)",
+          "k": 120,
+          "p": 1,
+          "c": 11,
+          "f": 8,
+          "src": "mx370k53yoae5n"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Carne bovina (40 g)",
+          "k": 104,
+          "p": 10,
+          "c": 0,
+          "f": 7,
+          "src": "mx370k53yoae5n"
+        }
+      ]
+    },
+    "2026-11-30": {
+      "cafe": [
+        {
+          "n": "Pão integral (1 fatia)",
+          "k": 60,
+          "p": 3,
+          "c": 10,
+          "f": 1,
+          "src": "mx37168y9dk19l"
+        },
+        {
+          "n": "Presunto (1 fatia)",
+          "k": 16,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mx37168y9dk19l"
+        },
+        {
+          "n": "Queijo (1 fatia)",
+          "k": 60,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mx37168y9dk19l"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mx37168y9dk19l"
+        },
+        {
+          "n": "Morango (2 un)",
+          "k": 8,
+          "p": 0,
+          "c": 2,
+          "f": 0,
+          "src": "mx37168y9dk19l"
+        }
+      ]
     }
   },
   "health": {
@@ -370,6 +480,16 @@
       "d": "2026-11-28",
       "slot": "janta",
       "k": 570
+    },
+    "mx370k53yoae5n": {
+      "d": "2026-11-29",
+      "slot": "cafe",
+      "k": 1035
+    },
+    "mx37168y9dk19l": {
+      "d": "2026-11-30",
+      "slot": "cafe",
+      "k": 146
     }
   },
   "totais": {
@@ -390,6 +510,18 @@
       "p": 91,
       "c": 200,
       "f": 45
+    },
+    "2026-11-30": {
+      "k": 146,
+      "p": 10,
+      "c": 12,
+      "f": 7
+    },
+    "2026-11-29": {
+      "k": 1035,
+      "p": 77,
+      "c": 45,
+      "f": 61
     }
   }
 }

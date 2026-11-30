@@ -2683,6 +2683,104 @@
           "src": "mx0wwqquwbyr7p"
         }
       ]
+    },
+    "2026-11-29": {
+      "cafe": [
+        {
+          "n": "Cacetinho + presunto 2 fatias + queijo 1 fatia",
+          "k": 242,
+          "p": 14,
+          "c": 30,
+          "f": 7,
+          "src": "chat-joao-2026-11-29"
+        },
+        {
+          "n": "Mini pastel de carne frito (3 un)",
+          "k": 270,
+          "p": 9,
+          "c": 24,
+          "f": 16,
+          "src": "chat-joao-2026-11-29"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Entrecôte assado (400 g)",
+          "k": 1100,
+          "p": 104,
+          "c": 0,
+          "f": 74,
+          "src": "chat-joao-2026-11-29"
+        },
+        {
+          "n": "Pão de alho Santa Massa (1 un)",
+          "k": 190,
+          "p": 4,
+          "c": 22,
+          "f": 10,
+          "src": "chat-joao-2026-11-29"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Chocolate pequeno tipo Snickers (2 un)",
+          "k": 190,
+          "p": 3,
+          "c": 24,
+          "f": 10,
+          "src": "chat-joao-2026-11-29"
+        },
+        {
+          "n": "Eskibon (4 quadradinhos ~40 g)",
+          "k": 120,
+          "p": 1,
+          "c": 11,
+          "f": 8,
+          "src": "chat-joao-2026-11-29"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Carne bovina assada (170 g)",
+          "k": 425,
+          "p": 46,
+          "c": 0,
+          "f": 26,
+          "src": "chat-joao-2026-11-29"
+        },
+        {
+          "n": "Frango (30 g)",
+          "k": 50,
+          "p": 9,
+          "c": 0,
+          "f": 1,
+          "src": "chat-joao-2026-11-29"
+        },
+        {
+          "n": "Arroz branco (150 g)",
+          "k": 192,
+          "p": 4,
+          "c": 42,
+          "f": 0,
+          "src": "chat-joao-2026-11-29"
+        },
+        {
+          "n": "Feijão (~80 g)",
+          "k": 61,
+          "p": 4,
+          "c": 11,
+          "f": 0,
+          "src": "chat-joao-2026-11-29"
+        },
+        {
+          "n": "Batata frita (~60 g)",
+          "k": 180,
+          "p": 2,
+          "c": 22,
+          "f": 9,
+          "src": "chat-joao-2026-11-29"
+        }
+      ]
     }
   },
   "dobras": [
@@ -3206,6 +3304,12 @@
       "p": 143,
       "c": 242,
       "f": 46
+    },
+    "2026-11-29": {
+      "k": 3020,
+      "p": 200,
+      "c": 186,
+      "f": 161
     }
   },
   "avaliacoesProf": [
@@ -3420,6 +3524,11 @@
       "d": "2026-11-28",
       "slot": "janta",
       "k": 570
+    },
+    "chat-joao-2026-11-29": {
+      "d": "2026-11-29",
+      "slot": "cafe",
+      "k": 3020
     }
   }
 }
