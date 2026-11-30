@@ -334,6 +334,66 @@
           "f": 0,
           "src": "mx37168y9dk19l"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "mx3gtebb79htfe"
+        },
+        {
+          "n": "Sobrecoxa de frango sem pele (100 g)",
+          "k": 215,
+          "p": 26,
+          "c": 0,
+          "f": 12,
+          "src": "mx3gtebb79htfe"
+        },
+        {
+          "n": "Sorvete Creto brownie trufado 0% açúcar (120 g)",
+          "k": 200,
+          "p": 4,
+          "c": 26,
+          "f": 9,
+          "src": "mx3gtebb79htfe"
+        },
+        {
+          "n": "Café preto (80 ml)",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mx3gtebb79htfe"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Água de coco (200 ml)",
+          "k": 44,
+          "p": 0,
+          "c": 10,
+          "f": 0,
+          "src": "mx3tuzhpahk3x0"
+        },
+        {
+          "n": "Whey (1 scoop)",
+          "k": 120,
+          "p": 24,
+          "c": 3,
+          "f": 2,
+          "src": "mx3tuzhpahk3x0"
+        },
+        {
+          "n": "Psyllium (~5 g)",
+          "k": 15,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "mx3tuzhpahk3x0"
+        }
       ]
     }
   },
@@ -435,6 +495,9 @@
     },
     "2026-11-28": {
       "cardio": "Zona 2 — Opcional"
+    },
+    "2026-11-30": {
+      "musc": "Inferiores A"
     }
   },
   "exames": [],
@@ -490,6 +553,16 @@
       "d": "2026-11-30",
       "slot": "cafe",
       "k": 146
+    },
+    "mx3gtebb79htfe": {
+      "d": "2026-11-30",
+      "slot": "almoco",
+      "k": 545
+    },
+    "mx3tuzhpahk3x0": {
+      "d": "2026-11-30",
+      "slot": "lt",
+      "k": 179
     }
   },
   "totais": {
@@ -512,10 +585,10 @@
       "f": 45
     },
     "2026-11-30": {
-      "k": 146,
-      "p": 10,
-      "c": 12,
-      "f": 7
+      "k": 870,
+      "p": 67,
+      "c": 83,
+      "f": 30
     },
     "2026-11-29": {
       "k": 1035,

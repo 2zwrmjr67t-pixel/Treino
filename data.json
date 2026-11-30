@@ -2781,6 +2781,52 @@
           "src": "chat-joao-2026-11-29"
         }
       ]
+    },
+    "2026-11-30": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mx3gqquhrnwdyr"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mx3gqromu0y3w6"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 350,
+          "p": 70,
+          "c": 0,
+          "f": 6,
+          "src": "mx3gqmuxiou84k"
+        },
+        {
+          "n": "Arroz branco (220 g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 0,
+          "src": "mx3gqmuxiou84k"
+        },
+        {
+          "n": "Açaí 420 g (com banana, ~6 morangos e mirtilo)",
+          "k": 485,
+          "p": 5,
+          "c": 95,
+          "f": 12,
+          "src": "mx3gqmuxiou84k"
+        }
+      ]
     }
   },
   "dobras": [
@@ -3310,6 +3356,12 @@
       "p": 200,
       "c": 186,
       "f": 161
+    },
+    "2026-11-30": {
+      "k": 1758,
+      "p": 125,
+      "c": 238,
+      "f": 31
     }
   },
   "avaliacoesProf": [
@@ -3454,6 +3506,9 @@
     },
     "2026-11-28": {
       "musc": "Costas"
+    },
+    "2026-11-30": {
+      "musc": "Peito"
     }
   },
   "exames": [
@@ -3529,6 +3584,21 @@
       "d": "2026-11-29",
       "slot": "cafe",
       "k": 3020
+    },
+    "mx3gqquhrnwdyr": {
+      "d": "2026-11-30",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mx3gqromu0y3w6": {
+      "d": "2026-11-30",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mx3gqmuxiou84k": {
+      "d": "2026-11-30",
+      "slot": "almoco",
+      "k": 1117
     }
   }
 }
