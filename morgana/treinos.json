@@ -147,9 +147,25 @@
       "ts": "2026-11-28T15:10",
       "texto": "Ai eu também comi mais ou menos umas 8 g de Alfajor clássico negro de chocolate preto",
       "recebido": "2026-11-28T18:10"
+    },
+    {
+      "t": "dieta",
+      "id": "mx370k53yoae5n",
+      "d": "2026-11-30",
+      "ts": "2026-11-30T08:36",
+      "texto": "Ontem pela manhã eu tomei café com um cacetinho, uma fatia de presunto e queijo e um café com leite ou o almoço foi por volta de 1h30 2h00 da tarde e foi prolongado porque foram vários pedacinhos de carne durante o dia então leve em consideração que eu comi aí umas 200 g de carne, uns quatro quadradinhos de sorvete de mais ou menos cada um com 10 g e janta eu comi 40 g de carne",
+      "recebido": "2026-11-30T11:36"
+    },
+    {
+      "t": "dieta",
+      "id": "mx37168y9dk19l",
+      "d": "2026-11-30",
+      "ts": "2026-11-30T08:37",
+      "texto": "Hoje meu café da manhã já é uma fatia de pão com presunto e queijo café preto um integral e dois morangos",
+      "recebido": "2026-11-30T11:37"
     }
   ],
-  "ultimoId": "aXo7MQljkZZG",
+  "ultimoId": "9rAttfPY1a9X",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
