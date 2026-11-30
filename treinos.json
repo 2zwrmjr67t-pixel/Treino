@@ -287,9 +287,77 @@
       "ts": "2026-11-28T18:18",
       "texto": "Pode inserir como janta meia crosta e meia pizza napolitana",
       "recebido": "2026-11-28T21:18"
+    },
+    {
+      "t": "dieta",
+      "id": "mx3gqmuxiou84k",
+      "d": "2026-11-30",
+      "ts": "2026-11-30T13:09",
+      "texto": "Almoço composto por 220 g de frango 220 g de arroz e uma um pós almoço ali pode chamar de sobremesa 420 g de açaí na verdade dentro desses 420 g eu tenho em torno de seis morangos picados uma banana e um pouco de Mirtilo junto",
+      "recebido": "2026-11-30T16:09"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx3gqquhrnwdyr",
+      "d": "2026-11-30",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-11-30T16:09"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx3gqromu0y3w6",
+      "d": "2026-11-30",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-11-30T16:09"
+    },
+    {
+      "t": "treino",
+      "id": "mx3qppqtmmig2k",
+      "d": "2026-11-30",
+      "dia": "Peito",
+      "ini": "17:21",
+      "dur": 26.0,
+      "ex": [
+        [
+          "Supino inclinado articulado (anilhas)",
+          40.0,
+          1
+        ],
+        [
+          "Supino reto articulado deitado (anilhas)",
+          40.0,
+          1
+        ],
+        [
+          "Crossover cabo alto",
+          15.0,
+          1
+        ],
+        [
+          "Tríceps corda no cabo",
+          25.0,
+          1
+        ],
+        [
+          "Tríceps pushdown barra V",
+          40.0,
+          1
+        ]
+      ],
+      "recebido": "2026-11-30T20:48"
     }
   ],
-  "ultimoId": "R5guY7pSRAT5",
+  "ultimoId": "tN7gDTQayOqC",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

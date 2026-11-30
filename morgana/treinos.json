@@ -163,9 +163,61 @@
       "ts": "2026-11-30T08:37",
       "texto": "Hoje meu café da manhã já é uma fatia de pão com presunto e queijo café preto um integral e dois morangos",
       "recebido": "2026-11-30T11:37"
+    },
+    {
+      "t": "dieta",
+      "id": "mx3gtebb79htfe",
+      "d": "2026-11-30",
+      "ts": "2026-11-30T13:11",
+      "texto": "Meu almoço foi 100 g de arroz branco e 100 g de frango sobrecoxa desossado sem pele após o almoço eu comi 120 g de sorvete sem açúcar a marca do sorvete é da creto sorvetes é um brownie trufado 00 adição de açúcar contém açúcar próprios dos ingredientes este não é um alimento baixo ou reduzido em valor energético e mais 80 ml de café preto sem açúcar",
+      "recebido": "2026-11-30T16:11"
+    },
+    {
+      "t": "treino",
+      "id": "mx3qqxrqtqqsvx",
+      "d": "2026-11-30",
+      "dia": "Inferiores A",
+      "ini": "17:18",
+      "dur": 31.0,
+      "ex": [
+        [
+          "Hip thrust (barra ou máquina)",
+          30.0,
+          1
+        ],
+        [
+          "Stiff com halteres",
+          12.0,
+          1
+        ],
+        [
+          "Cadeira flexora",
+          35.0,
+          1
+        ],
+        [
+          "Abdução de quadril na máquina",
+          55.0,
+          1
+        ],
+        [
+          "Dead bug",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-11-30T20:49"
+    },
+    {
+      "t": "dieta",
+      "id": "mx3tuzhpahk3x0",
+      "d": "2026-11-30",
+      "ts": "2026-11-30T19:16",
+      "texto": "À tarde eu tomei um nhe com água de coco e um esculpi normal de way e pilho pequeno de piscina",
+      "recebido": "2026-11-30T22:16"
     }
   ],
-  "ultimoId": "9rAttfPY1a9X",
+  "ultimoId": "chrZ1MQMg9Bk",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
