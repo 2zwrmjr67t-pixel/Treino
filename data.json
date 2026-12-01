@@ -2865,6 +2865,110 @@
           "src": "chat-joao-2026-11-30-sobremesa"
         }
       ]
+    },
+    "2026-12-01": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mx4jjdhac3oqyw"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mx4jjey79v3via"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mx4jjgzgi5djom"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Carne assada (~180 g)",
+          "k": 434,
+          "p": 58,
+          "c": 0,
+          "f": 22,
+          "src": "mx581rwym87fjy"
+        },
+        {
+          "n": "Mini batatas assadas (3 un, ~105 g)",
+          "k": 90,
+          "p": 2,
+          "c": 20,
+          "f": 0,
+          "src": "mx581rwym87fjy"
+        },
+        {
+          "n": "Pão de alho (1/2 un)",
+          "k": 120,
+          "p": 3,
+          "c": 15,
+          "f": 6,
+          "src": "mx581rwym87fjy"
+        },
+        {
+          "n": "Açaí Cremolatto 420 g c/ banana e morango (sobremesa)",
+          "k": 485,
+          "p": 5,
+          "c": 95,
+          "f": 12,
+          "src": "mx581rwym87fjy"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Leite integral (200 ml)",
+          "k": 124,
+          "p": 6,
+          "c": 9,
+          "f": 7,
+          "src": "mx581rwym87fjy"
+        },
+        {
+          "n": "Whey (1 scoop)",
+          "k": 120,
+          "p": 24,
+          "c": 3,
+          "f": 2,
+          "src": "mx581rwym87fjy"
+        },
+        {
+          "n": "Aveia (2 scoops, 60 g)",
+          "k": 236,
+          "p": 8,
+          "c": 40,
+          "f": 5,
+          "src": "mx581rwym87fjy"
+        },
+        {
+          "n": "Banana (1 un)",
+          "k": 90,
+          "p": 1,
+          "c": 23,
+          "f": 0,
+          "src": "mx581rwym87fjy"
+        },
+        {
+          "n": "Morango (2 un)",
+          "k": 8,
+          "p": 0,
+          "c": 2,
+          "f": 0,
+          "src": "mx581rwym87fjy"
+        }
+      ]
     }
   },
   "dobras": [
@@ -3400,6 +3504,12 @@
       "p": 217,
       "c": 339,
       "f": 74
+    },
+    "2026-12-01": {
+      "k": 2712,
+      "p": 180,
+      "c": 340,
+      "f": 71
     }
   },
   "avaliacoesProf": [
@@ -3547,6 +3657,9 @@
     },
     "2026-11-30": {
       "musc": "Peito"
+    },
+    "2026-12-01": {
+      "musc": "Pernas"
     }
   },
   "exames": [
@@ -3647,6 +3760,26 @@
       "d": "2026-11-30",
       "slot": "ceia",
       "k": 125
+    },
+    "mx4jjdhac3oqyw": {
+      "d": "2026-12-01",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mx4jjey79v3via": {
+      "d": "2026-12-01",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mx4jjgzgi5djom": {
+      "d": "2026-12-01",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mx581rwym87fjy": {
+      "d": "2026-12-01",
+      "slot": "almoco",
+      "k": 1707
     }
   }
 }
