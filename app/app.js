@@ -732,8 +732,7 @@ function renderDash(){
   document.getElementById('dKpis').innerHTML=
     '<div class="kpi"><div class="v">'+nT+'<small>/'+pT+'</small> · '+nC+'<small>/'+pC+'</small></div><div class="t">treinos · cardios</div></div>'
    +'<div class="kpi"><div class="v">'+nD+'<small>/7</small></div><div class="t">dias com dieta</div></div>'
-   +'<div class="kpi"><div class="v">'+(nD?Math.round(sumK/nD).toLocaleString('pt-BR'):'—')+'<small> kcal</small></div><div class="t">média · meta '+C.metaKcalTxt+'</div></div>'
-   +'<div class="kpi"><div class="v">'+(pm!=null?pm.toFixed(1).replace('.',','):'—')+'<small> kg</small></div><div class="t">peso médio 7 dias</div></div>';
+   ;
   /* --- Plano --- */
   if(!PLANO||!PLANO.inicio){document.getElementById('dPlanTxt').textContent='Plano a definir';document.getElementById('dPlanBar').style.width='0';document.getElementById('dMarcos').innerHTML='';document.getElementById('dPlanNext').textContent='';var late=[];}
   else{
