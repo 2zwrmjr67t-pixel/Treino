@@ -19,6 +19,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 
 <section id="s-dash" class="on"><div class="pad">
   <div class="card" id="dToday"></div>
+  <div class="card" id="dYest"></div>
   <div class="card">
     <div class="lbl">Esta semana</div>
     <div class="wk7" id="dWeek"></div>
@@ -668,6 +669,38 @@ function cardOf(d){var l=DOWS[d.getDay()];for(var i=0;i<CARD.length;i++)if(CARD[
 function treinoDia(k){return(DB.treinos||{})[k]||null}
 function openTreino(i,card){go('train');setTrainTab(card?'card':'musc');
   var tabs=document.querySelectorAll(card?'#ctabs .day-tab':'#dtabs .day-tab');if(tabs[i])tabs[i].click()}
+/* --- Ontem (D-1): fechamento + sinaleira de macros --- */
+var SINAL=C.SINAL||{
+  kcal:{v:[0.90,1.08]},           // verde dentro da faixa meta; amarelo até 90% do mín. ou 8% acima do máx.
+  p:{v:1.00,a:0.90},              // piso: verde ≥ meta; amarelo ≥ 90%
+  c:{v:0.95,a:0.80},              // alavanca do bulk: verde ≥ 95%; amarelo ≥ 80%
+  f:{min:0.60,v:1.10,a:1.30}      // moderada: verde 60–110%; amarelo até 130% ou abaixo de 60%
+};
+function sinalCor(tipo,val){
+  var T=TARGET,S=SINAL;
+  if(tipo==='kcal'){var lo=T.kcal,hi=T.kcalMax||T.kcal;
+    if(val>=lo&&val<=hi)return 'g';
+    if(val>=lo*S.kcal.v[0]&&val<=hi*S.kcal.v[1])return 'a';return 'r'}
+  var r=val/T[tipo],s=S[tipo];
+  if(tipo==='f'){if(r>=s.min&&r<=s.v)return 'g';if(r<=s.a)return 'a';return 'r'}
+  if(r>=s.v)return 'g';if(r>=s.a)return 'a';return 'r';
+}
+function renderYest(now){
+  var el=document.getElementById('dYest');if(!el)return;
+  var y=new Date(now);y.setDate(y.getDate()-1);var k=keyOf(y),t=dayTotals(k);
+  var h='<div class="lbl">Ontem · '+y.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})+'</div>';
+  if(!(t.k>0)){el.innerHTML=h+'<div class="today-s">Dia sem fechamento. Mande as refeições no chat para eu calcular.</div>';return}
+  var ck=sinalCor('kcal',t.k),cores={g:'no alvo',a:'perto',r:'fora'};
+  var faixa=TARGET.kcalMax?TARGET.kcal.toLocaleString('pt-BR')+'–'+TARGET.kcalMax.toLocaleString('pt-BR'):TARGET.kcal.toLocaleString('pt-BR');
+  h+='<div class="yk"><span class="sl '+ck+'"></span><span class="yv">'+Math.round(t.k).toLocaleString('pt-BR')+'</span><span class="yu">/ '+faixa+' kcal · '+Math.round(t.k/TARGET.kcal*100)+'%</span></div>';
+  h+='<div class="ymac">';
+  [['p','Proteína'],['c','Carbo'],['f','Gordura']].forEach(function(m){
+    var v=Math.round(t[m[0]]),cr=sinalCor(m[0],t[m[0]]);
+    h+='<div class="ym"><div class="ymh"><span class="sl '+cr+'"></span>'+m[1]+'</div><div class="ymv">'+v+'<small> / '+TARGET[m[0]]+' g</small></div><div class="yms '+cr+'">'+Math.round(t[m[0]]/TARGET[m[0]]*100)+'% · '+cores[cr]+'</div></div>';
+  });
+  h+='</div>';
+  el.innerHTML=h;
+}
 function renderDash(){
   var now=new Date(),kHoje=keyOf(now);
   /* --- Hoje --- */
@@ -683,6 +716,7 @@ function renderDash(){
   if(m)h+='<button class="gobtn" onclick="openTreino('+m.i+',false)">Abrir treino de hoje →</button>';
   else if(c)h+='<button class="gobtn" onclick="openTreino('+c.i+',true)">Abrir cardio de hoje →</button>';
   document.getElementById('dToday').innerHTML=h;
+  renderYest(now);
   /* --- Semana --- */
   var mon=mondayOf(now),days=weekDatesFrom(mon),w='',nT=0,pT=0,nC=0,pC=0,nD=0,sumK=0;
   days.forEach(function(d){

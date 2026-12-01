@@ -281,3 +281,20 @@ details.plan[open] .psum .tog .a{display:none} details.plan:not([open]) .psum .t
 .hrr-row{display:flex;justify-content:space-between;font-size:11.5px;padding:6px 8px;border-left:3px solid var(--br);background:var(--s2);margin-top:3px;border-radius:0 6px 6px 0}
 .hrr-row.r{border-color:var(--rd)}.hrr-row.a{border-color:var(--ac)}.hrr-row.g{border-color:var(--gn)}
 .hrr-row span:last-child{color:var(--mt)}
+
+/* Ontem · sinaleira */
+.sl{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;background:var(--mt)}
+.sl.g{background:var(--gn);box-shadow:0 0 6px rgba(106,154,106,.55)}
+.sl.a{background:var(--ac);box-shadow:0 0 6px rgba(201,160,90,.55)}
+.sl.r{background:var(--rd);box-shadow:0 0 6px rgba(192,112,112,.55)}
+.yk{display:flex;align-items:center;gap:9px;margin:2px 0 12px}
+.yk .sl{width:12px;height:12px}
+.yv{font-size:24px;font-weight:600;color:#fff}
+.yu{font-size:11.5px;color:var(--mt)}
+.ymac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ym{background:var(--s2);border:1px solid var(--br);border-radius:10px;padding:9px 10px}
+.ymh{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mt);text-transform:uppercase;letter-spacing:.04em}
+.ymv{font-size:17px;font-weight:600;color:var(--tx);margin-top:5px}
+.ymv small{font-size:10.5px;color:var(--mt);font-weight:400}
+.yms{font-size:10.5px;margin-top:3px}
+.yms.g{color:#9cc49c}.yms.a{color:var(--ac)}.yms.r{color:#d99a9a}
