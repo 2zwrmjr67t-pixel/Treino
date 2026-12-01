@@ -215,9 +215,17 @@
       "ts": "2026-11-30T19:16",
       "texto": "À tarde eu tomei um nhe com água de coco e um esculpi normal de way e pilho pequeno de piscina",
       "recebido": "2026-11-30T22:16"
+    },
+    {
+      "t": "dieta",
+      "id": "mx40grzh0snv0k",
+      "d": "2026-11-30",
+      "ts": "2026-11-30T22:21",
+      "texto": "A minha janta foi mais ou menos umas 200 g de carne foi vazio com umas 120 de batata frita mas ela não foi frita ela foi assada no forno então pode desconsiderar a fritura",
+      "recebido": "2026-12-01T01:21"
     }
   ],
-  "ultimoId": "chrZ1MQMg9Bk",
+  "ultimoId": "yRm2LUQYguOV",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
