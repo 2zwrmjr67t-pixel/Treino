@@ -355,9 +355,99 @@
         ]
       ],
       "recebido": "2026-11-30T20:48"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx4jjdhac3oqyw",
+      "d": "2026-12-01",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-01T21:40"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx4jjey79v3via",
+      "d": "2026-12-01",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-01T21:40"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx4jjgzgi5djom",
+      "d": "2026-12-01",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-01T21:40"
+    },
+    {
+      "t": "treino",
+      "id": "mx4kg0wg128cem",
+      "d": "2026-12-01",
+      "dia": "Pernas",
+      "ini": "07:06",
+      "dur": 34.0,
+      "ex": [
+        [
+          "Extensora",
+          60.0,
+          1
+        ],
+        [
+          "Extensora unilateral alternada",
+          30.0,
+          1
+        ],
+        [
+          "Kickback de glúteo na máquina (apoio de ",
+          45.0,
+          1
+        ],
+        [
+          "Abdução de quadril com tronco inclinado",
+          45.0,
+          1
+        ],
+        [
+          "Flexora sentada",
+          60.0,
+          1
+        ],
+        [
+          "Panturrilha na Rotary Calf (Technogym)",
+          null,
+          1
+        ],
+        [
+          "Adução quadril na máquina",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-01T21:40"
+    },
+    {
+      "t": "dieta",
+      "id": "mx581rwym87fjy",
+      "d": "2026-12-01",
+      "ts": "2026-12-01T18:41",
+      "texto": "De almoço eu comi torno de 180 g de trem assada umas três mini batatas e meio pão de alho na sobremesa eu comi aquele mesmo açaí que outra vez com banana morango e à tarde comi um shake com uns copos de way 200 ml de leite integral dois copos de aveia e uma banana e dois morangos",
+      "recebido": "2026-12-01T21:41"
     }
   ],
-  "ultimoId": "tN7gDTQayOqC",
+  "ultimoId": "5tigYGo391CA",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

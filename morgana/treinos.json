@@ -223,9 +223,53 @@
       "ts": "2026-11-30T22:21",
       "texto": "A minha janta foi mais ou menos umas 200 g de carne foi vazio com umas 120 de batata frita mas ela não foi frita ela foi assada no forno então pode desconsiderar a fritura",
       "recebido": "2026-12-01T01:21"
+    },
+    {
+      "t": "treino",
+      "id": "mx4kgyyus7ertq",
+      "d": "2026-12-01",
+      "dia": "Superiores A · Costas",
+      "ini": "07:07",
+      "dur": 33.0,
+      "ex": [
+        [
+          "Puxada frontal pegada aberta",
+          30.0,
+          1
+        ],
+        [
+          "Remada baixa no cabo, pegada neutra",
+          35.0,
+          1
+        ],
+        [
+          "Desenvolvimento com halteres sentada",
+          20.0,
+          1
+        ],
+        [
+          "Elevação lateral no cabo",
+          2.5,
+          1
+        ],
+        [
+          "Face pull com corda",
+          12.5,
+          1
+        ]
+      ],
+      "recebido": "2026-12-01T20:44"
+    },
+    {
+      "t": "dieta",
+      "id": "mx563jgz1c6q7z",
+      "d": "2026-12-01",
+      "ts": "2026-12-01T17:46",
+      "texto": "Café da foram um café preto de mais ou menos umas 80 ml mais um cacetinho com os 40 g de nata e uma fatia de queijo mussarela após ali pelo meio-dia já teve o almoço foi mais ou menos umas 200 g de carne e umas 80 g de batata inglesa assada só com sal agora à tarde teve um shake com 200 ml de água de coco um Scoop de way e uma banana",
+      "recebido": "2026-12-01T20:46"
     }
   ],
-  "ultimoId": "yRm2LUQYguOV",
+  "ultimoId": "FEfdEOnpYRAk",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
