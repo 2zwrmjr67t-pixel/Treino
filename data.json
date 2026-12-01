@@ -2819,12 +2819,40 @@
           "src": "mx3gqmuxiou84k"
         },
         {
-          "n": "Açaí 420 g (com banana, ~6 morangos e mirtilo)",
+          "n": "Açaí Cremolatto 420 g c/ xarope de guaraná (banana, ~6 morangos, mirtilo)",
           "k": 485,
           "p": 5,
           "c": 95,
           "f": 12,
           "src": "mx3gqmuxiou84k"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "chat-joao-2026-11-30"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Vazio assado (200 g)",
+          "k": 520,
+          "p": 56,
+          "c": 0,
+          "f": 32,
+          "src": "chat-joao-2026-11-30"
+        },
+        {
+          "n": "Batata assada (60 g)",
+          "k": 60,
+          "p": 1,
+          "c": 12,
+          "f": 1,
+          "src": "chat-joao-2026-11-30"
         }
       ]
     }
@@ -3358,10 +3386,10 @@
       "f": 161
     },
     "2026-11-30": {
-      "k": 1758,
-      "p": 125,
-      "c": 238,
-      "f": 31
+      "k": 2819,
+      "p": 215,
+      "c": 319,
+      "f": 70
     }
   },
   "avaliacoesProf": [
@@ -3599,6 +3627,11 @@
       "d": "2026-11-30",
       "slot": "almoco",
       "k": 1117
+    },
+    "chat-joao-2026-11-30": {
+      "d": "2026-11-30",
+      "slot": "lt",
+      "k": 1061
     }
   }
 }
