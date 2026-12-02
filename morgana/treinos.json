@@ -267,9 +267,95 @@
       "ts": "2026-12-01T17:46",
       "texto": "Café da foram um café preto de mais ou menos umas 80 ml mais um cacetinho com os 40 g de nata e uma fatia de queijo mussarela após ali pelo meio-dia já teve o almoço foi mais ou menos umas 200 g de carne e umas 80 g de batata inglesa assada só com sal agora à tarde teve um shake com 200 ml de água de coco um Scoop de way e uma banana",
       "recebido": "2026-12-01T20:46"
+    },
+    {
+      "t": "treino",
+      "id": "mx5z4hcwm9bpj1",
+      "d": "2026-12-02",
+      "dia": "Inferiores B",
+      "ini": "06:59",
+      "dur": 20.0,
+      "ex": [
+        [
+          "Agachamento no smith ou leg press",
+          70.0,
+          1
+        ],
+        [
+          "Afundo búlgaro com halteres",
+          10.0,
+          1
+        ],
+        [
+          "Cadeira extensora",
+          35.0,
+          1
+        ],
+        [
+          "Panturrilha",
+          27.5,
+          1
+        ],
+        [
+          "Prancha lateral",
+          0.1,
+          1
+        ]
+      ],
+      "recebido": "2026-12-02T15:19"
+    },
+    {
+      "t": "treino",
+      "id": "mx5ztbesrcjscj",
+      "d": "2026-12-02",
+      "dia": "Core & mobilidade",
+      "ini": "07:19",
+      "dur": 19.0,
+      "ex": [
+        [
+          "Prancha frontal",
+          null,
+          1
+        ],
+        [
+          "Dead bug",
+          null,
+          1
+        ],
+        [
+          "Alongamento do flexor do quadril (meio a",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-02T15:19"
+    },
+    {
+      "t": "dieta",
+      "id": "mx69w1ykkhyq0a",
+      "d": "2026-12-02",
+      "ts": "2026-12-02T12:20",
+      "texto": "Ontem ainda eu dia primeiro no caso eu ainda jantei um cacetinho com salsicha foi cachorro-quente bem visual assim foi mais ou menos umas 120 g de salsicha e mais uma colher de sopa de milho de lata e depois eu comi mais umas 40 g de só salsicha",
+      "recebido": "2026-12-02T15:20"
+    },
+    {
+      "t": "dieta",
+      "id": "mx69wua0kiblvo",
+      "d": "2026-12-02",
+      "ts": "2026-12-02T12:21",
+      "texto": "Hoje já teve pré treino então teve um shake com 200 ml de água de coco um esculpe de way e um Scooby pequeno de pile pós treino teve um café preto e uma fatia de pão com uma fatia de presunto e uma de queijo",
+      "recebido": "2026-12-02T15:21"
+    },
+    {
+      "t": "dieta",
+      "id": "mx69xiadn2a55n",
+      "d": "2026-12-02",
+      "ts": "2026-12-02T12:21",
+      "texto": "Agora pela manhã teve duas Bisnaguinha pequenininha da Farias da marca Farias e de almoço vai tem 100 g de arroz e 100 g de frango sobrecoxa sem ou sem sem pele",
+      "recebido": "2026-12-02T15:21"
     }
   ],
-  "ultimoId": "FEfdEOnpYRAk",
+  "ultimoId": "tkR6imFuramm",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
