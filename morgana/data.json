@@ -502,6 +502,112 @@
           "f": 0,
           "src": "mx563jgz1c6q7z"
         }
+      ],
+      "janta": [
+        {
+          "n": "Cachorro-quente: cacetinho (1 un, 50 g)",
+          "k": 150,
+          "p": 4,
+          "c": 29,
+          "f": 2,
+          "src": "mx69w1ykkhyq0a"
+        },
+        {
+          "n": "Salsicha (~120 g)",
+          "k": 276,
+          "p": 15,
+          "c": 4,
+          "f": 22,
+          "src": "mx69w1ykkhyq0a"
+        },
+        {
+          "n": "Milho de lata (1 colher de sopa, ~20 g)",
+          "k": 20,
+          "p": 1,
+          "c": 4,
+          "f": 0,
+          "src": "mx69w1ykkhyq0a"
+        },
+        {
+          "n": "Salsicha avulsa (~40 g)",
+          "k": 92,
+          "p": 5,
+          "c": 1,
+          "f": 7,
+          "src": "mx69w1ykkhyq0a"
+        }
+      ]
+    },
+    "2026-12-02": {
+      "cafe": [
+        {
+          "n": "Smoothie pré (água de coco 200 ml, whey 1 scoop, psyllium 1 scoop pequeno)",
+          "k": 179,
+          "p": 24,
+          "c": 17,
+          "f": 2,
+          "src": "mx69wua0kiblvo"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mx69wua0kiblvo"
+        },
+        {
+          "n": "Pão (1 fatia)",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "mx69wua0kiblvo"
+        },
+        {
+          "n": "Presunto (1 fatia)",
+          "k": 16,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mx69wua0kiblvo"
+        },
+        {
+          "n": "Queijo mussarela (1 fatia)",
+          "k": 60,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mx69wua0kiblvo"
+        },
+        {
+          "n": "Bisnaguinha Farias pequena (2 un, ~40 g)",
+          "k": 120,
+          "p": 4,
+          "c": 21,
+          "f": 2,
+          "src": "mx69xiadn2a55n"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "mx69xiadn2a55n"
+        },
+        {
+          "n": "Sobrecoxa de frango sem pele (100 g)",
+          "k": 215,
+          "p": 26,
+          "c": 0,
+          "f": 12,
+          "src": "mx69xiadn2a55n"
+        }
       ]
     }
   },
@@ -609,6 +715,9 @@
     },
     "2026-12-01": {
       "musc": "Superiores A · Costas"
+    },
+    "2026-12-02": {
+      "musc": "Inferiores B + Core & mobilidade"
     }
   },
   "exames": [],
@@ -689,6 +798,21 @@
       "d": "2026-12-01",
       "slot": "cafe",
       "k": 1122
+    },
+    "mx69w1ykkhyq0a": {
+      "d": "2026-12-01",
+      "slot": "janta",
+      "k": 538
+    },
+    "mx69wua0kiblvo": {
+      "d": "2026-12-02",
+      "slot": "cafe",
+      "k": 322
+    },
+    "mx69xiadn2a55n": {
+      "d": "2026-12-02",
+      "slot": "lm",
+      "k": 463
     }
   },
   "totais": {
@@ -723,10 +847,16 @@
       "f": 61
     },
     "2026-12-01": {
-      "k": 1122,
-      "p": 95,
-      "c": 82,
-      "f": 46
+      "k": 1660,
+      "p": 120,
+      "c": 120,
+      "f": 77
+    },
+    "2026-12-02": {
+      "k": 785,
+      "p": 66,
+      "c": 78,
+      "f": 23
     }
   }
 }
