@@ -2968,6 +2968,90 @@
           "f": 0,
           "src": "mx581rwym87fjy"
         }
+      ],
+      "janta": [
+        {
+          "n": "Cachorro-quente: salsicha (5 un, ~250 g)",
+          "k": 575,
+          "p": 30,
+          "c": 10,
+          "f": 45,
+          "src": "chat-joao-2026-12-02-janta-0112"
+        },
+        {
+          "n": "Cacetinho (2 un, ~100 g)",
+          "k": 300,
+          "p": 8,
+          "c": 58,
+          "f": 4,
+          "src": "chat-joao-2026-12-02-janta-0112"
+        }
+      ]
+    },
+    "2026-12-02": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 g)",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "chat-joao-2026-12-02"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "chat-joao-2026-12-02"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "chat-joao-2026-12-02"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 350,
+          "p": 70,
+          "c": 0,
+          "f": 6,
+          "src": "chat-joao-2026-12-02"
+        },
+        {
+          "n": "Arroz branco (220 g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 0,
+          "src": "chat-joao-2026-12-02"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Sanduíche baguete (~100 g) + presunto 2 fatias + queijo 1 fatia",
+          "k": 375,
+          "p": 18,
+          "c": 56,
+          "f": 8,
+          "src": "chat-joao-2026-12-02"
+        },
+        {
+          "n": "Alfajor Juana la Loca (1/2 un)",
+          "k": 120,
+          "p": 2,
+          "c": 17,
+          "f": 5,
+          "src": "chat-joao-2026-12-02"
+        }
       ]
     }
   },
@@ -3506,10 +3590,16 @@
       "f": 74
     },
     "2026-12-01": {
-      "k": 2712,
-      "p": 180,
-      "c": 340,
-      "f": 71
+      "k": 3587,
+      "p": 218,
+      "c": 408,
+      "f": 120
+    },
+    "2026-12-02": {
+      "k": 2132,
+      "p": 169,
+      "c": 268,
+      "f": 36
     }
   },
   "avaliacoesProf": [
@@ -3780,6 +3870,16 @@
       "d": "2026-12-01",
       "slot": "almoco",
       "k": 1707
+    },
+    "chat-joao-2026-12-02": {
+      "d": "2026-12-02",
+      "slot": "cafe",
+      "k": 2132
+    },
+    "chat-joao-2026-12-02-janta-0112": {
+      "d": "2026-12-01",
+      "slot": "janta",
+      "k": 875
     }
   }
 }
