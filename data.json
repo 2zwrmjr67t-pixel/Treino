@@ -3052,6 +3052,40 @@
           "f": 5,
           "src": "chat-joao-2026-12-02"
         }
+      ],
+      "janta": [
+        {
+          "n": "Entranha grelhada (150 g)",
+          "k": 390,
+          "p": 36,
+          "c": 0,
+          "f": 27,
+          "src": "chat-joao-2026-12-02-janta"
+        },
+        {
+          "n": "Pão baguete (~100 g)",
+          "k": 280,
+          "p": 9,
+          "c": 56,
+          "f": 2,
+          "src": "chat-joao-2026-12-02-janta"
+        },
+        {
+          "n": "Queijo colonial (40 g)",
+          "k": 148,
+          "p": 9,
+          "c": 1,
+          "f": 12,
+          "src": "chat-joao-2026-12-02-janta"
+        },
+        {
+          "n": "Cebola caramelizada (~30 g)",
+          "k": 60,
+          "p": 0,
+          "c": 9,
+          "f": 3,
+          "src": "chat-joao-2026-12-02-janta"
+        }
       ]
     }
   },
@@ -3596,10 +3630,10 @@
       "f": 120
     },
     "2026-12-02": {
-      "k": 2132,
-      "p": 169,
-      "c": 268,
-      "f": 36
+      "k": 3010,
+      "p": 223,
+      "c": 334,
+      "f": 80
     }
   },
   "avaliacoesProf": [
@@ -3750,6 +3784,10 @@
     },
     "2026-12-01": {
       "musc": "Pernas"
+    },
+    "2026-12-02": {
+      "musc": "Ombros",
+      "cardio": "Cardio — pico 150, FC 1 min 129 (queda 21)"
     }
   },
   "exames": [
@@ -3880,6 +3918,11 @@
       "d": "2026-12-01",
       "slot": "janta",
       "k": 875
+    },
+    "chat-joao-2026-12-02-janta": {
+      "d": "2026-12-02",
+      "slot": "janta",
+      "k": 878
     }
   }
 }
