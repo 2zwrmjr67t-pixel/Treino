@@ -445,9 +445,68 @@
       "ts": "2026-12-01T18:41",
       "texto": "De almoço eu comi torno de 180 g de trem assada umas três mini batatas e meio pão de alho na sobremesa eu comi aquele mesmo açaí que outra vez com banana morango e à tarde comi um shake com uns copos de way 200 ml de leite integral dois copos de aveia e uma banana e dois morangos",
       "recebido": "2026-12-01T21:41"
+    },
+    {
+      "t": "treino",
+      "id": "mx5z2n3l2jn531",
+      "d": "2026-12-02",
+      "dia": "Ombros",
+      "ini": "06:50",
+      "dur": 27.0,
+      "ex": [
+        [
+          "Elevação lateral no cabo baixo bilateral",
+          5.0,
+          1
+        ],
+        [
+          "Face pull com corda",
+          25.0,
+          1
+        ],
+        [
+          "Shrug inclinado apoiado no peito (halter",
+          28.0,
+          1
+        ],
+        [
+          "Dead bug + Pallof press alternados",
+          30.0,
+          1
+        ],
+        [
+          "Extensora",
+          null,
+          1
+        ],
+        [
+          "Panturrilha na Rotary Calf (Technogym)",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-02T22:56"
+    },
+    {
+      "t": "cardio",
+      "id": "mx5zcaxfialvy1",
+      "d": "2026-12-02",
+      "sess": "Tiros curtos",
+      "pico": 150.0,
+      "fc1": 129.0,
+      "obs": null,
+      "recebido": "2026-12-02T22:56"
+    },
+    {
+      "t": "dieta",
+      "id": "mx6sffvzat3fm4",
+      "d": "2026-12-02",
+      "ts": "2026-12-02T20:59",
+      "texto": "Inclui uma banana um esculpe de aveia e dois morangos cortados com como ceia",
+      "recebido": "2026-12-02T23:59"
     }
   ],
-  "ultimoId": "5tigYGo391CA",
+  "ultimoId": "VgCLAmGDXc9T",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
