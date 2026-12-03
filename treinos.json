@@ -504,9 +504,79 @@
       "ts": "2026-12-02T20:59",
       "texto": "Inclui uma banana um esculpe de aveia e dois morangos cortados com como ceia",
       "recebido": "2026-12-02T23:59"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx80mqatqzht0q",
+      "d": "2026-12-03",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-03T20:36"
+    },
+    {
+      "t": "remover",
+      "id": "mx80mt21qnowiq",
+      "ref": "mx80mqatqzht0q",
+      "recebido": "2026-12-03T20:37"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx80mugd76rn6y",
+      "d": "2026-12-03",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-03T20:37"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx80mva1il4ia3",
+      "d": "2026-12-03",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-03T20:37"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx80n05kliyl2i",
+      "d": "2026-12-03",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-03T20:37"
+    },
+    {
+      "t": "dieta",
+      "id": "mx80ngqr2y0yxl",
+      "d": "2026-12-03",
+      "ts": "2026-12-03T17:37",
+      "texto": "220 g de vazio assado que eu cortei e fiz grelhado ali enfim com 240 g de purê de batata",
+      "recebido": "2026-12-03T20:37"
+    },
+    {
+      "t": "dieta",
+      "id": "mx80nubdxdzlss",
+      "d": "2026-12-03",
+      "ts": "2026-12-03T17:37",
+      "texto": "Uma Bisnaguinha com doce de leite no café da tarde",
+      "recebido": "2026-12-03T20:37"
     }
   ],
-  "ultimoId": "VgCLAmGDXc9T",
+  "ultimoId": "q6diCEVQ6ee6",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

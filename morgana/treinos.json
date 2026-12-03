@@ -361,9 +361,25 @@
       "ts": "2026-12-02T19:55",
       "texto": "À tarde eu comi mais ou menos umas 70 g de baguete feita em casa com umas 15 g de azeite de oliva e depois mais umas 40 g de baguete purina sem nada de janta foi uma outra baguete mais ou menos 120 ou 150 g com entranha dentro e deveria ter mais ou menos umas 80 desculpa 180 de carne de entranha e mais umas 60 g de cebola caramelizada feita em casa também",
       "recebido": "2026-12-02T22:55"
+    },
+    {
+      "t": "dieta",
+      "id": "mx84yxh9w10qb7",
+      "d": "2026-12-03",
+      "ts": "2026-12-03T19:38",
+      "texto": "Meu café da manhã foi no café preto mais ou -80 ml e uma tortilha com uma fatia de queijo e uma de presunto almoço foram 100 de arroz branco e sem de entrou eu tomei outro café preto de 80 ml com duas Bisnaguinha com doce de leite e um Potinho de 120 g de sorvete sem açúcar. O lanche da tarde teve shake com 200 ml de água de coco e um esculpe de whey. Agora à noite vai ter 120 g de massa e 100 g de carne",
+      "recebido": "2026-12-03T22:38"
+    },
+    {
+      "t": "dieta",
+      "id": "mx84zfnu27otth",
+      "d": "2026-12-03",
+      "ts": "2026-12-03T19:38",
+      "texto": "Almoço teve 40 g de salada",
+      "recebido": "2026-12-03T22:38"
     }
   ],
-  "ultimoId": "FX3l04w2UCUC",
+  "ultimoId": "VcQFLZA44Qgw",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
