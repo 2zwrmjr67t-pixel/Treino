@@ -3086,6 +3086,88 @@
           "f": 3,
           "src": "chat-joao-2026-12-02-janta"
         }
+      ],
+      "ceia": [
+        {
+          "n": "Banana (1 un média)",
+          "k": 98,
+          "p": 1,
+          "c": 26,
+          "f": 0,
+          "src": "mx6sffvzat3fm4"
+        },
+        {
+          "n": "Aveia 1 scoop (30 g)",
+          "k": 118,
+          "p": 4,
+          "c": 20,
+          "f": 3,
+          "src": "mx6sffvzat3fm4"
+        },
+        {
+          "n": "Morango (2 un)",
+          "k": 8,
+          "p": 0,
+          "c": 2,
+          "f": 0,
+          "src": "mx6sffvzat3fm4"
+        }
+      ]
+    },
+    "2026-12-03": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mx80mugd76rn6y"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mx80mva1il4ia3"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mx80n05kliyl2i"
+        },
+        {
+          "n": "Bisnaguinha (1 un) com doce de leite",
+          "k": 107,
+          "p": 3,
+          "c": 19,
+          "f": 2,
+          "src": "mx80nubdxdzlss"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Vazio (fraldinha) grelhado (220 g)",
+          "k": 570,
+          "p": 60,
+          "c": 0,
+          "f": 36,
+          "src": "mx80ngqr2y0yxl"
+        },
+        {
+          "n": "Purê de batata (240 g)",
+          "k": 240,
+          "p": 5,
+          "c": 34,
+          "f": 10,
+          "src": "mx80ngqr2y0yxl"
+        }
       ]
     }
   },
@@ -3630,10 +3712,16 @@
       "f": 120
     },
     "2026-12-02": {
-      "k": 3010,
-      "p": 223,
-      "c": 334,
-      "f": 80
+      "k": 3234,
+      "p": 228,
+      "c": 382,
+      "f": 83
+    },
+    "2026-12-03": {
+      "k": 2039,
+      "p": 145,
+      "c": 203,
+      "f": 67
     }
   },
   "avaliacoesProf": [
@@ -3923,6 +4011,46 @@
       "d": "2026-12-02",
       "slot": "janta",
       "k": 878
+    },
+    "mx6sffvzat3fm4": {
+      "d": "2026-12-02",
+      "slot": "ceia",
+      "k": 224
+    },
+    "mx80mqatqzht0q": {
+      "d": "2026-12-03",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mx80mt21qnowiq": {
+      "d": null,
+      "slot": null,
+      "k": 0
+    },
+    "mx80mugd76rn6y": {
+      "d": "2026-12-03",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mx80mva1il4ia3": {
+      "d": "2026-12-03",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mx80n05kliyl2i": {
+      "d": "2026-12-03",
+      "slot": "lt",
+      "k": 481
+    },
+    "mx80ngqr2y0yxl": {
+      "d": "2026-12-03",
+      "slot": "almoco",
+      "k": 810
+    },
+    "mx80nubdxdzlss": {
+      "d": "2026-12-03",
+      "slot": "lt",
+      "k": 107
     }
   }
 }
