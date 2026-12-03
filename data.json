@@ -3168,6 +3168,40 @@
           "f": 10,
           "src": "mx80ngqr2y0yxl"
         }
+      ],
+      "janta": [
+        {
+          "n": "Massa caseira cozida (250 g)",
+          "k": 375,
+          "p": 13,
+          "c": 70,
+          "f": 4,
+          "src": "chat-joao-2026-12-03-janta"
+        },
+        {
+          "n": "Carne assada (200 g)",
+          "k": 440,
+          "p": 58,
+          "c": 0,
+          "f": 22,
+          "src": "chat-joao-2026-12-03-janta"
+        },
+        {
+          "n": "Molho de tomate (~100 g)",
+          "k": 50,
+          "p": 1,
+          "c": 8,
+          "f": 2,
+          "src": "chat-joao-2026-12-03-janta"
+        },
+        {
+          "n": "Ovo (1 un)",
+          "k": 72,
+          "p": 6,
+          "c": 0,
+          "f": 5,
+          "src": "chat-joao-2026-12-03-janta"
+        }
       ]
     }
   },
@@ -3718,10 +3752,10 @@
       "f": 83
     },
     "2026-12-03": {
-      "k": 2039,
-      "p": 145,
-      "c": 203,
-      "f": 67
+      "k": 2976,
+      "p": 223,
+      "c": 281,
+      "f": 100
     }
   },
   "avaliacoesProf": [
