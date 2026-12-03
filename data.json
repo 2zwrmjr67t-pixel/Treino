@@ -3149,6 +3149,14 @@
           "c": 19,
           "f": 2,
           "src": "mx80nubdxdzlss"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "chat-joao-2026-12-03-lt"
         }
       ],
       "almoco": [
@@ -3752,10 +3760,10 @@
       "f": 83
     },
     "2026-12-03": {
-      "k": 2976,
-      "p": 223,
-      "c": 281,
-      "f": 100
+      "k": 3457,
+      "p": 256,
+      "c": 350,
+      "f": 106
     }
   },
   "avaliacoesProf": [
