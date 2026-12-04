@@ -433,9 +433,17 @@
       "fc1": 100.0,
       "obs": null,
       "recebido": "2026-12-04T10:44"
+    },
+    {
+      "t": "dieta",
+      "id": "mx96h62zz2meuw",
+      "d": "2026-12-04",
+      "ts": "2026-12-04T13:08",
+      "texto": "Meu café da manhã hoje com uma fatia de queijo e uma de presunto e um café preto e mais ou menos umas 80 ml o ponto considera só uma fatia tá eu não como duas almoço almoço teve 120 de arroz 80 de flocão de milho com ovo e teve três ovos ele não é frito ele é como se eu fosse frito mas é feito na manteiga tá",
+      "recebido": "2026-12-04T16:08"
     }
   ],
-  "ultimoId": "yuxazAEecmJF",
+  "ultimoId": "vCqlMm0FuzvH",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

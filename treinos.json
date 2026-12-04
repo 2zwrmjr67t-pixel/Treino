@@ -646,9 +646,17 @@
         ]
       ],
       "recebido": "2026-12-04T10:55"
+    },
+    {
+      "t": "dieta",
+      "id": "mx9gq882ul9e2q",
+      "d": "2026-12-04",
+      "ts": "2026-12-04T17:55",
+      "texto": "Carol vou comer agora umas 500 g de costela com 10 batatas",
+      "recebido": "2026-12-04T20:55"
     }
   ],
-  "ultimoId": "Kt6I2T8UfC3i",
+  "ultimoId": "BtVFgdnvORfL",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
