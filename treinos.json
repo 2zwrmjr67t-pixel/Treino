@@ -574,9 +574,81 @@
       "ts": "2026-12-03T17:37",
       "texto": "Uma Bisnaguinha com doce de leite no café da tarde",
       "recebido": "2026-12-03T20:37"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx8ug340kv5drt",
+      "d": "2026-12-04",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-04T10:31"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx8ug8pzr1mr9y",
+      "d": "2026-12-04",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-04T10:31"
+    },
+    {
+      "t": "refeicao",
+      "id": "mx8ug9ii5hrxdl",
+      "d": "2026-12-04",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-04T10:31"
+    },
+    {
+      "t": "treino",
+      "id": "mx8vb3krtg52of",
+      "d": "2026-12-04",
+      "dia": "Costas",
+      "ini": "07:18",
+      "dur": 37.0,
+      "ex": [
+        [
+          "Puxada articulada pegada aberta (anilhas",
+          100.0,
+          1
+        ],
+        [
+          "Remada articulada com apoio peitoral (an",
+          80.0,
+          1
+        ],
+        [
+          "Remada polia baixa pegada neutra",
+          60.0,
+          1
+        ],
+        [
+          "Rosca direta barra EZ",
+          34.0,
+          1
+        ],
+        [
+          "Rosca martelo simultânea",
+          22.0,
+          1
+        ]
+      ],
+      "recebido": "2026-12-04T10:55"
     }
   ],
-  "ultimoId": "q6diCEVQ6ee6",
+  "ultimoId": "Kt6I2T8UfC3i",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

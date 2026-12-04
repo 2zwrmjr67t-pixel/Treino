@@ -393,9 +393,49 @@
       "ts": "2026-12-03T21:36",
       "texto": "O ovo foi na janta",
       "recebido": "2026-12-04T00:36"
+    },
+    {
+      "t": "cardio",
+      "id": "mx8uvixia8fh9q",
+      "d": "2026-12-04",
+      "sess": "Zona 2 — Base",
+      "pico": null,
+      "fc1": null,
+      "obs": null,
+      "recebido": "2026-12-04T10:43"
+    },
+    {
+      "t": "cardio",
+      "id": "mx8uw42j37hbjv",
+      "d": "2026-12-04",
+      "sess": "Zona 2 — Base",
+      "pico": null,
+      "fc1": null,
+      "obs": null,
+      "recebido": "2026-12-04T10:44"
+    },
+    {
+      "t": "cardio",
+      "id": "mx8uwlysfg990w",
+      "d": "2026-12-04",
+      "sess": "Zona 2 — Base",
+      "pico": 120.0,
+      "fc1": 100.0,
+      "obs": null,
+      "recebido": "2026-12-04T10:44"
+    },
+    {
+      "t": "cardio",
+      "id": "mx8ux381kwzlkc",
+      "d": "2026-12-04",
+      "sess": "Zona 2 — Opcional",
+      "pico": 120.0,
+      "fc1": 100.0,
+      "obs": null,
+      "recebido": "2026-12-04T10:44"
     }
   ],
-  "ultimoId": "YgmWFchktTIC",
+  "ultimoId": "yuxazAEecmJF",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
