@@ -377,9 +377,25 @@
       "ts": "2026-12-03T19:38",
       "texto": "Almoço teve 40 g de salada",
       "recebido": "2026-12-03T22:38"
+    },
+    {
+      "t": "dieta",
+      "id": "mx896k5fzuqon5",
+      "d": "2026-12-03",
+      "ts": "2026-12-03T21:36",
+      "texto": "1 ovo cozido",
+      "recebido": "2026-12-04T00:36"
+    },
+    {
+      "t": "dieta",
+      "id": "mx8975pf3rm6vj",
+      "d": "2026-12-03",
+      "ts": "2026-12-03T21:36",
+      "texto": "O ovo foi na janta",
+      "recebido": "2026-12-04T00:36"
     }
   ],
-  "ultimoId": "VcQFLZA44Qgw",
+  "ultimoId": "YgmWFchktTIC",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
