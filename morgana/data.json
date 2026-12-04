@@ -781,6 +781,68 @@
           "c": 0,
           "f": 7,
           "src": "mx84yxh9w10qb7"
+        },
+        {
+          "n": "Ovo cozido (1 un)",
+          "k": 72,
+          "p": 6,
+          "c": 0,
+          "f": 5,
+          "src": "mx896k5fzuqon5"
+        }
+      ]
+    },
+    "2026-12-04": {
+      "cafe": [
+        {
+          "n": "Queijo mussarela (1 fatia)",
+          "k": 60,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mx96h62zz2meuw"
+        },
+        {
+          "n": "Presunto (1 fatia)",
+          "k": 16,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mx96h62zz2meuw"
+        },
+        {
+          "n": "Café preto (80 ml)",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mx96h62zz2meuw"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (120 g)",
+          "k": 154,
+          "p": 3,
+          "c": 34,
+          "f": 0,
+          "src": "mx96h62zz2meuw"
+        },
+        {
+          "n": "Cuscuz de flocão de milho (80 g, cozido)",
+          "k": 90,
+          "p": 2,
+          "c": 20,
+          "f": 1,
+          "src": "mx96h62zz2meuw"
+        },
+        {
+          "n": "Ovos na manteiga (3 un)",
+          "k": 252,
+          "p": 19,
+          "c": 1,
+          "f": 19,
+          "src": "mx96h62zz2meuw"
         }
       ]
     }
@@ -892,6 +954,9 @@
     },
     "2026-12-02": {
       "musc": "Inferiores B + Core & mobilidade"
+    },
+    "2026-12-04": {
+      "cardio": "Zona 2 — Base"
     }
   },
   "exames": [],
@@ -1002,6 +1067,21 @@
       "d": "2026-12-03",
       "slot": "almoco",
       "k": 8
+    },
+    "mx896k5fzuqon5": {
+      "d": "2026-12-03",
+      "slot": "janta",
+      "k": 72
+    },
+    "mx8975pf3rm6vj": {
+      "d": "2026-12-03",
+      "slot": "janta",
+      "k": 0
+    },
+    "mx96h62zz2meuw": {
+      "d": "2026-12-04",
+      "slot": "cafe",
+      "k": 574
     }
   },
   "totais": {
@@ -1048,10 +1128,16 @@
       "f": 79
     },
     "2026-12-03": {
-      "k": 1478,
-      "p": 113,
+      "k": 1550,
+      "p": 119,
       "c": 136,
-      "f": 52
+      "f": 57
+    },
+    "2026-12-04": {
+      "k": 574,
+      "p": 31,
+      "c": 55,
+      "f": 26
     }
   }
 }

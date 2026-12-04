@@ -3211,6 +3211,52 @@
           "src": "chat-joao-2026-12-03-janta"
         }
       ]
+    },
+    "2026-12-04": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mx8ug340kv5drt"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mx8ug8pzr1mr9y"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mx8ug9ii5hrxdl"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Costela bovina assada (~500 g com osso, ~375 g comestível)",
+          "k": 1400,
+          "p": 108,
+          "c": 0,
+          "f": 104,
+          "src": "mx9gq882ul9e2q"
+        },
+        {
+          "n": "Batata cozida (10 pequenas, ~400 g)",
+          "k": 208,
+          "p": 5,
+          "c": 48,
+          "f": 0,
+          "src": "mx9gq882ul9e2q"
+        }
+      ]
     }
   },
   "dobras": [
@@ -3764,6 +3810,12 @@
       "p": 256,
       "c": 350,
       "f": 106
+    },
+    "2026-12-04": {
+      "k": 2613,
+      "p": 186,
+      "c": 181,
+      "f": 121
     }
   },
   "avaliacoesProf": [
@@ -3918,6 +3970,9 @@
     "2026-12-02": {
       "musc": "Ombros",
       "cardio": "Cardio — pico 150, FC 1 min 129 (queda 21)"
+    },
+    "2026-12-04": {
+      "musc": "Costas"
     }
   },
   "exames": [
@@ -4093,6 +4148,26 @@
       "d": "2026-12-03",
       "slot": "lt",
       "k": 107
+    },
+    "mx8ug340kv5drt": {
+      "d": "2026-12-04",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mx8ug8pzr1mr9y": {
+      "d": "2026-12-04",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mx8ug9ii5hrxdl": {
+      "d": "2026-12-04",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mx9gq882ul9e2q": {
+      "d": "2026-12-04",
+      "slot": "lt",
+      "k": 1608
     }
   }
 }
