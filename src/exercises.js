@@ -396,6 +396,20 @@ export const EX = {
       [0, 1].forEach(i => k.dumbbell(i, axis.x));
     }
   },
+  ptoque: {
+    day: 'Segunda e quarta · Core', title: 'Prancha alta com toque no ombro', sub: '2 × 6–8 por lado · devagar',
+    mus: [['abs', 'obl'], ['glute', 'delt']], view: 'tq',
+    base: { root: [0, 0.41, 0], up: [1, 0.42, 0], fwd: [0, -1, 0], arm: [0.47, 0.05, 0.2], ep: [-1, 0, 0.3], leg: [-0.9, 0.075, 0.2], kp: [0, -1, 0], ank: 70 },
+    keys: [{}, { armR: [0.47, 0.5, -0.1], epR: [-0.2, -1, 0.7] }, { armL: [0.47, 0.5, 0.1], epL: [-0.2, -1, -0.7] }],
+    ph: alt({ up: 1, hold: 1, down: 1, t: [
+      'Prancha alta: mãos sob os ombros, pés afastados, corpo alinhado. Opção inicial: joelhos no chão.',
+      'Tire a mão direita do chão e toque o ombro esquerdo, devagar.',
+      'Segure 1s sem o quadril girar ou cair.',
+      'Apoie a mão de volta com controle.',
+      'Agora a mão esquerda no ombro direito.'] }),
+    cues: [['quadril parado', 'hot', [1, 2, 4, 5]], ['costelas fechadas', 'ok'], ['lombar não cede', 'warn', [2, 5]]],
+    eq(k) { k.matFloor(-1.1, 1.0, 0.7); }
+  },
   deadbug: {
     day: 'Quinta · Core', title: 'Dead bug', sub: '3 × 10 por lado · alternado com Pallof', alt: [['deadbug', 'Dead bug'], ['pallof', 'Pallof press']],
     mus: [['abs'], ['obl']], view: 'tq',

@@ -26,13 +26,13 @@ window.CFG={
   MUSC:[
   {l:"Seg",n:"Inferiores A",c:"#c9a05a",
    foc:"Glúteo e posterior — hip thrust como composto principal",
-   tl:[{t:"Aquec.",m:"4min",h:0},{t:"Hip thrust",m:"11min",h:1},{t:"Stiff",m:"8min",h:1},{t:"Flexora",m:"7min",h:1},{t:"Abdução",m:"4min",h:1},{t:"Dead bug",m:"4min",h:1}],
+   tl:[{t:"Aquec.",m:"4min",h:0},{t:"Hip thrust",m:"11min",h:1},{t:"Stiff",m:"8min",h:1},{t:"Flexora",m:"7min",h:1},{t:"Abdução",m:"4min",h:1},{t:"Toque no ombro",m:"4min",h:1}],
    ex:[
      {n:"Hip thrust (barra ou máquina)",dm:"ht",tg:["p"],s:"4",r:"8–10",d:"90s",nt:"Composto principal — priorize a carga. Queixo levemente para baixo e costelas fechadas no topo: o movimento é do quadril, não da lombar. Pausa de 1s na contração."},
      {n:"Stiff com halteres",dm:"stiff",tg:[],s:"3",r:"10",d:"75s",nt:"Joelhos levemente flexionados (não travar). Quadril vai para trás, coluna neutra, halteres rentes às coxas. Desce até sentir o posterior alongar."},
      {n:"Cadeira flexora",dm:"flexs",tg:[],s:"3",r:"12",d:"60s",nt:"Amplitude total, sem impulso. Controle de 2–3s na volta."},
      {n:"Abdução de quadril na máquina",dm:"abd",tg:[],s:"2",r:"15",d:"45s",nt:"Glúteo médio — estabilidade do quadril. Pausa de 1s aberta."},
-     {n:"Dead bug",dm:"deadbug",tg:[],s:"2",r:"8/lado",d:"30s",nt:"Lombar colada no chão o tempo todo. Expira ao estender braço e perna opostos. Corrige a anteversão pélvica."}
+     {n:"Prancha alta com toque no ombro",dm:"ptoque",tg:[],s:"2",r:"6–8/lado",d:"30s",nt:"Mãos sob os ombros, pés afastados na largura do quadril ou mais. Toque o ombro oposto devagar, alternando, sem o quadril girar ou cair. Costelas fechadas, glúteo contraído. Comece com os joelhos no chão; passe para a ponta dos pés quando fizer todas as reps com o quadril parado. Punho ou ombro doeu: apoie as mãos num banco."}
    ],
    info:"14 séries. Primeiro estímulo de glúteo e posterior da semana."},
   {l:"Ter",n:"Superiores A · Costas",c:"#4a8fa8",
@@ -48,10 +48,10 @@ window.CFG={
    info:"15 séries. Primeiro dos dois dias de costas da semana."},
   {l:"Qua",n:"Core & mobilidade",c:"#5a8a7a",
    foc:"Dia leve depois do cardio — core anti-extensão e quadril",
-   tl:[{t:"Prancha",m:"4min",h:1},{t:"Dead bug",m:"4min",h:1},{t:"Flexor quadril",m:"4min",h:1}],
+   tl:[{t:"Prancha",m:"4min",h:1},{t:"Toque no ombro",m:"4min",h:1},{t:"Flexor quadril",m:"4min",h:1}],
    ex:[
      {n:"Prancha frontal",dm:"pranchaf",tg:[],s:"3",r:"30–40s",d:"30s",nt:"Glúteo contraído, costelas fechadas, quadril alinhado — sem deixar a lombar cair."},
-     {n:"Dead bug",dm:"deadbug",tg:[],s:"2",r:"8/lado",d:"30s",nt:"Lombar colada no chão. Devagar, expirando na extensão."},
+     {n:"Prancha alta com toque no ombro",dm:"ptoque",tg:[],s:"2",r:"6–8/lado",d:"30s",nt:"Mãos sob os ombros, pés afastados na largura do quadril ou mais. Toque o ombro oposto devagar, alternando, sem o quadril girar ou cair. Costelas fechadas, glúteo contraído. Comece com os joelhos no chão; passe para a ponta dos pés quando fizer todas as reps com o quadril parado. Punho ou ombro doeu: apoie as mãos num banco."},
      {n:"Alongamento do flexor do quadril (meio ajoelhado)",dm:"flexq",tg:[],s:"2",r:"45s/lado",d:"—",nt:"Joelho de trás no chão, glúteo desse lado contraído e quadril levemente para a frente. Tronco reto, sem arquear."}
    ],
    info:"Feito logo depois da Zona 2 da quarta. Curto de propósito: postura e core, não volume."},
