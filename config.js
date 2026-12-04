@@ -28,16 +28,17 @@ window.CFG={
   {sem:16,d:'2027-03-16',t:'Fechamento',o:'Avaliação 7 dobras com profissional (ou DEXA) e novo plano.'}]},
   MUSC:[
   {l:"Seg",n:"Peito",c:"#c9a05a",
-   foc:"Volume horizontal — peitoral e tríceps com 5 exercícios",
-   tl:[{t:"Aquec.",m:"3min",h:0},{t:"Supino incl.",m:"13min",h:1},{t:"Supino máq.",m:"11min",h:1},{t:"Crossover",m:"9min",h:1},{t:"Tríceps corda",m:"7min",h:1},{t:"Tríceps V",m:"7min",h:1}],
+   foc:"Peitoral e tríceps + 2º estímulo semanal de dorsal",
+   tl:[{t:"Aquec.",m:"3min",h:0},{t:"Supino incl.",m:"13min",h:1},{t:"Supino máq.",m:"11min",h:1},{t:"Crossover",m:"9min",h:1},{t:"Corda + dorsal",m:"12min",h:1},{t:"Tríceps V",m:"7min",h:1}],
    ex:[
      {n:"Supino inclinado articulado (anilhas)",dm:"supinc",tg:["p"],s:"4",r:"8–10",d:"90s",nt:"Composto principal — priorize a carga aqui. Banco com as pegadas na linha da parte alta do peito (alto demais vira deltoide). Escápulas afundadas no encosto, cabeça apoiada, queixo neutro. Siga o arco da máquina e deixe a pegada girar junto, punho alinhado ao antebraço. Carga = anilhas por lado + posição do banco."},
      {n:"Supino reto articulado deitado (anilhas)",dm:"supmaq",tg:[],s:"3",r:"10–12",d:"75s",nt:"Deitado, pegadas na linha do meio do peito. Escápulas afundadas no banco, pés no chão e arco lombar leve (lombar reclamou → pés no banco). Cabeça sempre apoiada. A 1ª rep sai do ponto mais alongado: carga conservadora. Cotovelos 45–60°, sem travar no topo. Braços independentes: se o direito atrasar ou formigar, reduza e anote. Carga = anilhas por lado."},
      {n:"Crossover cabo alto",dm:"cross",tg:[],s:"3",r:"12–15",d:"60s",nt:"Peitoral inferior — expire na contração, pausa de 1s no pico."},
-     {n:"Tríceps corda no cabo",dm:"tricorda",tg:[],s:"3",r:"12–15",d:"60s",nt:"Cotovelos fixos ao lado do corpo. Foco na contração: embaixo, abra a corda e segure 1s. Carga moderada — a carga alta fica no pushdown com barra V."},
+     {n:"Tríceps corda no cabo",dm:"tricorda",tg:[],s:"3",r:"12–15",d:"60s",nt:"Cotovelos fixos ao lado do corpo. Foco na contração: embaixo, abra a corda e segure 1s. Carga moderada — a carga alta fica no pushdown com barra V. Em bi-set com o pulldown de braços estendidos (mesma polia, mesma corda)."},
+     {n:"Pulldown de braços estendidos com corda",dm:"pullsa",tg:["c"],s:"3",r:"12–15",d:"60s",nt:"2º estímulo semanal de dorsal (o outro é sábado). Bi-set com o tríceps corda. Em pé, joelhos soltos, leve inclinação pelo quadril, costelas para baixo, pescoço neutro. Cotovelos quase estendidos e fixos: leve a corda em arco até as coxas, pausa de 1s, volta em 3s até a altura da testa. Carga moderada, sem balanço. Desconforto torácico ou irradiação no braço: troque por puxada neutra na máquina, 3×10–12."},
      {n:"Tríceps pushdown barra V",dm:"triv",tg:[],s:"3",r:"8–10",d:"75s",nt:"Substitui o testa EZ: menos estresse no cotovelo, sem carga sobre o rosto. Carga mais alta que a corda. Cotovelos colados, tronco levemente à frente, pescoço neutro. Extensão total com 1s de pausa; volta até os antebraços passarem um pouco da horizontal. Punho segue o ângulo da barra. Contrapartida: menos estímulo à cabeça longa do tríceps."}
    ],
-   info:"16 séries totais. Peitoral recebe 10 séries diretas. Tríceps fecha com 6 séries de qualidade."},
+   info:"19 séries totais. Peitoral recebe 10 séries diretas, tríceps 6 e dorsal 3 (14 séries diretas de costas na semana, em 2 estímulos). Corda de tríceps e pulldown em bi-set."},
   {l:"Ter",n:"Pernas",c:"#7a6bbf",
    foc:"Quadríceps + glúteo — sem padrão de agachamento (proteção D11-D12)",
    tl:[{t:"Aquec.",m:"4min",h:0},{t:"Extensora",m:"11min",h:1},{t:"Ext. unilat.",m:"8min",h:1},{t:"Kickback",m:"9min",h:1},{t:"Abdução incl.",m:"7min",h:1},{t:"Flexora sent.",m:"9min",h:1},{t:"Panturrilha",m:"6min",h:1},{t:"Adução",m:"4min",h:1}],
@@ -57,12 +58,12 @@ window.CFG={
    ex:[
      {n:"Elevação lateral no cabo baixo bilateral",dm:"lat",tg:["p"],s:"4",r:"15",d:"60s",nt:"Dois cabos baixos simultâneos — trajetória guiada, mais seguro que haltere. Cotovelo levemente dobrado, sobe até a altura do ombro, sem encolher o trapézio. Desça em ~3s."},
      {n:"Face pull com corda",dm:"face",tg:[],s:"4",r:"15",d:"60s",nt:"Rotação externa do ombro. Puxe para a testa, não para o queixo. Cobre deltoide posterior, trapézio médio/inferior e manguito rotador."},
-     {n:"Shrug inclinado apoiado no peito (halteres)",dm:"shr",tg:["p","c"],s:"3",r:"12–15",d:"75s",nt:"Banco a 45°, peito apoiado, halteres moderados. Braços retos: eleve os ombros em direção às orelhas, segure 2s no topo, desça em ~3s. Pescoço neutro — olhe para o chão, sem projetar a cabeça. Teste de 2 semanas: 2 séries a 3 reps da falha; se surgir irradiação para o braço direito, dormência ou choque, suspenda."},
+     {n:"Shrug inclinado apoiado no peito (halteres)",dm:"shr",tg:["p","c"],s:"3",r:"12–15",d:"75s",nt:"Banco a 45°, peito apoiado, halteres moderados. Braços retos: eleve os ombros em direção às orelhas, segure 2s no topo, desça em ~3s. Pescoço neutro — olhe para o chão, sem projetar a cabeça. Aprovado no teste (04/12). Se surgir irradiação para o braço direito, dormência ou choque, suspenda."},
      {n:"Dead bug + Pallof press alternados",dm:"deadbug",tg:["f","c"],s:"3",r:"10/lado · 12/lado",d:"45s",nt:"Assoalho pélvico e anti-rotação. Base para controle pélvico e performance sexual."},
      {n:"Extensora",dm:"ext",tg:[],s:"3",r:"12–15",d:"60s",nt:"3ª frequência semanal de quadríceps, ao final da sessão. Perto da falha, excêntrico de 3s, pausa de 1s no topo. Pode ir em bi-set com a panturrilha para poupar tempo."},
      {n:"Panturrilha na Rotary Calf (Technogym)",dm:"pant",tg:[],s:"4",r:"15–20",d:"45s",nt:"Sentado com costas no encosto, antepé na plataforma, joelhos levemente flexionados e fixos — nunca travados. Só o tornozelo trabalha, acompanhando o giro da plataforma. Pausa de 1s no alongamento e no pico, volta em 2s sem encostar as placas. Pernas quase estendidas priorizam o gastrocnêmio. Sem carga axial. 2ª frequência semanal (a outra é terça)."}
    ],
-   info:"Versão de proteção: desenvolvimento overhead suspenso enquanto a cervical está ativa. Deltoide via cabo, sem carga acima da cabeça: lateral e posterior diretos; o anterior já é coberto pelos supinos (elevação frontal removida para abrir espaço à perna). Fecha com extensora e panturrilha. Trapézio superior via shrug apoiado no peito (sem carga axial, pescoço neutro) no lugar da remada alta no cabo — em fase de teste de 2 semanas. Reintrodução de pressão overhead a definir com o especialista."},
+   info:"Versão de proteção: desenvolvimento overhead suspenso enquanto a cervical está ativa. Deltoide via cabo, sem carga acima da cabeça: lateral e posterior diretos; o anterior já é coberto pelos supinos (elevação frontal removida para abrir espaço à perna). Fecha com extensora e panturrilha. Trapézio superior via shrug apoiado no peito (sem carga axial, pescoço neutro) no lugar da remada alta no cabo. Reintrodução de pressão overhead a definir com o especialista."},
   {l:"Sex",n:"Posterior",c:"#5a8a7a",
    foc:"Cadeia posterior + extensora + estabilização lombar ativa — 2x por semana no core",
    tl:[{t:"Aquec.",m:"4min",h:0},{t:"Flexora",m:"12min",h:1},{t:"Extensora",m:"9min",h:1},{t:"Abdução",m:"6min",h:1},{t:"Adução",m:"6min",h:1},{t:"Core lombar",m:"10min",h:1}],
@@ -81,7 +82,7 @@ window.CFG={
    ex:[
      {n:"Puxada articulada pegada aberta (anilhas)",dm:"pulldown",tg:["p"],s:"4",r:"8–10",d:"90s",nt:"Cotovelos apontam para o chão na descida. Puxe pela escápula, não pelo braço. Pescoço neutro — não projete a cabeça à frente nem puxe atrás da nuca. Braços independentes: se um lado chega antes ou o braço direito formiga, reduza a carga e anote. Carga = anilhas por lado."},
      {n:"Remada articulada com apoio peitoral (anilhas)",dm:"row",tg:["c"],s:"4",r:"10–12",d:"75s",nt:"Tronco totalmente apoiado — zera a variável lombar e cervical. Carga progressiva aqui. Peito colado no apoio a série toda. Pegada da máquina (pronada ou neutra): registre qual — pronada puxa mais trapézio médio/deltoide posterior. Carga = anilhas por lado + altura do banco."},
-     {n:"Remada polia baixa pegada neutra",dm:"rowlow",tg:[],s:"3",r:"12–15",d:"60s",nt:"Espessura do meio das costas. Cotovelos colados ao corpo na chegada."},
+     {n:"Remada polia baixa pegada neutra",dm:"rowlow",tg:[],s:"3",r:"12–15",d:"60s",nt:"Espessura do meio das costas. Puxe os cotovelos em direção ao quadril, colados ao corpo, e segure 1s no pico."},
      {n:"Rosca direta barra EZ",dm:"rosca",tg:["p"],s:"3",r:"10–12",d:"75s",nt:"Sem balanço de tronco — isola bíceps com qualidade."},
      {n:"Rosca martelo simultânea",dm:"martelo",tg:[],s:"3",r:"12",d:"60s",nt:"Braquiorradial e bíceps — volume de braço completo. Simultânea, não alternada."}
    ],

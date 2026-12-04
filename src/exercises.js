@@ -509,6 +509,25 @@ export const EX = {
       k.cable(J, [0.58, 2.05, 0]);
     }
   },
+  pullsa: {
+    day: 'Segunda · Peito', title: 'Pulldown de braços estendidos', sub: '3 × 12–15 · bi-set com tríceps corda',
+    mus: [['lat'], ['tri', 'abs']],
+    base: { up: [0.3, 1, 0], ep: [-0.4, -0.3, 1] },
+    keys: [{ arm: [0.66, 1.66, 0.13] }, { arm: [0.62, 1.22, 0.18] }, { arm: [0.27, 0.9, 0.24] }],
+    ph: std({ path: [0, 1, 2], up: 1, hold: 1, down: 3, n1: 'Puxada', n2: 'Nas coxas', n3: 'Retorno', t: [
+      'Polia alta com corda, um passo atrás, leve inclinação pelo quadril, cotovelos quase estendidos, mãos à altura da testa.',
+      'Leve as mãos em arco até as coxas em ~1s. O ângulo do cotovelo não muda.',
+      'Pausa de 1s com as mãos ao lado das coxas e os ombros longe das orelhas.',
+      'Volte em 3s até a altura da testa, sem arquear a lombar.'] }),
+    cues: [['costelas para baixo, pescoço neutro', 'ok'], ['cotovelos fixos, quase estendidos', 'ok'], ['puxe com a dorsal', 'hot', [1, 2]]],
+    eq(k) {
+      const { R, V, M } = k;
+      k.stack(1.12, 0, 2.3, 0.3); k.pulley([1.0, 2.2, 0]);
+      const J = () => k.gripMid().lerp(V(1.0, 2.2, 0), 0.14);
+      [0, 1].forEach(i => k.link(J, () => R.grip[i], 0.012, M.rope));
+      k.cable(J, [1.0, 2.2, 0]);
+    }
+  },
   triv: {
     day: 'Segunda · Peito', title: 'Tríceps pushdown com barra V', sub: '3 × 8–10 · carga mais alta',
     mus: [['tri'], []],
