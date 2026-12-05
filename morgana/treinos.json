@@ -441,9 +441,25 @@
       "ts": "2026-12-04T13:08",
       "texto": "Meu café da manhã hoje com uma fatia de queijo e uma de presunto e um café preto e mais ou menos umas 80 ml o ponto considera só uma fatia tá eu não como duas almoço almoço teve 120 de arroz 80 de flocão de milho com ovo e teve três ovos ele não é frito ele é como se eu fosse frito mas é feito na manteiga tá",
       "recebido": "2026-12-04T16:08"
+    },
+    {
+      "t": "dieta",
+      "id": "mxacrlrj9unnb2",
+      "d": "2026-12-05",
+      "ts": "2026-12-05T08:52",
+      "texto": "Meu café da manhã hoje foi uma tortilha um rape 10 né com uma fatia de queijo mussarela e uma fatia de presunto magro",
+      "recebido": "2026-12-05T11:52"
+    },
+    {
+      "t": "dieta",
+      "id": "mxacsf4kfh04ra",
+      "d": "2026-12-05",
+      "ts": "2026-12-05T08:52",
+      "texto": "Ontem eu jantei dois bolinhos dois pãezinhos de queijo no caso e duas pequenas fatias de pizza",
+      "recebido": "2026-12-05T11:52"
     }
   ],
-  "ultimoId": "vCqlMm0FuzvH",
+  "ultimoId": "k2dKZdG0vkJE",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
