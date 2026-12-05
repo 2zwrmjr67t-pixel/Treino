@@ -3241,20 +3241,22 @@
       ],
       "lt": [
         {
-          "n": "Costela bovina assada (~500 g com osso, ~375 g comestível)",
-          "k": 1400,
-          "p": 108,
+          "n": "Costela bovina assada (150 g)",
+          "k": 560,
+          "p": 43,
           "c": 0,
-          "f": 104,
+          "f": 42,
           "src": "mx9gq882ul9e2q"
-        },
+        }
+      ],
+      "janta": [
         {
-          "n": "Batata cozida (10 pequenas, ~400 g)",
-          "k": 208,
-          "p": 5,
-          "c": 48,
-          "f": 0,
-          "src": "mx9gq882ul9e2q"
+          "n": "Pizza (7–8 fatias, sabor não informado)",
+          "k": 1950,
+          "p": 83,
+          "c": 225,
+          "f": 75,
+          "src": "chat-joao-2026-12-04-janta"
         }
       ]
     }
@@ -3812,10 +3814,10 @@
       "f": 106
     },
     "2026-12-04": {
-      "k": 2613,
-      "p": 186,
-      "c": 181,
-      "f": 121
+      "k": 3515,
+      "p": 199,
+      "c": 358,
+      "f": 134
     }
   },
   "avaliacoesProf": [
@@ -4167,7 +4169,7 @@
     "mx9gq882ul9e2q": {
       "d": "2026-12-04",
       "slot": "lt",
-      "k": 1608
+      "k": 560
     }
   }
 }
