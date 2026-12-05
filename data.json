@@ -3333,11 +3333,11 @@
       ],
       "janta": [
         {
-          "n": "X-salada (previsto)",
-          "k": 600,
-          "p": 30,
-          "c": 45,
-          "f": 32,
+          "n": "X-salada sem maionese, 2 hambúrgueres (~180 g), 1 fatia de queijo (previsto)",
+          "k": 670,
+          "p": 49,
+          "c": 30,
+          "f": 37,
           "src": "chat-joao-2026-12-05-janta"
         }
       ]
@@ -3902,10 +3902,10 @@
       "f": 134
     },
     "2026-12-05": {
-      "k": 2968,
-      "p": 162,
-      "c": 304,
-      "f": 116
+      "k": 3038,
+      "p": 181,
+      "c": 289,
+      "f": 121
     }
   },
   "avaliacoesProf": [
