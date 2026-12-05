@@ -457,9 +457,17 @@
       "ts": "2026-12-05T08:52",
       "texto": "Ontem eu jantei dois bolinhos dois pãezinhos de queijo no caso e duas pequenas fatias de pizza",
       "recebido": "2026-12-05T11:52"
+    },
+    {
+      "t": "dieta",
+      "id": "mxaxlljs2uu2yr",
+      "d": "2026-12-05",
+      "ts": "2026-12-05T18:35",
+      "texto": "Eu almocei mais ou menos umas 200 g de aipim e Uma coxa e uma sobrecoxa feita na churrasqueira à tarde eu comi uns sorvete um buffet de sorvete que deu em torno de 200 g eu também comi três enroladinho de salsicha feito no forno também foi comido um bolinho de coalhada e mais ou menos umas 80 ml de salada de fruta",
+      "recebido": "2026-12-05T21:35"
     }
   ],
-  "ultimoId": "k2dKZdG0vkJE",
+  "ultimoId": "ci28CH0G5Abw",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
