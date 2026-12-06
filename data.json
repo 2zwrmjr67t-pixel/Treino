@@ -3485,6 +3485,22 @@
           "c": 1,
           "f": 0,
           "src": "chat-joao-2026-12-06-janta"
+        },
+        {
+          "n": "Pão de hambúrguer (1 un, ~60 g)",
+          "k": 165,
+          "p": 5,
+          "c": 29,
+          "f": 3,
+          "src": "chat-joao-2026-12-06-janta"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "chat-joao-2026-12-06-shake-noite"
         }
       ]
     }
@@ -4054,10 +4070,10 @@
       "f": 121
     },
     "2026-12-06": {
-      "k": 2630,
-      "p": 141,
-      "c": 214,
-      "f": 135
+      "k": 3276,
+      "p": 179,
+      "c": 312,
+      "f": 144
     }
   },
   "avaliacoesProf": [
