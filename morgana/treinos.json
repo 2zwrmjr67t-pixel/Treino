@@ -489,9 +489,17 @@
       "ts": "2026-12-06T19:40",
       "texto": "Almoço eu comi mais ou menos umas 180 de carne foi costela ao meio-dia e batata assada no forno à tarde eu comi mais ou menos umas 100 de batata de pipoca desculpa entre salgado e doce e agora à noite a janta vai ser hambúrguer feito em casa",
       "recebido": "2026-12-06T22:40"
+    },
+    {
+      "t": "dieta",
+      "id": "mxchcr8gz69e3t",
+      "d": "2026-12-06",
+      "ts": "2026-12-06T20:36",
+      "texto": "Eu comi 1/4 só do do pão do hambúrguer e a carne pesava crua 180 g do hambúrguer então só pra saber depois de feita ela deve ter reduzido um pouco a janta",
+      "recebido": "2026-12-06T23:36"
     }
   ],
-  "ultimoId": "UZIrFaxtVyc2",
+  "ultimoId": "wKbPM7RwJ6Re",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
