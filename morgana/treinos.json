@@ -481,9 +481,17 @@
       "ts": "2026-12-06T09:47",
       "texto": "Café da manhã foi ovo mexido com fatias duas fatias grandes de pão colonial e três fatias generosas de bacon três bolinhas de queijo pequeno um pão um bolinho de coalhada duas mordidas no pastel de queijo um pedacinho de panetone",
       "recebido": "2026-12-06T12:47"
+    },
+    {
+      "t": "dieta",
+      "id": "mxcfdcbr9pdfhd",
+      "d": "2026-12-06",
+      "ts": "2026-12-06T19:40",
+      "texto": "Almoço eu comi mais ou menos umas 180 de carne foi costela ao meio-dia e batata assada no forno à tarde eu comi mais ou menos umas 100 de batata de pipoca desculpa entre salgado e doce e agora à noite a janta vai ser hambúrguer feito em casa",
+      "recebido": "2026-12-06T22:40"
     }
   ],
-  "ultimoId": "qZegOMb1JZrl",
+  "ultimoId": "UZIrFaxtVyc2",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
