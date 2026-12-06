@@ -942,6 +942,114 @@
           "f": 0,
           "src": "mxaxlljs2uu2yr"
         }
+      ],
+      "janta": [
+        {
+          "n": "X-coração (1/2 un)",
+          "k": 330,
+          "p": 18,
+          "c": 25,
+          "f": 17,
+          "src": "mxb3u6e768m7qe"
+        }
+      ]
+    },
+    "2026-12-06": {
+      "cafe": [
+        {
+          "n": "Ovo mexido (~2 ovos)",
+          "k": 180,
+          "p": 12,
+          "c": 1,
+          "f": 14,
+          "src": "mxbu61jz3czmqv"
+        },
+        {
+          "n": "Pão colonial (2 fatias grandes, ~100 g)",
+          "k": 280,
+          "p": 8,
+          "c": 52,
+          "f": 4,
+          "src": "mxbu61jz3czmqv"
+        },
+        {
+          "n": "Bacon (3 fatias generosas, ~30 g)",
+          "k": 160,
+          "p": 11,
+          "c": 0,
+          "f": 13,
+          "src": "mxbu61jz3czmqv"
+        },
+        {
+          "n": "Bolinhas de queijo pequenas (3 un)",
+          "k": 150,
+          "p": 3,
+          "c": 18,
+          "f": 7,
+          "src": "mxbu61jz3czmqv"
+        },
+        {
+          "n": "Bolinho de coalhada (1 un)",
+          "k": 150,
+          "p": 4,
+          "c": 20,
+          "f": 6,
+          "src": "mxbu61jz3czmqv"
+        },
+        {
+          "n": "Pastel de queijo (2 mordidas, ~30 g)",
+          "k": 95,
+          "p": 3,
+          "c": 9,
+          "f": 5,
+          "src": "mxbu61jz3czmqv"
+        },
+        {
+          "n": "Panetone (1 pedacinho, ~20 g)",
+          "k": 70,
+          "p": 1,
+          "c": 11,
+          "f": 2,
+          "src": "mxbu61jz3czmqv"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Costela bovina assada (~180 g)",
+          "k": 670,
+          "p": 52,
+          "c": 0,
+          "f": 50,
+          "src": "mxcfdcbr9pdfhd"
+        },
+        {
+          "n": "Batata assada no forno (~150 g)",
+          "k": 160,
+          "p": 3,
+          "c": 28,
+          "f": 4,
+          "src": "mxcfdcbr9pdfhd"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Pipoca salgada e doce (~100 g)",
+          "k": 450,
+          "p": 8,
+          "c": 70,
+          "f": 16,
+          "src": "mxcfdcbr9pdfhd"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Hambúrguer caseiro (pão + carne ~120 g + queijo) (previsto)",
+          "k": 550,
+          "p": 32,
+          "c": 35,
+          "f": 30,
+          "src": "mxcfdcbr9pdfhd"
+        }
       ]
     }
   },
@@ -1195,6 +1303,21 @@
       "d": "2026-12-05",
       "slot": "almoco",
       "k": 1710
+    },
+    "mxb3u6e768m7qe": {
+      "d": "2026-12-05",
+      "slot": "janta",
+      "k": 330
+    },
+    "mxbu61jz3czmqv": {
+      "d": "2026-12-06",
+      "slot": "cafe",
+      "k": 1085
+    },
+    "mxcfdcbr9pdfhd": {
+      "d": "2026-12-06",
+      "slot": "almoco",
+      "k": 1830
     }
   },
   "totais": {
@@ -1253,10 +1376,16 @@
       "f": 57
     },
     "2026-12-05": {
-      "k": 1906,
-      "p": 86,
-      "c": 212,
-      "f": 79
+      "k": 2236,
+      "p": 104,
+      "c": 237,
+      "f": 96
+    },
+    "2026-12-06": {
+      "k": 2915,
+      "p": 137,
+      "c": 244,
+      "f": 151
     }
   }
 }

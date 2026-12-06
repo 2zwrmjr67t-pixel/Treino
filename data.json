@@ -3341,6 +3341,66 @@
           "src": "chat-joao-2026-12-05-janta"
         }
       ]
+    },
+    "2026-12-06": {
+      "cafe": [
+        {
+          "n": "Pastel de queijo caseiro (1/2 un, ~60 g)",
+          "k": 190,
+          "p": 6,
+          "c": 18,
+          "f": 11,
+          "src": "mxbu5sg61sdct6"
+        },
+        {
+          "n": "Torrada simples (1/2 un)",
+          "k": 45,
+          "p": 1,
+          "c": 8,
+          "f": 1,
+          "src": "mxbu5sg61sdct6"
+        },
+        {
+          "n": "Bacon (2 tiras, ~16 g)",
+          "k": 85,
+          "p": 6,
+          "c": 0,
+          "f": 7,
+          "src": "mxbu5sg61sdct6"
+        },
+        {
+          "n": "Ovo mexido (um pouco, ~1/2 ovo)",
+          "k": 55,
+          "p": 4,
+          "c": 0,
+          "f": 4,
+          "src": "mxbu5sg61sdct6"
+        },
+        {
+          "n": "Bolinho de coalhada (1 un)",
+          "k": 150,
+          "p": 4,
+          "c": 20,
+          "f": 6,
+          "src": "mxbu5sg61sdct6"
+        },
+        {
+          "n": "Café com leite (~200 ml)",
+          "k": 80,
+          "p": 4,
+          "c": 8,
+          "f": 3,
+          "src": "mxbu5sg61sdct6"
+        },
+        {
+          "n": "Panetone (2 pedaços pequenos, ~30 g)",
+          "k": 105,
+          "p": 2,
+          "c": 17,
+          "f": 3,
+          "src": "mxbu5sg61sdct6"
+        }
+      ]
     }
   },
   "dobras": [
@@ -3906,6 +3966,12 @@
       "p": 181,
       "c": 289,
       "f": 121
+    },
+    "2026-12-06": {
+      "k": 710,
+      "p": 27,
+      "c": 71,
+      "f": 35
     }
   },
   "avaliacoesProf": [
@@ -4258,6 +4324,11 @@
       "d": "2026-12-04",
       "slot": "lt",
       "k": 560
+    },
+    "mxbu5sg61sdct6": {
+      "d": "2026-12-06",
+      "slot": "cafe",
+      "k": 710
     }
   }
 }
