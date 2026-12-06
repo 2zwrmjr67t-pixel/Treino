@@ -465,9 +465,17 @@
       "ts": "2026-12-05T18:35",
       "texto": "Eu almocei mais ou menos umas 200 g de aipim e Uma coxa e uma sobrecoxa feita na churrasqueira à tarde eu comi uns sorvete um buffet de sorvete que deu em torno de 200 g eu também comi três enroladinho de salsicha feito no forno também foi comido um bolinho de coalhada e mais ou menos umas 80 ml de salada de fruta",
       "recebido": "2026-12-05T21:35"
+    },
+    {
+      "t": "dieta",
+      "id": "mxb3u6e768m7qe",
+      "d": "2026-12-05",
+      "ts": "2026-12-05T21:30",
+      "texto": "A janta de hoje Foi meio X coração",
+      "recebido": "2026-12-06T00:30"
     }
   ],
-  "ultimoId": "ci28CH0G5Abw",
+  "ultimoId": "IcjwALJy6MeG",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
