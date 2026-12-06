@@ -654,9 +654,17 @@
       "ts": "2026-12-04T17:55",
       "texto": "Carol vou comer agora umas 500 g de costela com 10 batatas",
       "recebido": "2026-12-04T20:55"
+    },
+    {
+      "t": "dieta",
+      "id": "mxbu5sg61sdct6",
+      "d": "2026-12-06",
+      "ts": "2026-12-06T09:46",
+      "texto": "Meio pastel de queijo caseiro do da colônia fantástico muito gostoso comendo inclusive uma meia torrada simples e uma tira duas de bacon com um pouco de ovo só e um bolinho de coalhada além de café com leite eu fiz duas provas de pedaço pequenas de panetone",
+      "recebido": "2026-12-06T12:46"
     }
   ],
-  "ultimoId": "BtVFgdnvORfL",
+  "ultimoId": "4EPFUoQrX7x9",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
