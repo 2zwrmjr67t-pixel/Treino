@@ -3503,6 +3503,102 @@
           "src": "chat-joao-2026-12-06-shake-noite"
         }
       ]
+    },
+    "2026-12-07": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mxd607h7it4zpx"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxd608mq657ck2"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxd60g6d1h1kfc"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxdlz32ax2cliu"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Carne moída cozida (200 g)",
+          "k": 440,
+          "p": 60,
+          "c": 0,
+          "f": 22,
+          "src": "mxdlq5wlsg2q4l"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 0,
+          "src": "mxdlq5wlsg2q4l"
+        },
+        {
+          "n": "Rúcula (60 g)",
+          "k": 15,
+          "p": 2,
+          "c": 2,
+          "f": 0,
+          "src": "mxdlq5wlsg2q4l"
+        },
+        {
+          "n": "Panetone Bacio di Latte (pedaço pequeno, ~30 g) — sobremesa",
+          "k": 125,
+          "p": 2,
+          "c": 17,
+          "f": 5,
+          "src": "mxdlqwmnqq6z89"
+        },
+        {
+          "n": "Pera (1 un, ~150 g)",
+          "k": 80,
+          "p": 0,
+          "c": 21,
+          "f": 0,
+          "src": "mxdlqwmnqq6z89"
+        },
+        {
+          "n": "Bolo de coalhada (1 pedaço/un)",
+          "k": 150,
+          "p": 4,
+          "c": 20,
+          "f": 6,
+          "src": "mxdlqwmnqq6z89"
+        },
+        {
+          "n": "Doce de leite (2 colheres de chá, ~14 g)",
+          "k": 45,
+          "p": 1,
+          "c": 8,
+          "f": 1,
+          "src": "mxdlqwmnqq6z89"
+        }
+      ]
     }
   },
   "dobras": [
@@ -4074,6 +4170,12 @@
       "p": 179,
       "c": 312,
       "f": 144
+    },
+    "2026-12-07": {
+      "k": 2623,
+      "p": 181,
+      "c": 332,
+      "f": 57
     }
   },
   "avaliacoesProf": [
@@ -4431,6 +4533,36 @@
       "d": "2026-12-06",
       "slot": "cafe",
       "k": 710
+    },
+    "mxd607h7it4zpx": {
+      "d": "2026-12-07",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mxd608mq657ck2": {
+      "d": "2026-12-07",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mxd60g6d1h1kfc": {
+      "d": "2026-12-07",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mxdlz32ax2cliu": {
+      "d": "2026-12-07",
+      "slot": "lt",
+      "k": 481
+    },
+    "mxdlq5wlsg2q4l": {
+      "d": "2026-12-07",
+      "slot": "almoco",
+      "k": 737
+    },
+    "mxdlqwmnqq6z89": {
+      "d": "2026-12-07",
+      "slot": "almoco",
+      "k": 400
     }
   }
 }

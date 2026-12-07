@@ -1043,12 +1043,90 @@
       ],
       "janta": [
         {
-          "n": "Hambúrguer caseiro (pão + carne ~120 g + queijo) (previsto)",
-          "k": 550,
-          "p": 32,
-          "c": 35,
-          "f": 30,
-          "src": "mxcfdcbr9pdfhd"
+          "n": "Pão de hambúrguer (1/4 un, ~15 g)",
+          "k": 40,
+          "p": 1,
+          "c": 7,
+          "f": 1,
+          "src": "mxchcr8gz69e3t"
+        },
+        {
+          "n": "Hambúrguer caseiro (carne 180 g crua)",
+          "k": 380,
+          "p": 34,
+          "c": 0,
+          "f": 27,
+          "src": "mxchcr8gz69e3t"
+        },
+        {
+          "n": "Queijo (1 fatia) — mantido do previsto",
+          "k": 70,
+          "p": 5,
+          "c": 0,
+          "f": 5,
+          "src": "mxchcr8gz69e3t"
+        }
+      ]
+    },
+    "2026-12-07": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, whey 1 scoop, psyllium ~5 g)",
+          "k": 180,
+          "p": 24,
+          "c": 14,
+          "f": 2,
+          "src": "mxdp0wi599gyw7"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxdp0wi599gyw7"
+        },
+        {
+          "n": "Pão de forma 1 fatia + queijo 1 fatia + presunto 1 fatia",
+          "k": 141,
+          "p": 9,
+          "c": 12,
+          "f": 7,
+          "src": "mxdp0wi599gyw7"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "mxdp1qgxyljv40"
+        },
+        {
+          "n": "Carne moída blend patinho + alcatra, cozida (100 g)",
+          "k": 220,
+          "p": 27,
+          "c": 0,
+          "f": 12,
+          "src": "mxdp1qgxyljv40"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxdp2ilf06ti8b"
+        },
+        {
+          "n": "Panetone Bacio di Latte chocolate (1 fatia, ~70 g)",
+          "k": 290,
+          "p": 5,
+          "c": 40,
+          "f": 12,
+          "src": "mxdp2ilf06ti8b"
         }
       ]
     }
@@ -1163,6 +1241,9 @@
     },
     "2026-12-04": {
       "cardio": "Zona 2 — Base"
+    },
+    "2026-12-07": {
+      "musc": "Inferiores A"
     }
   },
   "exames": [],
@@ -1318,6 +1399,26 @@
       "d": "2026-12-06",
       "slot": "almoco",
       "k": 1830
+    },
+    "mxchcr8gz69e3t": {
+      "d": "2026-12-06",
+      "slot": "janta",
+      "k": 490
+    },
+    "mxdp0wi599gyw7": {
+      "d": "2026-12-07",
+      "slot": "cafe",
+      "k": 323
+    },
+    "mxdp1qgxyljv40": {
+      "d": "2026-12-07",
+      "slot": "almoco",
+      "k": 348
+    },
+    "mxdp2ilf06ti8b": {
+      "d": "2026-12-07",
+      "slot": "almoco",
+      "k": 292
     }
   },
   "totais": {
@@ -1382,10 +1483,16 @@
       "f": 96
     },
     "2026-12-06": {
-      "k": 2915,
-      "p": 137,
-      "c": 244,
-      "f": 151
+      "k": 2855,
+      "p": 145,
+      "c": 216,
+      "f": 154
+    },
+    "2026-12-07": {
+      "k": 963,
+      "p": 68,
+      "c": 94,
+      "f": 33
     }
   }
 }
