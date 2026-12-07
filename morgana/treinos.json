@@ -497,9 +497,105 @@
       "ts": "2026-12-06T20:36",
       "texto": "Eu comi 1/4 só do do pão do hambúrguer e a carne pesava crua 180 g do hambúrguer então só pra saber depois de feita ela deve ter reduzido um pouco a janta",
       "recebido": "2026-12-06T23:36"
+    },
+    {
+      "t": "dieta",
+      "id": "mxdp0wi599gyw7",
+      "d": "2026-12-07",
+      "ts": "2026-12-07T16:58",
+      "texto": "Hoje após o treino, café preto no café da manhã tambem uma fatia de pão com uma de queijo e uma de presunto só que antes de cê teve o pré treino então teve um shake com 200 ml de água de coco, uma dose de w nhe e uma dose pequena de psyllium.",
+      "recebido": "2026-12-07T19:58"
+    },
+    {
+      "t": "treino",
+      "id": "mxdp11upgtf4oa",
+      "d": "2026-12-07",
+      "dia": "Inferiores A",
+      "ini": "07:12",
+      "dur": null,
+      "ex": [
+        [
+          "Hip thrust (barra ou máquina)",
+          30.0,
+          0
+        ],
+        [
+          "Stiff com halteres",
+          12.0,
+          0
+        ],
+        [
+          "Cadeira flexora",
+          35.0,
+          0
+        ],
+        [
+          "Abdução de quadril na máquina",
+          55.0,
+          0
+        ],
+        [
+          "Prancha alta com toque no ombro",
+          null,
+          0
+        ]
+      ],
+      "recebido": "2026-12-07T19:58"
+    },
+    {
+      "t": "dieta",
+      "id": "mxdp1qgxyljv40",
+      "d": "2026-12-07",
+      "ts": "2026-12-07T16:59",
+      "texto": "No almoço teve 100 de arroz e sem de carne moída foi um Blandy de patinho e de alcatra",
+      "recebido": "2026-12-07T19:59"
+    },
+    {
+      "t": "dieta",
+      "id": "mxdp2ilf06ti8b",
+      "d": "2026-12-07",
+      "ts": "2026-12-07T16:59",
+      "texto": "Após o almoço eu tomei um outro café preto e comi uma fatia de panetone bacio do latte chocolate",
+      "recebido": "2026-12-07T19:59"
+    },
+    {
+      "t": "treino",
+      "id": "mxdp3hbls2jn4d",
+      "d": "2026-12-07",
+      "dia": "Inferiores A",
+      "ini": "17:00",
+      "dur": 0.0,
+      "ex": [
+        [
+          "Hip thrust (barra ou máquina)",
+          30.0,
+          1
+        ],
+        [
+          "Stiff com halteres",
+          12.0,
+          1
+        ],
+        [
+          "Cadeira flexora",
+          35.0,
+          1
+        ],
+        [
+          "Abdução de quadril na máquina",
+          55.0,
+          1
+        ],
+        [
+          "Prancha alta com toque no ombro",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-07T20:00"
     }
   ],
-  "ultimoId": "wKbPM7RwJ6Re",
+  "ultimoId": "JLhUhtOQzr9A",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

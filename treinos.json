@@ -698,9 +698,37 @@
       "c": 12,
       "f": 7,
       "recebido": "2026-12-07T11:06"
+    },
+    {
+      "t": "dieta",
+      "id": "mxdlq5wlsg2q4l",
+      "d": "2026-12-07",
+      "ts": "2026-12-07T15:26",
+      "texto": "Almocei 200 g de carne moída com 220 g de arroz e uns 60 g de rúcula",
+      "recebido": "2026-12-07T18:26"
+    },
+    {
+      "t": "dieta",
+      "id": "mxdlqwmnqq6z89",
+      "d": "2026-12-07",
+      "ts": "2026-12-07T15:26",
+      "texto": "Sobremesa eu comi um pedaço pequenininha de panetone da baccio de latte uma pera e um bolo de coalhada com duas colheres de chá de doce de leite",
+      "recebido": "2026-12-07T18:26"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxdlz32ax2cliu",
+      "d": "2026-12-07",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-07T18:33"
     }
   ],
-  "ultimoId": "rElmPq1V75TP",
+  "ultimoId": "bPt0TsjqEJfL",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
