@@ -662,9 +662,45 @@
       "ts": "2026-12-06T09:46",
       "texto": "Meio pastel de queijo caseiro do da colônia fantástico muito gostoso comendo inclusive uma meia torrada simples e uma tira duas de bacon com um pouco de ovo só e um bolinho de coalhada além de café com leite eu fiz duas provas de pedaço pequenas de panetone",
       "recebido": "2026-12-06T12:46"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxd607h7it4zpx",
+      "d": "2026-12-07",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-07T11:06"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxd608mq657ck2",
+      "d": "2026-12-07",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-07T11:06"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxd60g6d1h1kfc",
+      "d": "2026-12-07",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-07T11:06"
     }
   ],
-  "ultimoId": "4EPFUoQrX7x9",
+  "ultimoId": "rElmPq1V75TP",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
