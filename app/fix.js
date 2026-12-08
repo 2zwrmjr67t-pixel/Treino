@@ -1,4 +1,4 @@
-/* Correções só do app da Morgana (carregado depois de ../app/app.js; não afeta o app do João).
+/* Correções do app (carregado depois de app.js, nos apps do João e da Morgana).
    1. Carga salva no celular não é mais desfeita pelo último treino enviado ao abrir/voltar ao app.
    2. Exercícios marcados sobrevivem quando o iPhone recarrega o app (ao sair e voltar).
    3. Treino entra na data em que foi iniciado; botão confirma "Treino enviado ✓".
