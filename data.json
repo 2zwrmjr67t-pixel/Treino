@@ -3598,6 +3598,32 @@
           "f": 1,
           "src": "mxdlqwmnqq6z89"
         }
+      ],
+      "janta": [
+        {
+          "n": "Peito de frango grelhado (200 g)",
+          "k": 318,
+          "p": 64,
+          "c": 0,
+          "f": 5,
+          "src": "chat-joao-2026-12-07-janta"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 0,
+          "src": "chat-joao-2026-12-07-janta"
+        },
+        {
+          "n": "Alface (40 g)",
+          "k": 6,
+          "p": 1,
+          "c": 1,
+          "f": 0,
+          "src": "chat-joao-2026-12-07-janta"
+        }
       ]
     }
   },
@@ -4172,10 +4198,10 @@
       "f": 144
     },
     "2026-12-07": {
-      "k": 2623,
-      "p": 181,
-      "c": 332,
-      "f": 57
+      "k": 3229,
+      "p": 252,
+      "c": 395,
+      "f": 62
     }
   },
   "avaliacoesProf": [
@@ -4333,6 +4359,9 @@
     },
     "2026-12-04": {
       "musc": "Costas"
+    },
+    "2026-12-07": {
+      "musc": "Peito"
     }
   },
   "exames": [
