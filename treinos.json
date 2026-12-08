@@ -726,9 +726,55 @@
       "c": 69,
       "f": 6,
       "recebido": "2026-12-07T18:33"
+    },
+    {
+      "t": "treino",
+      "id": "mxekotsniu2d6t",
+      "d": "2026-12-08",
+      "dia": "Pernas",
+      "ini": "07:04",
+      "dur": 40.0,
+      "ex": [
+        [
+          "Extensora",
+          60.0,
+          1
+        ],
+        [
+          "Extensora unilateral alternada",
+          30.0,
+          1
+        ],
+        [
+          "Kickback de glúteo na máquina (apoio de ",
+          40.0,
+          1
+        ],
+        [
+          "Abdução de quadril com tronco inclinado",
+          45.0,
+          1
+        ],
+        [
+          "Flexora sentada",
+          60.0,
+          1
+        ],
+        [
+          "Panturrilha na Rotary Calf (Technogym)",
+          null,
+          1
+        ],
+        [
+          "Adução quadril na máquina",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-08T10:45"
     }
   ],
-  "ultimoId": "bPt0TsjqEJfL",
+  "ultimoId": "yEut4G4hWAYW",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

@@ -593,9 +593,61 @@
         ]
       ],
       "recebido": "2026-12-07T20:00"
+    },
+    {
+      "t": "treino",
+      "id": "mxekqfl0pqhyf1",
+      "d": "2026-12-08",
+      "dia": "Superiores A · Costas",
+      "ini": "07:05",
+      "dur": 41.0,
+      "ex": [
+        [
+          "Puxada frontal pegada aberta",
+          30.0,
+          1
+        ],
+        [
+          "Remada baixa no cabo, pegada neutra",
+          35.0,
+          1
+        ],
+        [
+          "Desenvolvimento com halteres sentada",
+          20.0,
+          1
+        ],
+        [
+          "Elevação lateral no cabo",
+          2.5,
+          1
+        ],
+        [
+          "Face pull com corda",
+          12.5,
+          1
+        ]
+      ],
+      "recebido": "2026-12-08T10:46"
+    },
+    {
+      "t": "dieta",
+      "id": "mxel6nkagi0gq4",
+      "d": "2026-12-08",
+      "ts": "2026-12-08T07:58",
+      "texto": "Ontem a janta foi frango filé de peito de frango 120 g e arroz branco 120g",
+      "recebido": "2026-12-08T10:58"
+    },
+    {
+      "t": "dieta",
+      "id": "mxel86an1evkzn",
+      "d": "2026-12-08",
+      "ts": "2026-12-08T08:00",
+      "texto": "Hoje já teve um shake com 200 ml de água de coco uma dose whey, e uma dose pequena de psillisium",
+      "recebido": "2026-12-08T11:00"
     }
   ],
-  "ultimoId": "JLhUhtOQzr9A",
+  "ultimoId": "Ro8IMndYI31s",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
