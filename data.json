@@ -3625,6 +3625,104 @@
           "src": "chat-joao-2026-12-07-janta"
         }
       ]
+    },
+    "2026-12-08": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 g)",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "chat-joao-2026-12-08-cafe"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Shake pós (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "chat-joao-2026-12-08-lm"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "chat-joao-2026-12-08-lm"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (180 g)",
+          "k": 230,
+          "p": 5,
+          "c": 50,
+          "f": 0,
+          "src": "chat-joao-2026-12-08-almoco"
+        },
+        {
+          "n": "Carne moída cozida (220 g)",
+          "k": 484,
+          "p": 66,
+          "c": 0,
+          "f": 24,
+          "src": "chat-joao-2026-12-08-almoco"
+        },
+        {
+          "n": "Alface (40 g)",
+          "k": 6,
+          "p": 1,
+          "c": 1,
+          "f": 0,
+          "src": "chat-joao-2026-12-08-almoco"
+        },
+        {
+          "n": "Banana (1 un, ~100 g)",
+          "k": 98,
+          "p": 1,
+          "c": 26,
+          "f": 0,
+          "src": "chat-joao-2026-12-08-almoco"
+        },
+        {
+          "n": "Doce de leite (1 colher, ~20 g)",
+          "k": 65,
+          "p": 1,
+          "c": 11,
+          "f": 2,
+          "src": "chat-joao-2026-12-08-almoco"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Pêssego (1 un, ~150 g)",
+          "k": 55,
+          "p": 1,
+          "c": 14,
+          "f": 0,
+          "src": "chat-joao-2026-12-08-lt"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "chat-joao-2026-12-08-lt"
+        },
+        {
+          "n": "Rap10 (1 un) + presunto 2 fatias + queijo 1 fatia",
+          "k": 205,
+          "p": 11,
+          "c": 21,
+          "f": 8,
+          "src": "chat-joao-2026-12-08-lt"
+        }
+      ]
     }
   },
   "dobras": [
@@ -4202,6 +4300,12 @@
       "p": 252,
       "c": 395,
       "f": 62
+    },
+    "2026-12-08": {
+      "k": 2629,
+      "p": 192,
+      "c": 325,
+      "f": 57
     }
   },
   "avaliacoesProf": [
