@@ -772,9 +772,57 @@
         ]
       ],
       "recebido": "2026-12-08T10:45"
+    },
+    {
+      "t": "dieta",
+      "id": "mxfhdqhzolayqy",
+      "d": "2026-12-08",
+      "ts": "2026-12-08T23:00",
+      "texto": "Acabei de comer uma pizza eu acabei de comer uma pizza uns cinco pedaços de pizza de calabresa e portuguesa",
+      "recebido": "2026-12-09T17:48"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxgf9fez53i5hm",
+      "d": "2026-12-09",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-09T17:48"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxgf9g14r2g7oq",
+      "d": "2026-12-09",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-09T17:48"
+    },
+    {
+      "t": "dieta",
+      "id": "mxgfa0uldoarqm",
+      "d": "2026-12-09",
+      "ts": "2026-12-09T14:49",
+      "texto": "Almocei 240 g de massa e 220 de frango adicionalmente eu comi um pedacinho de panetone e também 3/4 de um Alfajor de doce Leite",
+      "recebido": "2026-12-09T17:49"
+    },
+    {
+      "t": "dieta",
+      "id": "mxgfanvdw8kj58",
+      "d": "2026-12-09",
+      "ts": "2026-12-09T14:49",
+      "texto": "A janta de ontem foram seis pedaços de pizza até que eu tinha falado mas não entrou",
+      "recebido": "2026-12-09T17:49"
     }
   ],
-  "ultimoId": "yEut4G4hWAYW",
+  "ultimoId": "wROFOI2bpao9",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
