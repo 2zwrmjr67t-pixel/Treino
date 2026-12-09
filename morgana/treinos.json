@@ -645,9 +645,49 @@
       "ts": "2026-12-08T08:00",
       "texto": "Hoje já teve um shake com 200 ml de água de coco uma dose whey, e uma dose pequena de psillisium",
       "recebido": "2026-12-08T11:00"
+    },
+    {
+      "t": "dieta",
+      "id": "mxg46me7b1pj2r",
+      "d": "2026-12-09",
+      "ts": "2026-12-09T09:38",
+      "texto": "Café da café da manhã teve um shake com uma dose de w nhe en dose pequena de pisyllim, 200 ml de água de coco e uma banana",
+      "recebido": "2026-12-09T12:38"
+    },
+    {
+      "t": "dieta",
+      "id": "mxg470sb2264hk",
+      "d": "2026-12-09",
+      "ts": "2026-12-09T09:38",
+      "texto": "Uma fatia de pão de sanduíche uma fatia de presunto magro uma fatia de queijo mussarela",
+      "recebido": "2026-12-09T12:38"
+    },
+    {
+      "t": "dieta",
+      "id": "mxg48rvxgyo6jx",
+      "d": "2026-12-09",
+      "ts": "2026-12-09T09:40",
+      "texto": "Ontem almoço nós temos 120 g de carne moída e 120 g de arroz mais umas 30 g de salada",
+      "recebido": "2026-12-09T12:40"
+    },
+    {
+      "t": "dieta",
+      "id": "mxg49me404h2ou",
+      "d": "2026-12-09",
+      "ts": "2026-12-09T09:40",
+      "texto": "Ontem ainda, tem 1 fatia de pão, 1 fatia de presunto e 1 fatia de queijo",
+      "recebido": "2026-12-09T12:40"
+    },
+    {
+      "t": "dieta",
+      "id": "mxg4c7s0y85sdc",
+      "d": "2026-12-09",
+      "ts": "2026-12-09T09:42",
+      "texto": "Ontem a tarde 90 g de sorbet de maracujá e 1 bolo doce com canela, 60 g e café preto.\nJanta pizza, 3 fatias.",
+      "recebido": "2026-12-09T12:42"
     }
   ],
-  "ultimoId": "Ro8IMndYI31s",
+  "ultimoId": "prWhyGfJI65h",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
