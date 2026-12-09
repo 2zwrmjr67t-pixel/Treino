@@ -1158,6 +1158,96 @@
           "f": 2,
           "src": "mxel86an1evkzn"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Carne moída cozida (120 g)",
+          "k": 264,
+          "p": 36,
+          "c": 0,
+          "f": 13,
+          "src": "mxg48rvxgyo6jx"
+        },
+        {
+          "n": "Arroz branco cozido (120 g)",
+          "k": 154,
+          "p": 3,
+          "c": 34,
+          "f": 0,
+          "src": "mxg48rvxgyo6jx"
+        },
+        {
+          "n": "Salada (30 g)",
+          "k": 5,
+          "p": 0,
+          "c": 1,
+          "f": 0,
+          "src": "mxg48rvxgyo6jx"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Pão 1 fatia + presunto 1 fatia + queijo 1 fatia",
+          "k": 140,
+          "p": 9,
+          "c": 13,
+          "f": 6,
+          "src": "mxg49me404h2ou"
+        },
+        {
+          "n": "Sorbet de maracujá (90 g)",
+          "k": 110,
+          "p": 0,
+          "c": 27,
+          "f": 0,
+          "src": "mxg4c7s0y85sdc"
+        },
+        {
+          "n": "Bolo doce com canela (60 g)",
+          "k": 220,
+          "p": 4,
+          "c": 34,
+          "f": 8,
+          "src": "mxg4c7s0y85sdc"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxg4c7s0y85sdc"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Pizza (3 fatias)",
+          "k": 840,
+          "p": 33,
+          "c": 90,
+          "f": 36,
+          "src": "mxg4c7s0y85sdc"
+        }
+      ]
+    },
+    "2026-12-09": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, whey 1 scoop, psyllium ~5 g, banana)",
+          "k": 278,
+          "p": 25,
+          "c": 40,
+          "f": 2,
+          "src": "mxg46me7b1pj2r"
+        },
+        {
+          "n": "Pão de sanduíche 1 fatia + presunto magro 1 fatia + mussarela 1 fatia",
+          "k": 140,
+          "p": 9,
+          "c": 13,
+          "f": 6,
+          "src": "mxg470sb2264hk"
+        }
       ]
     }
   },
@@ -1462,6 +1552,31 @@
       "d": "2026-12-08",
       "slot": "cafe",
       "k": 180
+    },
+    "mxg46me7b1pj2r": {
+      "d": "2026-12-09",
+      "slot": "cafe",
+      "k": 278
+    },
+    "mxg470sb2264hk": {
+      "d": "2026-12-09",
+      "slot": "cafe",
+      "k": 140
+    },
+    "mxg48rvxgyo6jx": {
+      "d": "2026-12-08",
+      "slot": "almoco",
+      "k": 423
+    },
+    "mxg49me404h2ou": {
+      "d": "2026-12-08",
+      "slot": "lt",
+      "k": 140
+    },
+    "mxg4c7s0y85sdc": {
+      "d": "2026-12-08",
+      "slot": "lt",
+      "k": 1172
     }
   },
   "totais": {
@@ -1538,10 +1653,16 @@
       "f": 36
     },
     "2026-12-08": {
-      "k": 180,
-      "p": 24,
-      "c": 14,
-      "f": 2
+      "k": 1915,
+      "p": 109,
+      "c": 213,
+      "f": 65
+    },
+    "2026-12-09": {
+      "k": 418,
+      "p": 34,
+      "c": 53,
+      "f": 8
     }
   }
 }

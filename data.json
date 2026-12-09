@@ -3722,6 +3722,70 @@
           "f": 8,
           "src": "chat-joao-2026-12-08-lt"
         }
+      ],
+      "janta": [
+        {
+          "n": "Pizza calabresa/portuguesa (6 pedaços)",
+          "k": 1680,
+          "p": 66,
+          "c": 180,
+          "f": 72,
+          "src": "mxgfanvdw8kj58"
+        }
+      ]
+    },
+    "2026-12-09": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mxgf9fez53i5hm"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxgf9g14r2g7oq"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Massa cozida (240 g)",
+          "k": 360,
+          "p": 12,
+          "c": 72,
+          "f": 3,
+          "src": "mxgfa0uldoarqm"
+        },
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 350,
+          "p": 70,
+          "c": 0,
+          "f": 7,
+          "src": "mxgfa0uldoarqm"
+        },
+        {
+          "n": "Panetone (1 pedaço pequeno, ~40 g)",
+          "k": 140,
+          "p": 3,
+          "c": 22,
+          "f": 5,
+          "src": "mxgfa0uldoarqm"
+        },
+        {
+          "n": "Alfajor de doce de leite (3/4 un, ~38 g)",
+          "k": 165,
+          "p": 2,
+          "c": 25,
+          "f": 6,
+          "src": "mxgfa0uldoarqm"
+        }
       ]
     }
   },
@@ -4302,10 +4366,16 @@
       "f": 62
     },
     "2026-12-08": {
-      "k": 2629,
-      "p": 192,
-      "c": 325,
-      "f": 57
+      "k": 4309,
+      "p": 258,
+      "c": 505,
+      "f": 129
+    },
+    "2026-12-09": {
+      "k": 1539,
+      "p": 127,
+      "c": 183,
+      "f": 32
     }
   },
   "avaliacoesProf": [
@@ -4699,6 +4769,31 @@
       "d": "2026-12-07",
       "slot": "almoco",
       "k": 400
+    },
+    "mxgf9fez53i5hm": {
+      "d": "2026-12-09",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mxgf9g14r2g7oq": {
+      "d": "2026-12-09",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mxgfa0uldoarqm": {
+      "d": "2026-12-09",
+      "slot": "almoco",
+      "k": 1015
+    },
+    "mxgfanvdw8kj58": {
+      "d": "2026-12-08",
+      "slot": "janta",
+      "k": 1680
+    },
+    "mxfhdqhzolayqy": {
+      "d": "2026-12-08",
+      "slot": "janta",
+      "k": 0
     }
   }
 }
