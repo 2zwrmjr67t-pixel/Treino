@@ -820,9 +820,29 @@
       "ts": "2026-12-09T14:49",
       "texto": "A janta de ontem foram seis pedaços de pizza até que eu tinha falado mas não entrou",
       "recebido": "2026-12-09T17:49"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxgqt4g91q2ld1",
+      "d": "2026-12-09",
+      "slot": "lm",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-09T23:11"
+    },
+    {
+      "t": "dieta",
+      "id": "mxgqty0cpby70b",
+      "d": "2026-12-09",
+      "ts": "2026-12-09T20:12",
+      "texto": "Açaí 330ml com banana e paçoca de lanche da tarde",
+      "recebido": "2026-12-09T23:12"
     }
   ],
-  "ultimoId": "wROFOI2bpao9",
+  "ultimoId": "2ikEsjHZPjGT",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
