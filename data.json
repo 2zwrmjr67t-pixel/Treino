@@ -3978,6 +3978,16 @@
           "f": 6,
           "src": "mxhpa08vfiiosw"
         }
+      ],
+      "janta": [
+        {
+          "n": "Assado de tira magro (~350 g, cozido) [est.]",
+          "k": 805,
+          "p": 102,
+          "c": 0,
+          "f": 44,
+          "src": "chat-joao-2026-12-10-janta"
+        }
       ]
     }
   },
@@ -4570,10 +4580,10 @@
       "f": 74
     },
     "2026-12-10": {
-      "k": 2757,
-      "p": 175,
+      "k": 3562,
+      "p": 277,
       "c": 359,
-      "f": 63
+      "f": 107
     }
   },
   "avaliacoesProf": [
@@ -4739,7 +4749,8 @@
       "musc": "Pernas"
     },
     "2026-12-10": {
-      "musc": "Ombros"
+      "musc": "Ombros",
+      "cardio": "Tiros curtos"
     }
   },
   "exames": [
@@ -5050,6 +5061,11 @@
       "d": "2026-12-10",
       "slot": "cafe",
       "k": 91
+    },
+    "chat-joao-2026-12-10-janta": {
+      "d": "2026-12-10",
+      "slot": "janta",
+      "k": 805
     }
   }
 }
