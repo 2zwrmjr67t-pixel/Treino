@@ -785,9 +785,17 @@
       "ts": "2026-12-10T15:56",
       "texto": "1 morango",
       "recebido": "2026-12-10T18:56"
+    },
+    {
+      "t": "dieta",
+      "id": "mxi43tl5newt18",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T19:11",
+      "texto": "Pipoca salgada 120g",
+      "recebido": "2026-12-10T22:11"
     }
   ],
-  "ultimoId": "fkAUlOfepQle",
+  "ultimoId": "1RnwYzxVwT7g",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
