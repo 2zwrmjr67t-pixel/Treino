@@ -840,9 +840,130 @@
       "ts": "2026-12-09T20:12",
       "texto": "Açaí 330ml com banana e paçoca de lanche da tarde",
       "recebido": "2026-12-09T23:12"
+    },
+    {
+      "t": "treino",
+      "id": "mxhewodajemyxt",
+      "d": "2026-12-10",
+      "dia": "Ombros",
+      "ini": "06:57",
+      "dur": 29.0,
+      "ex": [
+        [
+          "Elevação lateral no cabo baixo bilateral",
+          5.0,
+          1
+        ],
+        [
+          "Face pull com corda",
+          25.0,
+          1
+        ],
+        [
+          "Shrug inclinado apoiado no peito (halter",
+          28.0,
+          1
+        ],
+        [
+          "Dead bug + Pallof press alternados",
+          30.0,
+          1
+        ],
+        [
+          "Extensora",
+          null,
+          1
+        ],
+        [
+          "Panturrilha na Rotary Calf (Technogym)",
+          null,
+          0
+        ]
+      ],
+      "recebido": "2026-12-10T10:26"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhp9gqag1wk0k",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T12:16",
+      "texto": "Na janta de ontem eu comi um Bauru filé basicamente um pão d’água com um filé e um bife de filé tomate alface e um ovo",
+      "recebido": "2026-12-10T15:16"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhp9th37mtkt3",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T12:16",
+      "texto": "Almoço de hoje foram 210 g de arroz 160 de carne moída mais um ovo e umas 20 g de batata cozida junto com a carne moída",
+      "recebido": "2026-12-10T15:16"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxhp9xxqdkaa4m",
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-10T15:16"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxhpa08vfiiosw",
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-10T15:16"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxhpa1nv9emhoo",
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-10T15:16"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhx09xsn73tws",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:53",
+      "texto": "Após o almoço eu comer em torno de 300 g de açaí com uma banana três morangos picados e uma paçoca",
+      "recebido": "2026-12-10T18:53"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxhx0h2purfy06",
+      "d": "2026-12-10",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-10T18:53"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhx15z759ftvj",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:53",
+      "texto": "Não pegou de ontem foi o lanche da tarde o açaí com foi 300 g de açaí com banana ali e paçoca",
+      "recebido": "2026-12-10T18:53"
     }
   ],
-  "ultimoId": "2ikEsjHZPjGT",
+  "ultimoId": "MMO3U27hHc0m",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

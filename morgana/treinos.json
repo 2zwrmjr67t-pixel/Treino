@@ -685,9 +685,93 @@
       "ts": "2026-12-09T09:42",
       "texto": "Ontem a tarde 90 g de sorbet de maracujá e 1 bolo doce com canela, 60 g e café preto.\nJanta pizza, 3 fatias.",
       "recebido": "2026-12-09T12:42"
+    },
+    {
+      "t": "treino",
+      "id": "mxhvpgwg7074b0",
+      "d": "2026-12-10",
+      "dia": "Inferiores B",
+      "ini": "06:59",
+      "dur": 300.0,
+      "ex": [
+        [
+          "Agachamento no smith ou leg press",
+          70.0,
+          1
+        ],
+        [
+          "Afundo búlgaro com halteres",
+          10.0,
+          1
+        ],
+        [
+          "Cadeira extensora",
+          35.0,
+          1
+        ],
+        [
+          "Panturrilha",
+          27.5,
+          1
+        ],
+        [
+          "Prancha lateral",
+          0.1,
+          1
+        ]
+      ],
+      "recebido": "2026-12-10T18:16"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhvqmhns325xb",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:17",
+      "texto": "Ontem a gente almoçou frango eu comi uma 110 g de frango filé de frango e massa foi uma 140 g de massa",
+      "recebido": "2026-12-10T18:17"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhvrlhrcdvo3b",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:18",
+      "texto": "Uma paçoca 18g",
+      "recebido": "2026-12-10T18:18"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhvsou25v98e2",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:19",
+      "texto": "A janta de ontem foi um bife de mais ou menos umas 180 g com presunto e queijo ovo e alface mais ou menos umas 20 g e dois mini cacetinhos vão lá cada um tinha umas 20 g também",
+      "recebido": "2026-12-10T18:19"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhvu1tuil0wdi",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:20",
+      "texto": "Hoje já teve um shake com uma dose de whey, uma dose pequena de psisyllium e 200 ml de água de coco",
+      "recebido": "2026-12-10T18:20"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhvupa8b9dcrk",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:20",
+      "texto": "Uma fatia de pão, uma fatia de queijo e uma fatia de presunto e um café preto",
+      "recebido": "2026-12-10T18:20"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhvvdko2r3nez",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:21",
+      "texto": "Almoço 114g de carne moída, 110 de arroz",
+      "recebido": "2026-12-10T18:21"
     }
   ],
-  "ultimoId": "prWhyGfJI65h",
+  "ultimoId": "dggJigpptABm",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
