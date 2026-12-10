@@ -3903,14 +3903,6 @@
           "src": "mxhp9xxqdkaa4m"
         },
         {
-          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
-          "k": 481,
-          "p": 33,
-          "c": 69,
-          "f": 6,
-          "src": "mxhpa08vfiiosw"
-        },
-        {
           "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
           "k": 160,
           "p": 11,
@@ -3975,6 +3967,16 @@
           "c": 69,
           "f": 6,
           "src": "mxhx0h2purfy06"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxhpa08vfiiosw"
         }
       ]
     }
@@ -5026,7 +5028,7 @@
     },
     "mxhpa08vfiiosw": {
       "d": "2026-12-10",
-      "slot": "cafe",
+      "slot": "lm",
       "k": 481
     },
     "mxhpa1nv9emhoo": {
