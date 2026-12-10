@@ -1248,6 +1248,130 @@
           "f": 6,
           "src": "mxg470sb2264hk"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (110 g)",
+          "k": 175,
+          "p": 35,
+          "c": 0,
+          "f": 4,
+          "src": "mxhvqmhns325xb"
+        },
+        {
+          "n": "Massa cozida (140 g)",
+          "k": 210,
+          "p": 7,
+          "c": 42,
+          "f": 2,
+          "src": "mxhvqmhns325xb"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Bife grelhado (180 g)",
+          "k": 360,
+          "p": 52,
+          "c": 0,
+          "f": 15,
+          "src": "mxhvsou25v98e2"
+        },
+        {
+          "n": "Presunto (1 fatia)",
+          "k": 20,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mxhvsou25v98e2"
+        },
+        {
+          "n": "Queijo (1 fatia)",
+          "k": 60,
+          "p": 4,
+          "c": 1,
+          "f": 5,
+          "src": "mxhvsou25v98e2"
+        },
+        {
+          "n": "Ovo (1 un)",
+          "k": 80,
+          "p": 6,
+          "c": 1,
+          "f": 5,
+          "src": "mxhvsou25v98e2"
+        },
+        {
+          "n": "Alface (20 g)",
+          "k": 3,
+          "p": 0,
+          "c": 1,
+          "f": 0,
+          "src": "mxhvsou25v98e2"
+        },
+        {
+          "n": "Mini cacetinhos (2 x ~20 g)",
+          "k": 120,
+          "p": 4,
+          "c": 24,
+          "f": 1,
+          "src": "mxhvsou25v98e2"
+        }
+      ]
+    },
+    "2026-12-10": {
+      "lt": [
+        {
+          "n": "Paçoca (18 g)",
+          "k": 95,
+          "p": 3,
+          "c": 10,
+          "f": 5,
+          "src": "mxhvrlhrcdvo3b"
+        }
+      ],
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, whey 1 scoop, psyllium ~5 g)",
+          "k": 180,
+          "p": 24,
+          "c": 14,
+          "f": 2,
+          "src": "mxhvu1tuil0wdi"
+        },
+        {
+          "n": "Pão 1 fatia + presunto 1 fatia + queijo 1 fatia",
+          "k": 140,
+          "p": 9,
+          "c": 13,
+          "f": 6,
+          "src": "mxhvupa8b9dcrk"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxhvupa8b9dcrk"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Carne moída cozida (114 g)",
+          "k": 251,
+          "p": 34,
+          "c": 0,
+          "f": 12,
+          "src": "mxhvvdko2r3nez"
+        },
+        {
+          "n": "Arroz branco cozido (110 g)",
+          "k": 141,
+          "p": 3,
+          "c": 31,
+          "f": 0,
+          "src": "mxhvvdko2r3nez"
+        }
       ]
     }
   },
@@ -1367,6 +1491,9 @@
     },
     "2026-12-08": {
       "musc": "Superiores A · Costas"
+    },
+    "2026-12-10": {
+      "musc": "Inferiores B"
     }
   },
   "exames": [],
@@ -1577,6 +1704,36 @@
       "d": "2026-12-08",
       "slot": "lt",
       "k": 1172
+    },
+    "mxhvqmhns325xb": {
+      "d": "2026-12-09",
+      "slot": "almoco",
+      "k": 385
+    },
+    "mxhvrlhrcdvo3b": {
+      "d": "2026-12-10",
+      "slot": "lt",
+      "k": 95
+    },
+    "mxhvsou25v98e2": {
+      "d": "2026-12-09",
+      "slot": "janta",
+      "k": 643
+    },
+    "mxhvu1tuil0wdi": {
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "k": 180
+    },
+    "mxhvupa8b9dcrk": {
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "k": 142
+    },
+    "mxhvvdko2r3nez": {
+      "d": "2026-12-10",
+      "slot": "almoco",
+      "k": 392
     }
   },
   "totais": {
@@ -1659,10 +1816,16 @@
       "f": 65
     },
     "2026-12-09": {
-      "k": 418,
-      "p": 34,
-      "c": 53,
-      "f": 8
+      "k": 1446,
+      "p": 145,
+      "c": 122,
+      "f": 41
+    },
+    "2026-12-10": {
+      "k": 809,
+      "p": 73,
+      "c": 68,
+      "f": 25
     }
   }
 }

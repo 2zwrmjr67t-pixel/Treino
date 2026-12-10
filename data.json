@@ -3786,6 +3786,196 @@
           "f": 6,
           "src": "mxgfa0uldoarqm"
         }
+      ],
+      "lm": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxgqt4g91q2ld1"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Açaí (300 g, polpa) [est.]",
+          "k": 255,
+          "p": 4,
+          "c": 36,
+          "f": 11,
+          "src": "mxgqty0cpby70b"
+        },
+        {
+          "n": "Banana (1 un, ~100 g)",
+          "k": 98,
+          "p": 1,
+          "c": 26,
+          "f": 0,
+          "src": "mxgqty0cpby70b"
+        },
+        {
+          "n": "Paçoca (1 un, ~18 g)",
+          "k": 95,
+          "p": 3,
+          "c": 10,
+          "f": 5,
+          "src": "mxgqty0cpby70b"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Pão d'água (1 un, ~50 g)",
+          "k": 135,
+          "p": 4,
+          "c": 27,
+          "f": 1,
+          "src": "mxhp9gqag1wk0k"
+        },
+        {
+          "n": "Filé bovino grelhado (~150 g)",
+          "k": 330,
+          "p": 48,
+          "c": 0,
+          "f": 14,
+          "src": "mxhp9gqag1wk0k"
+        },
+        {
+          "n": "Ovo (1 un)",
+          "k": 80,
+          "p": 6,
+          "c": 1,
+          "f": 5,
+          "src": "mxhp9gqag1wk0k"
+        },
+        {
+          "n": "Tomate + alface",
+          "k": 10,
+          "p": 1,
+          "c": 2,
+          "f": 0,
+          "src": "mxhp9gqag1wk0k"
+        }
+      ]
+    },
+    "2026-12-10": {
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (210 g)",
+          "k": 268,
+          "p": 6,
+          "c": 58,
+          "f": 0,
+          "src": "mxhp9th37mtkt3"
+        },
+        {
+          "n": "Carne moída cozida (160 g)",
+          "k": 352,
+          "p": 48,
+          "c": 0,
+          "f": 17,
+          "src": "mxhp9th37mtkt3"
+        },
+        {
+          "n": "Ovo (1 un)",
+          "k": 80,
+          "p": 6,
+          "c": 1,
+          "f": 5,
+          "src": "mxhp9th37mtkt3"
+        },
+        {
+          "n": "Batata cozida (20 g)",
+          "k": 17,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "mxhp9th37mtkt3"
+        }
+      ],
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mxhp9xxqdkaa4m"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxhpa08vfiiosw"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxhpa1nv9emhoo"
+        },
+        {
+          "n": "Maçã (pedaço pequeno, ~50 g)",
+          "k": 26,
+          "p": 0,
+          "c": 7,
+          "f": 0,
+          "src": "chat-joao-2026-12-10-madrugada"
+        },
+        {
+          "n": "Doce de leite (1 colher, ~20 g)",
+          "k": 65,
+          "p": 1,
+          "c": 11,
+          "f": 2,
+          "src": "chat-joao-2026-12-10-madrugada"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Açaí (300 g, polpa) [est.]",
+          "k": 255,
+          "p": 4,
+          "c": 36,
+          "f": 11,
+          "src": "mxhx09xsn73tws"
+        },
+        {
+          "n": "Banana (1 un, ~100 g)",
+          "k": 98,
+          "p": 1,
+          "c": 26,
+          "f": 0,
+          "src": "mxhx09xsn73tws"
+        },
+        {
+          "n": "Morangos (3 un, ~45 g)",
+          "k": 15,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "mxhx09xsn73tws"
+        },
+        {
+          "n": "Paçoca (1 un, ~18 g)",
+          "k": 95,
+          "p": 3,
+          "c": 10,
+          "f": 5,
+          "src": "mxhx09xsn73tws"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxhx0h2purfy06"
+        }
       ]
     }
   },
@@ -4372,10 +4562,16 @@
       "f": 129
     },
     "2026-12-09": {
-      "k": 1539,
-      "p": 127,
-      "c": 183,
-      "f": 32
+      "k": 3023,
+      "p": 227,
+      "c": 354,
+      "f": 74
+    },
+    "2026-12-10": {
+      "k": 2757,
+      "p": 175,
+      "c": 359,
+      "f": 63
     }
   },
   "avaliacoesProf": [
@@ -4539,6 +4735,9 @@
     },
     "2026-12-08": {
       "musc": "Pernas"
+    },
+    "2026-12-10": {
+      "musc": "Ombros"
     }
   },
   "exames": [
@@ -4794,6 +4993,61 @@
       "d": "2026-12-08",
       "slot": "janta",
       "k": 0
+    },
+    "mxgqt4g91q2ld1": {
+      "d": "2026-12-09",
+      "slot": "lm",
+      "k": 481
+    },
+    "mxgqty0cpby70b": {
+      "d": "2026-12-09",
+      "slot": "lt",
+      "k": 448
+    },
+    "mxhx15z759ftvj": {
+      "d": null,
+      "slot": null,
+      "k": 0
+    },
+    "mxhp9gqag1wk0k": {
+      "d": "2026-12-09",
+      "slot": "janta",
+      "k": 555
+    },
+    "mxhp9th37mtkt3": {
+      "d": "2026-12-10",
+      "slot": "almoco",
+      "k": 717
+    },
+    "mxhp9xxqdkaa4m": {
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mxhpa08vfiiosw": {
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mxhpa1nv9emhoo": {
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mxhx09xsn73tws": {
+      "d": "2026-12-10",
+      "slot": "lt",
+      "k": 463
+    },
+    "mxhx0h2purfy06": {
+      "d": "2026-12-10",
+      "slot": "lt",
+      "k": 481
+    },
+    "chat-joao-2026-12-10-madrugada": {
+      "d": "2026-12-10",
+      "slot": "cafe",
+      "k": 91
     }
   }
 }
