@@ -769,9 +769,25 @@
       "ts": "2026-12-10T15:21",
       "texto": "Almoço 114g de carne moída, 110 de arroz",
       "recebido": "2026-12-10T18:21"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhx415jw2ogii",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:56",
+      "texto": "Meia maçã verde",
+      "recebido": "2026-12-10T18:56"
+    },
+    {
+      "t": "dieta",
+      "id": "mxhx4zrkjneboi",
+      "d": "2026-12-10",
+      "ts": "2026-12-10T15:56",
+      "texto": "1 morango",
+      "recebido": "2026-12-10T18:56"
     }
   ],
-  "ultimoId": "dggJigpptABm",
+  "ultimoId": "fkAUlOfepQle",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
