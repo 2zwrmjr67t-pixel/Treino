@@ -4009,14 +4009,6 @@
           "src": "mxj346qxnas2y6"
         },
         {
-          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
-          "k": 481,
-          "p": 33,
-          "c": 69,
-          "f": 6,
-          "src": "mxj34a88yg5sct"
-        },
-        {
           "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
           "k": 160,
           "p": 11,
@@ -4049,6 +4041,36 @@
           "c": 50,
           "f": 22,
           "src": "mxj34r9fc6r6v4"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxj34a88yg5sct"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "chat-joao-2026-12-11-tarde"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Pizza napolitana pequena (4 pedaços, inteira) [est.]",
+          "k": 750,
+          "p": 32,
+          "c": 95,
+          "f": 26,
+          "src": "chat-joao-2026-12-11-janta"
         }
       ]
     }
@@ -4648,10 +4670,10 @@
       "f": 129
     },
     "2026-12-11": {
-      "k": 2025,
-      "p": 148,
-      "c": 245,
-      "f": 44
+      "k": 3256,
+      "p": 213,
+      "c": 409,
+      "f": 76
     }
   },
   "avaliacoesProf": [
@@ -5150,7 +5172,7 @@
     },
     "mxj34a88yg5sct": {
       "d": "2026-12-11",
-      "slot": "cafe",
+      "slot": "lm",
       "k": 481
     },
     "mxj34bgrwcpjxx": {
