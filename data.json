@@ -3987,6 +3987,68 @@
           "c": 0,
           "f": 44,
           "src": "chat-joao-2026-12-10-janta"
+        },
+        {
+          "n": "Brownie caseiro de frutas vermelhas (chocolates amargo/ao leite/branco, morango, cacau) (~100 g) [est.]",
+          "k": 420,
+          "p": 5,
+          "c": 50,
+          "f": 22,
+          "src": "mxj341w7lmx707"
+        }
+      ]
+    },
+    "2026-12-11": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mxj346qxnas2y6"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxj34a88yg5sct"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxj34bgrwcpjxx"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (200 g)",
+          "k": 318,
+          "p": 64,
+          "c": 0,
+          "f": 5,
+          "src": "mxj34r9fc6r6v4"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 0,
+          "src": "mxj34r9fc6r6v4"
+        },
+        {
+          "n": "Brownie caseiro de frutas vermelhas (chocolates amargo/ao leite/branco, morango, cacau) (~100 g) [est.]",
+          "k": 420,
+          "p": 5,
+          "c": 50,
+          "f": 22,
+          "src": "mxj34r9fc6r6v4"
         }
       ]
     }
@@ -4580,10 +4642,16 @@
       "f": 74
     },
     "2026-12-10": {
-      "k": 3562,
-      "p": 277,
-      "c": 359,
-      "f": 107
+      "k": 3982,
+      "p": 282,
+      "c": 409,
+      "f": 129
+    },
+    "2026-12-11": {
+      "k": 2025,
+      "p": 148,
+      "c": 245,
+      "f": 44
     }
   },
   "avaliacoesProf": [
@@ -4751,6 +4819,9 @@
     "2026-12-10": {
       "musc": "Ombros",
       "cardio": "Tiros curtos"
+    },
+    "2026-12-11": {
+      "musc": "Posterior"
     }
   },
   "exames": [
@@ -5066,6 +5137,31 @@
       "d": "2026-12-10",
       "slot": "janta",
       "k": 805
+    },
+    "mxj341w7lmx707": {
+      "d": "2026-12-10",
+      "slot": "janta",
+      "k": 420
+    },
+    "mxj346qxnas2y6": {
+      "d": "2026-12-11",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mxj34a88yg5sct": {
+      "d": "2026-12-11",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mxj34bgrwcpjxx": {
+      "d": "2026-12-11",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mxj34r9fc6r6v4": {
+      "d": "2026-12-11",
+      "slot": "almoco",
+      "k": 1020
     }
   }
 }

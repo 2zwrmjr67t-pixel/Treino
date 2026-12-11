@@ -1397,6 +1397,96 @@
           "c": 84,
           "f": 19,
           "src": "mxi43tl5newt18"
+        },
+        {
+          "n": "Assado de tira sem gordura (300 g, cozido) [est.]",
+          "k": 600,
+          "p": 87,
+          "c": 0,
+          "f": 27,
+          "src": "mxj609crcfb2lj"
+        },
+        {
+          "n": "Brownie caseiro (50 g) [est.]",
+          "k": 210,
+          "p": 3,
+          "c": 25,
+          "f": 11,
+          "src": "mxj63mp3c0oinu"
+        }
+      ]
+    },
+    "2026-12-11": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, whey 1 scoop, psyllium ~5 g)",
+          "k": 180,
+          "p": 24,
+          "c": 14,
+          "f": 2,
+          "src": "mxj61wkbxh77ci"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Pão 1 fatia + presunto 1 fatia + queijo 1 fatia",
+          "k": 140,
+          "p": 9,
+          "c": 13,
+          "f": 6,
+          "src": "mxj61wkbxh77ci"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxj61wkbxh77ci"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Sobrecoxa de frango sem pele (110 g)",
+          "k": 237,
+          "p": 31,
+          "c": 0,
+          "f": 13,
+          "src": "mxj62h0tx3aug9"
+        },
+        {
+          "n": "Arroz branco cozido (114 g)",
+          "k": 146,
+          "p": 3,
+          "c": 32,
+          "f": 0,
+          "src": "mxj62h0tx3aug9"
+        },
+        {
+          "n": "Brownie caseiro (80 g) [est.]",
+          "k": 336,
+          "p": 4,
+          "c": 40,
+          "f": 18,
+          "src": "mxj6447xvw9coj"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Pizza napolitana presunto cru e rúcula (meia) [est.]",
+          "k": 500,
+          "p": 24,
+          "c": 60,
+          "f": 18,
+          "src": "mxjirdttbs9pxl"
+        },
+        {
+          "n": "Crostata (meia, ~100 g) [est.]",
+          "k": 400,
+          "p": 5,
+          "c": 55,
+          "f": 18,
+          "src": "mxjirdttbs9pxl"
         }
       ]
     }
@@ -1520,6 +1610,9 @@
     },
     "2026-12-10": {
       "musc": "Inferiores B"
+    },
+    "2026-12-11": {
+      "musc": "Superiores B · Costas"
     }
   },
   "exames": [],
@@ -1775,6 +1868,41 @@
       "d": "2026-12-10",
       "slot": "janta",
       "k": 538
+    },
+    "mxj609crcfb2lj": {
+      "d": "2026-12-10",
+      "slot": "janta",
+      "k": 600
+    },
+    "mxj61wkbxh77ci": {
+      "d": "2026-12-11",
+      "slot": "cafe",
+      "k": 322
+    },
+    "mxj62h0tx3aug9": {
+      "d": "2026-12-11",
+      "slot": "almoco",
+      "k": 383
+    },
+    "mxj63mp3c0oinu": {
+      "d": "2026-12-10",
+      "slot": "janta",
+      "k": 210
+    },
+    "mxj6447xvw9coj": {
+      "d": "2026-12-11",
+      "slot": "almoco",
+      "k": 336
+    },
+    "mxjirdttbs9pxl": {
+      "d": "2026-12-11",
+      "slot": "janta",
+      "k": 900
+    },
+    "mxjiug1jsct2ty": {
+      "d": "2026-12-11",
+      "slot": "janta",
+      "k": 0
     }
   },
   "totais": {
@@ -1863,10 +1991,16 @@
       "f": 41
     },
     "2026-12-10": {
-      "k": 1385,
-      "p": 85,
-      "c": 162,
-      "f": 44
+      "k": 2195,
+      "p": 175,
+      "c": 187,
+      "f": 82
+    },
+    "2026-12-11": {
+      "k": 1941,
+      "p": 100,
+      "c": 214,
+      "f": 75
     }
   }
 }
