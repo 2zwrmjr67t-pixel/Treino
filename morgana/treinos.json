@@ -793,9 +793,101 @@
       "ts": "2026-12-10T19:11",
       "texto": "Pipoca salgada 120g",
       "recebido": "2026-12-10T22:11"
+    },
+    {
+      "t": "treino",
+      "id": "mxiv8m5ls3v0nx",
+      "d": "2026-12-11",
+      "dia": "Superiores B · Costas",
+      "ini": "07:20",
+      "dur": 31.0,
+      "ex": [
+        [
+          "Remada unilateral com halter",
+          12.0,
+          1
+        ],
+        [
+          "Puxada pegada neutra fechada",
+          35.0,
+          0
+        ],
+        [
+          "Supino inclinado com halteres",
+          12.0,
+          1
+        ],
+        [
+          "Elevação lateral com halteres",
+          4.0,
+          1
+        ],
+        [
+          "Crucifixo inverso curvado com halteres",
+          8.0,
+          1
+        ]
+      ],
+      "recebido": "2026-12-11T10:51"
+    },
+    {
+      "t": "dieta",
+      "id": "mxj609crcfb2lj",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T12:52",
+      "texto": "Ontem à noite eu jantei 300 g de assado mentira sem gordura",
+      "recebido": "2026-12-11T15:52"
+    },
+    {
+      "t": "dieta",
+      "id": "mxj61wkbxh77ci",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T12:54",
+      "texto": "Hoje eu já tomei um shake com 200 ml de água de coco uma dose de whey e uma dose de psyllium de pré treino \n\nPós treino uma fatia de pão, uma fatia de queijo e uma fatia de presunto com um café preto",
+      "recebido": "2026-12-11T15:54"
+    },
+    {
+      "t": "dieta",
+      "id": "mxj62h0tx3aug9",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T12:54",
+      "texto": "Almoço foram 110 gde frango sobrecoxa sem pele e sem osso mais 114 de arroz",
+      "recebido": "2026-12-11T15:54"
+    },
+    {
+      "t": "dieta",
+      "id": "mxj63mp3c0oinu",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T12:55",
+      "texto": "Ontem teve após a janta 50g de brownie",
+      "recebido": "2026-12-11T15:55"
+    },
+    {
+      "t": "dieta",
+      "id": "mxj6447xvw9coj",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T12:55",
+      "texto": "Hoje, após o almoço teve 80g de brownie",
+      "recebido": "2026-12-11T15:55"
+    },
+    {
+      "t": "dieta",
+      "id": "mxjirdttbs9pxl",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T18:49",
+      "texto": "A janta foi meia crostata, meia pizza",
+      "recebido": "2026-12-11T21:49"
+    },
+    {
+      "t": "dieta",
+      "id": "mxjiug1jsct2ty",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T18:52",
+      "texto": "A pizza é napolitana de presunto cru e rúcula",
+      "recebido": "2026-12-11T21:52"
     }
   ],
-  "ultimoId": "1RnwYzxVwT7g",
+  "ultimoId": "MQSRDD81ZnN5",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

@@ -961,9 +961,102 @@
       "ts": "2026-12-10T15:53",
       "texto": "Não pegou de ontem foi o lanche da tarde o açaí com foi 300 g de açaí com banana ali e paçoca",
       "recebido": "2026-12-10T18:53"
+    },
+    {
+      "t": "treino",
+      "id": "mxiuw16k3gyo4m",
+      "d": "2026-12-11",
+      "dia": "Posterior",
+      "ini": "07:20",
+      "dur": 22.0,
+      "ex": [
+        [
+          "Flexora deitada bilateral",
+          30.0,
+          1
+        ],
+        [
+          "Extensora",
+          50.0,
+          1
+        ],
+        [
+          "Abdução quadril na máquina",
+          45.0,
+          1
+        ],
+        [
+          "Adução quadril na máquina",
+          50.0,
+          1
+        ],
+        [
+          "Bird dog",
+          null,
+          0
+        ],
+        [
+          "Prancha lateral",
+          null,
+          0
+        ]
+      ],
+      "recebido": "2026-12-11T14:31"
+    },
+    {
+      "t": "dieta",
+      "id": "mxj341w7lmx707",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T11:31",
+      "texto": "Tem que adicionar também que eu comi um brownie de frutas vermelhas que eu faço se não achar no projeto gastronomia foi feito por casa chocolate amargo ao leite tem chocolate branco tem morango tem cacau então eu não consigo te dizer talvez umas 100 g eu comi só pra ter um norte isso ontem de sobremesa da janta",
+      "recebido": "2026-12-11T14:31"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxj346qxnas2y6",
+      "d": "2026-12-11",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-11T14:31"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxj34a88yg5sct",
+      "d": "2026-12-11",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-11T14:32"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxj34bgrwcpjxx",
+      "d": "2026-12-11",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-11T14:32"
+    },
+    {
+      "t": "dieta",
+      "id": "mxj34r9fc6r6v4",
+      "d": "2026-12-11",
+      "ts": "2026-12-11T11:32",
+      "texto": "Hoje de almoço será 200 g de frango 220 de arroz já pode colocar e também a mesma sobremesa de da janta de ontem do do brownie",
+      "recebido": "2026-12-11T14:32"
     }
   ],
-  "ultimoId": "MMO3U27hHc0m",
+  "ultimoId": "SbJnvDQv8yYH",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
