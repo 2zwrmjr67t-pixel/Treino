@@ -1054,9 +1054,41 @@
       "ts": "2026-12-11T11:32",
       "texto": "Hoje de almoço será 200 g de frango 220 de arroz já pode colocar e também a mesma sobremesa de da janta de ontem do do brownie",
       "recebido": "2026-12-11T14:32"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxkltv4nqe4u9k",
+      "d": "2026-12-12",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-12T16:03"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxklu08kxg3wgh",
+      "d": "2026-12-12",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-12T16:03"
+    },
+    {
+      "t": "dieta",
+      "id": "mxklydpd238hgg",
+      "d": "2026-12-12",
+      "ts": "2026-12-12T13:07",
+      "texto": "Meu almoço foi um shake de 200 ml de água de coco uma banana dois morangos e duas de aveia além de um pão com salsichão e meio",
+      "recebido": "2026-12-12T16:07"
     }
   ],
-  "ultimoId": "SbJnvDQv8yYH",
+  "ultimoId": "87xpAkjR7TTP",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
