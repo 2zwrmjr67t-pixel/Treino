@@ -4073,6 +4073,44 @@
           "src": "chat-joao-2026-12-11-janta"
         }
       ]
+    },
+    "2026-12-12": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxkltv4nqe4u9k"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxklu08kxg3wgh"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, 2 morangos, aveia 2 scoops — sem whey) [est.]",
+          "k": 372,
+          "p": 9,
+          "c": 72,
+          "f": 5,
+          "src": "mxklydpd238hgg"
+        },
+        {
+          "n": "Pão francês com salsichão (1,5 sanduíche, ~120 g salsichão) [est.]",
+          "k": 585,
+          "p": 26,
+          "c": 45,
+          "f": 34,
+          "src": "mxklydpd238hgg"
+        }
+      ]
     }
   },
   "dobras": [
@@ -4674,6 +4712,12 @@
       "p": 213,
       "c": 409,
       "f": 76
+    },
+    "2026-12-12": {
+      "k": 1598,
+      "p": 79,
+      "c": 198,
+      "f": 52
     }
   },
   "avaliacoesProf": [
@@ -5184,6 +5228,21 @@
       "d": "2026-12-11",
       "slot": "almoco",
       "k": 1020
+    },
+    "mxkltv4nqe4u9k": {
+      "d": "2026-12-12",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mxklu08kxg3wgh": {
+      "d": "2026-12-12",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mxklydpd238hgg": {
+      "d": "2026-12-12",
+      "slot": "almoco",
+      "k": 957
     }
   }
 }
