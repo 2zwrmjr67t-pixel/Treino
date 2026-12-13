@@ -4110,6 +4110,106 @@
           "f": 34,
           "src": "mxklydpd238hgg"
         }
+      ],
+      "janta": [
+        {
+          "n": "Entrecô grelhado (~250 g) [est.]",
+          "k": 640,
+          "p": 68,
+          "c": 0,
+          "f": 40,
+          "src": "chat-joao-2026-12-12-janta"
+        },
+        {
+          "n": "Salada simples (porção pequena) [est.]",
+          "k": 20,
+          "p": 1,
+          "c": 4,
+          "f": 0,
+          "src": "chat-joao-2026-12-12-janta"
+        }
+      ]
+    },
+    "2026-12-13": {
+      "cafe": [
+        {
+          "n": "Sanduíche pão d'água + presunto 2 fatias + queijo 1 fatia + nata [est.]",
+          "k": 302,
+          "p": 15,
+          "c": 30,
+          "f": 13,
+          "src": "chat-joao-2026-12-13"
+        },
+        {
+          "n": "Mini pastel de carne frito (1 un. pequeno) [est.]",
+          "k": 60,
+          "p": 2,
+          "c": 5,
+          "f": 4,
+          "src": "chat-joao-2026-12-13"
+        },
+        {
+          "n": "Salada de fruta (~300 ml, sem leite condensado) [est.]",
+          "k": 170,
+          "p": 2,
+          "c": 42,
+          "f": 0,
+          "src": "chat-joao-2026-12-13"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (~200 g) [est.]",
+          "k": 256,
+          "p": 5,
+          "c": 56,
+          "f": 0,
+          "src": "chat-joao-2026-12-13"
+        },
+        {
+          "n": "Strogonoff de carne (~200 g) [est.]",
+          "k": 314,
+          "p": 30,
+          "c": 6,
+          "f": 19,
+          "src": "chat-joao-2026-12-13"
+        },
+        {
+          "n": "Batata palha (~30 g) [est.]",
+          "k": 162,
+          "p": 2,
+          "c": 15,
+          "f": 11,
+          "src": "chat-joao-2026-12-13"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Panetone (1 pedaço, ~80 g) [est.]",
+          "k": 260,
+          "p": 6,
+          "c": 44,
+          "f": 8,
+          "src": "chat-joao-2026-12-13"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 350,
+          "p": 70,
+          "c": 0,
+          "f": 6,
+          "src": "chat-joao-2026-12-13-janta"
+        },
+        {
+          "n": "Purê de moranga (240 g) [est.]",
+          "k": 145,
+          "p": 2,
+          "c": 26,
+          "f": 5,
+          "src": "chat-joao-2026-12-13-janta"
+        }
       ]
     }
   },
@@ -4714,10 +4814,16 @@
       "f": 76
     },
     "2026-12-12": {
-      "k": 1598,
-      "p": 79,
-      "c": 198,
-      "f": 52
+      "k": 2258,
+      "p": 148,
+      "c": 202,
+      "f": 92
+    },
+    "2026-12-13": {
+      "k": 2019,
+      "p": 134,
+      "c": 224,
+      "f": 66
     }
   },
   "avaliacoesProf": [
@@ -5243,6 +5349,21 @@
       "d": "2026-12-12",
       "slot": "almoco",
       "k": 957
+    },
+    "chat-joao-2026-12-12-janta": {
+      "d": "2026-12-12",
+      "slot": "janta",
+      "k": 660
+    },
+    "chat-joao-2026-12-13": {
+      "d": "2026-12-13",
+      "slot": "cafe",
+      "k": 1524
+    },
+    "chat-joao-2026-12-13-janta": {
+      "d": "2026-12-13",
+      "slot": "janta",
+      "k": 495
     }
   }
 }
