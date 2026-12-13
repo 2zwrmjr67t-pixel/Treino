@@ -909,9 +909,17 @@
       "ts": "2026-12-13T17:45",
       "texto": "Agora a tarde teve 99g de panetone",
       "recebido": "2026-12-13T20:45"
+    },
+    {
+      "t": "dieta",
+      "id": "mxmgkca1s4gpk0",
+      "d": "2026-12-13",
+      "ts": "2026-12-13T20:11",
+      "texto": "Janta purê de moranga 120g, e 100g de frango, mais 20g salada",
+      "recebido": "2026-12-13T23:11"
     }
   ],
-  "ultimoId": "Eqd5SMc0rn6C",
+  "ultimoId": "70cY3SBDZucP",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
