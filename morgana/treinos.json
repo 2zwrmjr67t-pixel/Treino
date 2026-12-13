@@ -885,9 +885,33 @@
       "ts": "2026-12-11T18:52",
       "texto": "A pizza é napolitana de presunto cru e rúcula",
       "recebido": "2026-12-11T21:52"
+    },
+    {
+      "t": "dieta",
+      "id": "mxm9hqaww5tpd2",
+      "d": "2026-12-13",
+      "ts": "2026-12-13T16:53",
+      "texto": "Ontem, café da manhã um pão cacetinho com dois ovo. Um café preto\n\nAlmoço foi 1 pão cacetinho e meio com salsichao\n\nTarde 1 shake com 200 ml, 1 dose de whey e 1 dose de psyllium, uma banana e dois morango e mais 2 mordidas de um hambúrguer \n\nJanta 1 folha de alface, 20g de cenoura cozida, 10g de beterraba cozida e 110 g de carne (entrecosto)",
+      "recebido": "2026-12-13T19:53"
+    },
+    {
+      "t": "dieta",
+      "id": "mxm9jajg2npwim",
+      "d": "2026-12-13",
+      "ts": "2026-12-13T16:54",
+      "texto": "Hoje café da amanhã um cacetinho com presunto e queijo \n80 ml de suco de laranja \n5 mini pastel de carne\n\nAlmoço 100g de arroz branco, 110 de strogonoff de carne e 25g de batata palha",
+      "recebido": "2026-12-13T19:55"
+    },
+    {
+      "t": "dieta",
+      "id": "mxmbcfiwqocpgk",
+      "d": "2026-12-13",
+      "ts": "2026-12-13T17:45",
+      "texto": "Agora a tarde teve 99g de panetone",
+      "recebido": "2026-12-13T20:45"
     }
   ],
-  "ultimoId": "MQSRDD81ZnN5",
+  "ultimoId": "Eqd5SMc0rn6C",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
