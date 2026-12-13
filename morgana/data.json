@@ -1489,6 +1489,144 @@
           "src": "mxjirdttbs9pxl"
         }
       ]
+    },
+    "2026-12-12": {
+      "cafe": [
+        {
+          "n": "Pão cacetinho (1 un.) [est.]",
+          "k": 150,
+          "p": 5,
+          "c": 29,
+          "f": 2,
+          "src": "mxm9hqaww5tpd2"
+        },
+        {
+          "n": "Ovos (2 un.) [est.]",
+          "k": 150,
+          "p": 12,
+          "c": 1,
+          "f": 10,
+          "src": "mxm9hqaww5tpd2"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxm9hqaww5tpd2"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Pão cacetinho 1,5 un. com salsichão (~100 g) [est.]",
+          "k": 525,
+          "p": 21,
+          "c": 46,
+          "f": 28,
+          "src": "mxm9hqaww5tpd2"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, whey 1 scoop, psyllium ~5 g, banana, 2 morangos)",
+          "k": 278,
+          "p": 25,
+          "c": 39,
+          "f": 2,
+          "src": "mxm9hqaww5tpd2"
+        },
+        {
+          "n": "Hambúrguer (2 mordidas) [est.]",
+          "k": 120,
+          "p": 6,
+          "c": 10,
+          "f": 6,
+          "src": "mxm9hqaww5tpd2"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Salada: alface 1 folha, cenoura cozida 20 g, beterraba cozida 10 g",
+          "k": 11,
+          "p": 0,
+          "c": 3,
+          "f": 0,
+          "src": "mxm9hqaww5tpd2"
+        },
+        {
+          "n": "Entrecot grelhado (110 g) [est.]",
+          "k": 280,
+          "p": 30,
+          "c": 0,
+          "f": 17,
+          "src": "mxm9hqaww5tpd2"
+        }
+      ]
+    },
+    "2026-12-13": {
+      "cafe": [
+        {
+          "n": "Pão cacetinho com presunto e queijo [est.]",
+          "k": 235,
+          "p": 12,
+          "c": 29,
+          "f": 8,
+          "src": "mxm9jajg2npwim"
+        },
+        {
+          "n": "Suco de laranja (80 ml)",
+          "k": 36,
+          "p": 1,
+          "c": 8,
+          "f": 0,
+          "src": "mxm9jajg2npwim"
+        },
+        {
+          "n": "Mini pastel de carne frito (5 un.) [est.]",
+          "k": 350,
+          "p": 10,
+          "c": 30,
+          "f": 21,
+          "src": "mxm9jajg2npwim"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "mxm9jajg2npwim"
+        },
+        {
+          "n": "Strogonoff de carne (110 g) [est.]",
+          "k": 173,
+          "p": 16,
+          "c": 3,
+          "f": 10,
+          "src": "mxm9jajg2npwim"
+        },
+        {
+          "n": "Batata palha (25 g)",
+          "k": 135,
+          "p": 2,
+          "c": 13,
+          "f": 9,
+          "src": "mxm9jajg2npwim"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Panetone (99 g) [est.]",
+          "k": 320,
+          "p": 7,
+          "c": 55,
+          "f": 9,
+          "src": "mxmbcfiwqocpgk"
+        }
+      ]
     }
   },
   "health": {
@@ -1903,6 +2041,21 @@
       "d": "2026-12-11",
       "slot": "janta",
       "k": 0
+    },
+    "mxm9hqaww5tpd2": {
+      "d": "2026-12-12",
+      "slot": "cafe",
+      "k": 1516
+    },
+    "mxm9jajg2npwim": {
+      "d": "2026-12-13",
+      "slot": "cafe",
+      "k": 1057
+    },
+    "mxmbcfiwqocpgk": {
+      "d": "2026-12-13",
+      "slot": "lt",
+      "k": 320
     }
   },
   "totais": {
@@ -2001,6 +2154,18 @@
       "p": 100,
       "c": 214,
       "f": 75
+    },
+    "2026-12-12": {
+      "k": 1516,
+      "p": 99,
+      "c": 128,
+      "f": 65
+    },
+    "2026-12-13": {
+      "k": 1377,
+      "p": 51,
+      "c": 166,
+      "f": 57
     }
   }
 }
