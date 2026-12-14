@@ -4237,6 +4237,86 @@
           "src": "chat-joao-2026-12-13-janta"
         }
       ]
+    },
+    "2026-12-14": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxnrcp725i1u35"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxnrcvgdktb0hz"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxnrcrn6skvdz0"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Torta de morango (1 fatia ~100 g) [est.]",
+          "k": 300,
+          "p": 4,
+          "c": 38,
+          "f": 15,
+          "src": "mxnrdogkzas9n0"
+        },
+        {
+          "n": "Frango grelhado (~200 g) [est.]",
+          "k": 330,
+          "p": 62,
+          "c": 0,
+          "f": 7,
+          "src": "mxnrdogkzas9n0"
+        },
+        {
+          "n": "Polenta frita/grelhada (2 pedaços ~80 g) [est.]",
+          "k": 200,
+          "p": 2,
+          "c": 25,
+          "f": 10,
+          "src": "mxnrdogkzas9n0"
+        },
+        {
+          "n": "Salada de maionese (1 colher de sopa ~30 g) [est.]",
+          "k": 55,
+          "p": 1,
+          "c": 4,
+          "f": 4,
+          "src": "mxnrdogkzas9n0"
+        },
+        {
+          "n": "Cookie (meio, ~30 g) [est.]",
+          "k": 145,
+          "p": 2,
+          "c": 19,
+          "f": 7,
+          "src": "mxnrdxmbba2ssc"
+        },
+        {
+          "n": "Sorvete (1 bola ~60 g) [est.]",
+          "k": 120,
+          "p": 2,
+          "c": 14,
+          "f": 6,
+          "src": "mxnrdxmbba2ssc"
+        }
+      ]
     }
   },
   "dobras": [
@@ -4850,6 +4930,12 @@
       "p": 134,
       "c": 224,
       "f": 66
+    },
+    "2026-12-14": {
+      "k": 2272,
+      "p": 150,
+      "c": 250,
+      "f": 68
     }
   },
   "avaliacoesProf": [
@@ -5020,6 +5106,9 @@
     },
     "2026-12-11": {
       "musc": "Posterior"
+    },
+    "2026-12-14": {
+      "musc": "Peito"
     }
   },
   "exames": [
@@ -5395,6 +5484,36 @@
       "d": "2026-12-12",
       "slot": "lt",
       "k": 920
+    },
+    "mxnj23tbeiyr9y": {
+      "d": "2026-12-14",
+      "slot": null,
+      "k": 0
+    },
+    "mxnrcp725i1u35": {
+      "d": "2026-12-14",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mxnrcrn6skvdz0": {
+      "d": "2026-12-14",
+      "slot": "lt",
+      "k": 481
+    },
+    "mxnrcvgdktb0hz": {
+      "d": "2026-12-14",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mxnrdogkzas9n0": {
+      "d": "2026-12-14",
+      "slot": "almoco",
+      "k": 885
+    },
+    "mxnrdxmbba2ssc": {
+      "d": "2026-12-14",
+      "slot": "almoco",
+      "k": 265
     }
   }
 }

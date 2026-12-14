@@ -1626,6 +1626,104 @@
           "f": 9,
           "src": "mxmbcfiwqocpgk"
         }
+      ],
+      "janta": [
+        {
+          "n": "Purê de moranga (120 g) [est.]",
+          "k": 72,
+          "p": 1,
+          "c": 13,
+          "f": 2,
+          "src": "mxmgkca1s4gpk0"
+        },
+        {
+          "n": "Frango grelhado (100 g) [est.]",
+          "k": 160,
+          "p": 31,
+          "c": 0,
+          "f": 3,
+          "src": "mxmgkca1s4gpk0"
+        },
+        {
+          "n": "Salada (20 g)",
+          "k": 4,
+          "p": 0,
+          "c": 1,
+          "f": 0,
+          "src": "mxmgkca1s4gpk0"
+        }
+      ]
+    },
+    "2026-12-14": {
+      "cafe": [
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxnf6q70q5nxyo"
+        },
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "mxnf6q70q5nxyo"
+        },
+        {
+          "n": "Queijo (1 fatia ~20 g) [est.]",
+          "k": 60,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mxnf6q70q5nxyo"
+        },
+        {
+          "n": "Presunto (1 fatia ~15 g) [est.]",
+          "k": 15,
+          "p": 2,
+          "c": 0,
+          "f": 1,
+          "src": "mxnf6q70q5nxyo"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Carne (180 g) [est.]",
+          "k": 400,
+          "p": 54,
+          "c": 0,
+          "f": 19,
+          "src": "mxngquzo9b6f4w"
+        },
+        {
+          "n": "Massa cozida (100 g) [est.]",
+          "k": 157,
+          "p": 6,
+          "c": 31,
+          "f": 1,
+          "src": "mxngquzo9b6f4w"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Brownie (63 g) [est.]",
+          "k": 260,
+          "p": 3,
+          "c": 33,
+          "f": 13,
+          "src": "mxnkbypgeh43eo"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, psyllium ~5 g)",
+          "k": 263,
+          "p": 25,
+          "c": 36,
+          "f": 2,
+          "src": "mxnsv6lfamp4ho"
+        }
       ]
     }
   },
@@ -1751,6 +1849,9 @@
     },
     "2026-12-11": {
       "musc": "Superiores B · Costas"
+    },
+    "2026-12-14": {
+      "musc": "Inferiores A"
     }
   },
   "exames": [],
@@ -2056,6 +2157,31 @@
       "d": "2026-12-13",
       "slot": "lt",
       "k": 320
+    },
+    "mxmgkca1s4gpk0": {
+      "d": "2026-12-13",
+      "slot": "janta",
+      "k": 236
+    },
+    "mxnf6q70q5nxyo": {
+      "d": "2026-12-14",
+      "slot": "cafe",
+      "k": 142
+    },
+    "mxngquzo9b6f4w": {
+      "d": "2026-12-14",
+      "slot": "almoco",
+      "k": 557
+    },
+    "mxnkbypgeh43eo": {
+      "d": "2026-12-14",
+      "slot": "lt",
+      "k": 260
+    },
+    "mxnsv6lfamp4ho": {
+      "d": "2026-12-14",
+      "slot": "lt",
+      "k": 263
     }
   },
   "totais": {
@@ -2162,10 +2288,16 @@
       "f": 65
     },
     "2026-12-13": {
-      "k": 1377,
-      "p": 51,
-      "c": 166,
-      "f": 57
+      "k": 1613,
+      "p": 83,
+      "c": 180,
+      "f": 62
+    },
+    "2026-12-14": {
+      "k": 1222,
+      "p": 96,
+      "c": 112,
+      "f": 42
     }
   }
 }
