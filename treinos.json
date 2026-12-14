@@ -1086,9 +1086,110 @@
       "ts": "2026-12-12T13:07",
       "texto": "Meu almoço foi um shake de 200 ml de água de coco uma banana dois morangos e duas de aveia além de um pão com salsichão e meio",
       "recebido": "2026-12-12T16:07"
+    },
+    {
+      "t": "dieta",
+      "id": "mxnj23tbeiyr9y",
+      "d": "2026-12-14",
+      "ts": "2026-12-14T14:09",
+      "texto": "Who is Fran?",
+      "recebido": "2026-12-14T17:09"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxnrcp725i1u35",
+      "d": "2026-12-14",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-14T21:01"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxnrcrn6skvdz0",
+      "d": "2026-12-14",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-14T21:01"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxnrcvgdktb0hz",
+      "d": "2026-12-14",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-14T21:01"
+    },
+    {
+      "t": "dieta",
+      "id": "mxnrdogkzas9n0",
+      "d": "2026-12-14",
+      "ts": "2026-12-14T18:02",
+      "texto": "No almoço eu comi torta de morango com umas 200 g de frango duas polentas burladas e uma colher de sopa de salada de maionese",
+      "recebido": "2026-12-14T21:02"
+    },
+    {
+      "t": "dieta",
+      "id": "mxnrdxmbba2ssc",
+      "d": "2026-12-14",
+      "ts": "2026-12-14T18:02",
+      "texto": "De sobremesa eu ainda comi metade de um cookie com uma bola de sorvete",
+      "recebido": "2026-12-14T21:02"
+    },
+    {
+      "t": "treino",
+      "id": "mxnsohsltt4bez",
+      "d": "2026-12-14",
+      "dia": "Peito",
+      "ini": "18:23",
+      "dur": 15.0,
+      "ex": [
+        [
+          "Supino inclinado articulado (anilhas)",
+          40.0,
+          1
+        ],
+        [
+          "Supino reto articulado deitado (anilhas)",
+          40.0,
+          1
+        ],
+        [
+          "Crossover cabo alto",
+          15.0,
+          1
+        ],
+        [
+          "Tríceps corda no cabo",
+          25.0,
+          1
+        ],
+        [
+          "Pulldown de braços estendidos com corda",
+          40.0,
+          1
+        ],
+        [
+          "Tríceps pushdown barra V",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-14T21:38"
     }
   ],
-  "ultimoId": "87xpAkjR7TTP",
+  "ultimoId": "jpHi95iX4Is1",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

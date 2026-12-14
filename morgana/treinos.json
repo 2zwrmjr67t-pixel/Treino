@@ -917,9 +917,77 @@
       "ts": "2026-12-13T20:11",
       "texto": "Janta purê de moranga 120g, e 100g de frango, mais 20g salada",
       "recebido": "2026-12-13T23:11"
+    },
+    {
+      "t": "dieta",
+      "id": "mxnf6q70q5nxyo",
+      "d": "2026-12-14",
+      "ts": "2026-12-14T12:20",
+      "texto": "Café da manhã 1 café preto, uma fatia de queijo, uma fatia de presunto e uma fatia de pão",
+      "recebido": "2026-12-14T15:20"
+    },
+    {
+      "t": "dieta",
+      "id": "mxngquzo9b6f4w",
+      "d": "2026-12-14",
+      "ts": "2026-12-14T13:04",
+      "texto": "180 g de carne e 100g de massa",
+      "recebido": "2026-12-14T16:04"
+    },
+    {
+      "t": "dieta",
+      "id": "mxnkbypgeh43eo",
+      "d": "2026-12-14",
+      "ts": "2026-12-14T14:44",
+      "texto": "63g de brownie",
+      "recebido": "2026-12-14T17:44"
+    },
+    {
+      "t": "treino",
+      "id": "mxnstnleq5ag27",
+      "d": "2026-12-14",
+      "dia": "Inferiores A",
+      "ini": "18:04",
+      "dur": 38.0,
+      "ex": [
+        [
+          "Hip thrust (barra ou máquina)",
+          30.0,
+          1
+        ],
+        [
+          "Stiff com halteres",
+          12.0,
+          1
+        ],
+        [
+          "Cadeira flexora",
+          35.0,
+          1
+        ],
+        [
+          "Abdução de quadril na máquina",
+          55.0,
+          1
+        ],
+        [
+          "Prancha alta com toque no ombro",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-14T21:42"
+    },
+    {
+      "t": "dieta",
+      "id": "mxnsv6lfamp4ho",
+      "d": "2026-12-14",
+      "ts": "2026-12-14T18:43",
+      "texto": "Tarde hoje foi 1 shake com 200 ml de água de coco com uma banana uma dose de whey e uma dose pequena de psyllium",
+      "recebido": "2026-12-14T21:43"
     }
   ],
-  "ultimoId": "70cY3SBDZucP",
+  "ultimoId": "Q7PNtN0VqJqd",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
