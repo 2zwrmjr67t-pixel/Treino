@@ -4335,6 +4335,70 @@
           "src": "chat-joao-2026-12-14-janta"
         }
       ]
+    },
+    "2026-12-15": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mxp19n71c8pn89"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxp19ouuxwu0uu"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxp19pj0hpli2w"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 0,
+          "src": "mxp1comhw7az6e"
+        },
+        {
+          "n": "Frango grelhado (200 g)",
+          "k": 330,
+          "p": 62,
+          "c": 0,
+          "f": 7,
+          "src": "mxp1comhw7az6e"
+        },
+        {
+          "n": "Morangos (4 un.) com doce de leite (~40 g) [est.]",
+          "k": 142,
+          "p": 3,
+          "c": 28,
+          "f": 2,
+          "src": "mxp1comhw7az6e"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake sem whey (água de coco 200 ml, banana, aveia 2 scoops, 1 morango) [est.]",
+          "k": 366,
+          "p": 9,
+          "c": 68,
+          "f": 4,
+          "src": "mxp1d4nkx141zo"
+        }
+      ]
     }
   },
   "dobras": [
@@ -4954,6 +5018,12 @@
       "p": 218,
       "c": 312,
       "f": 75
+    },
+    "2026-12-15": {
+      "k": 2125,
+      "p": 153,
+      "c": 291,
+      "f": 30
     }
   },
   "avaliacoesProf": [
@@ -5537,6 +5607,31 @@
       "d": "2026-12-14",
       "slot": "janta",
       "k": 612
+    },
+    "mxp19n71c8pn89": {
+      "d": "2026-12-15",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mxp19ouuxwu0uu": {
+      "d": "2026-12-15",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mxp19pj0hpli2w": {
+      "d": "2026-12-15",
+      "slot": "cafe",
+      "k": 160
+    },
+    "mxp1comhw7az6e": {
+      "d": "2026-12-15",
+      "slot": "almoco",
+      "k": 754
+    },
+    "mxp1d4nkx141zo": {
+      "d": "2026-12-15",
+      "slot": "lt",
+      "k": 366
     }
   }
 }
