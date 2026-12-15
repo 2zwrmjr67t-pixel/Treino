@@ -993,9 +993,49 @@
       "ts": "2026-12-14T20:51",
       "texto": "110 de arroz e 100g frango, 20 g de alface",
       "recebido": "2026-12-14T23:51"
+    },
+    {
+      "t": "dieta",
+      "id": "mxp84krlyqmatv",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T18:38",
+      "texto": "Pré treino teve um shake com 200 ml de água de coco uma dose de whey uma dose de psyllium e uma banana",
+      "recebido": "2026-12-15T21:38"
+    },
+    {
+      "t": "dieta",
+      "id": "mxp850t4v4jrji",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T18:39",
+      "texto": "Pós treino uma fatia de pão uma fatia de queijo uma fatia de presunto e um café preto",
+      "recebido": "2026-12-15T21:39"
+    },
+    {
+      "t": "dieta",
+      "id": "mxp85msibjkl78",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T18:39",
+      "texto": "Almoço 110 de arroz branco 100g  de frango e 10 g de alface",
+      "recebido": "2026-12-15T21:39"
+    },
+    {
+      "t": "dieta",
+      "id": "mxp85w03eajvuo",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T18:39",
+      "texto": "Uma maçã verde",
+      "recebido": "2026-12-15T21:39"
+    },
+    {
+      "t": "dieta",
+      "id": "mxp86xolud4yuq",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T18:40",
+      "texto": "Pós almoço teve um picolé de brigadeiro da marca cremolato",
+      "recebido": "2026-12-15T21:40"
     }
   ],
-  "ultimoId": "pIup8yYy8uls",
+  "ultimoId": "NzC8Nx0IW9q8",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
