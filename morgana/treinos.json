@@ -985,9 +985,17 @@
       "ts": "2026-12-14T18:43",
       "texto": "Tarde hoje foi 1 shake com 200 ml de água de coco com uma banana uma dose de whey e uma dose pequena de psyllium",
       "recebido": "2026-12-14T21:43"
+    },
+    {
+      "t": "dieta",
+      "id": "mxnxet196zyx8q",
+      "d": "2026-12-14",
+      "ts": "2026-12-14T20:51",
+      "texto": "110 de arroz e 100g frango, 20 g de alface",
+      "recebido": "2026-12-14T23:51"
     }
   ],
-  "ultimoId": "Q7PNtN0VqJqd",
+  "ultimoId": "pIup8yYy8uls",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
