@@ -1724,6 +1724,32 @@
           "f": 2,
           "src": "mxnsv6lfamp4ho"
         }
+      ],
+      "janta": [
+        {
+          "n": "Arroz branco cozido (110 g)",
+          "k": 141,
+          "p": 3,
+          "c": 31,
+          "f": 0,
+          "src": "mxnxet196zyx8q"
+        },
+        {
+          "n": "Frango grelhado (100 g)",
+          "k": 165,
+          "p": 31,
+          "c": 0,
+          "f": 4,
+          "src": "mxnxet196zyx8q"
+        },
+        {
+          "n": "Alface (20 g) [est.]",
+          "k": 3,
+          "p": 0,
+          "c": 1,
+          "f": 0,
+          "src": "mxnxet196zyx8q"
+        }
       ]
     }
   },
@@ -2272,6 +2298,12 @@
       "d": "2026-12-14",
       "slot": null,
       "k": 0
+    },
+    "mxnxet196zyx8q": {
+      "d": "2026-12-14",
+      "slot": "janta",
+      "k": 309,
+      "obs": "sem horário ou dia no ditado: janta pelo horário do ditado (20:51); 110 lido como gramas de arroz"
     }
   },
   "totais": {
@@ -2384,10 +2416,10 @@
       "f": 62
     },
     "2026-12-14": {
-      "k": 1222,
-      "p": 96,
-      "c": 112,
-      "f": 42
+      "k": 1531,
+      "p": 130,
+      "c": 144,
+      "f": 46
     }
   }
 }

@@ -1,78 +1,5 @@
 {
   "diet": {
-    "2026-09-02": {
-      "cafe": [
-        {
-          "n": "Shake (aveia, banana, morango, água de coco, whey, creatina)",
-          "k": 485,
-          "p": 33,
-          "c": 76,
-          "f": 7
-        },
-        {
-          "n": "Pão de forma c/ presunto e queijo (2 fatias)",
-          "k": 165,
-          "p": 11,
-          "c": 13,
-          "f": 8
-        }
-      ],
-      "almoco": [
-        {
-          "n": "Arroz branco (200g)",
-          "k": 256,
-          "p": 5,
-          "c": 56,
-          "f": 1
-        },
-        {
-          "n": "Carne de panela magra (170g)",
-          "k": 323,
-          "p": 46,
-          "c": 2,
-          "f": 14
-        },
-        {
-          "n": "Frango (80g)",
-          "k": 132,
-          "p": 25,
-          "c": 0,
-          "f": 3
-        }
-      ],
-      "lt": [
-        {
-          "n": "Shake (whey, banana, aveia 30g) — un. 1",
-          "k": 326,
-          "p": 29,
-          "c": 46,
-          "f": 4
-        },
-        {
-          "n": "Shake (whey, banana, aveia 30g) — un. 2",
-          "k": 326,
-          "p": 29,
-          "c": 46,
-          "f": 4
-        }
-      ],
-      "janta": [
-        {
-          "n": "Arroz branco (220g)",
-          "k": 282,
-          "p": 6,
-          "c": 62,
-          "f": 1
-        },
-        {
-          "n": "Sobrecoxa de frango s/ pele e osso (220g)",
-          "k": 363,
-          "p": 57,
-          "c": 0,
-          "f": 14
-        }
-      ]
-    },
     "2026-09-01": {
       "cafe": [
         {
@@ -150,6 +77,79 @@
           "p": 2,
           "c": 4,
           "f": 0
+        }
+      ]
+    },
+    "2026-09-02": {
+      "cafe": [
+        {
+          "n": "Shake (aveia, banana, morango, água de coco, whey, creatina)",
+          "k": 485,
+          "p": 33,
+          "c": 76,
+          "f": 7
+        },
+        {
+          "n": "Pão de forma c/ presunto e queijo (2 fatias)",
+          "k": 165,
+          "p": 11,
+          "c": 13,
+          "f": 8
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco (200g)",
+          "k": 256,
+          "p": 5,
+          "c": 56,
+          "f": 1
+        },
+        {
+          "n": "Carne de panela magra (170g)",
+          "k": 323,
+          "p": 46,
+          "c": 2,
+          "f": 14
+        },
+        {
+          "n": "Frango (80g)",
+          "k": 132,
+          "p": 25,
+          "c": 0,
+          "f": 3
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (whey, banana, aveia 30g) — un. 1",
+          "k": 326,
+          "p": 29,
+          "c": 46,
+          "f": 4
+        },
+        {
+          "n": "Shake (whey, banana, aveia 30g) — un. 2",
+          "k": 326,
+          "p": 29,
+          "c": 46,
+          "f": 4
+        }
+      ],
+      "janta": [
+        {
+          "n": "Arroz branco (220g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 1
+        },
+        {
+          "n": "Sobrecoxa de frango s/ pele e osso (220g)",
+          "k": 363,
+          "p": 57,
+          "c": 0,
+          "f": 14
         }
       ]
     },
@@ -1765,6 +1765,288 @@
         }
       ]
     },
+    "2026-09-29": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 1 scoop aveia, creatina 3g)",
+          "k": 363,
+          "p": 29,
+          "c": 57,
+          "f": 3
+        },
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia)",
+          "k": 465,
+          "p": 33,
+          "c": 75,
+          "f": 5
+        },
+        {
+          "n": "Pão de forma c/ 2 presunto + 1 queijo",
+          "k": 200,
+          "p": 15,
+          "c": 15,
+          "f": 9
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Iscas de carne bovina grelhadas (~200g, estimado pela foto)",
+          "k": 400,
+          "p": 60,
+          "c": 0,
+          "f": 16
+        },
+        {
+          "n": "Arroz branco (~200g)",
+          "k": 256,
+          "p": 5,
+          "c": 56,
+          "f": 1
+        },
+        {
+          "n": "Ovo frito (1 un.)",
+          "k": 90,
+          "p": 6,
+          "c": 0,
+          "f": 7
+        },
+        {
+          "n": "Legumes assados (cenoura, abobrinha, cebola; ~70g)",
+          "k": 60,
+          "p": 1,
+          "c": 8,
+          "f": 3
+        },
+        {
+          "n": "Beterraba (~40g)",
+          "k": 16,
+          "p": 1,
+          "c": 4,
+          "f": 0
+        },
+        {
+          "n": "Folhas verdes (~10g)",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia) — un. 1",
+          "k": 465,
+          "p": 33,
+          "c": 75,
+          "f": 5
+        },
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia) — un. 2",
+          "k": 465,
+          "p": 33,
+          "c": 75,
+          "f": 5
+        }
+      ],
+      "janta": [
+        {
+          "n": "Frango grelhado (220g)",
+          "k": 363,
+          "p": 68,
+          "c": 0,
+          "f": 9
+        },
+        {
+          "n": "Arroz branco (220g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 1
+        }
+      ]
+    },
+    "2026-09-30": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia)",
+          "k": 465,
+          "p": 33,
+          "c": 75,
+          "f": 5
+        },
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 1 scoop aveia, creatina 3g)",
+          "k": 363,
+          "p": 29,
+          "c": 57,
+          "f": 3
+        },
+        {
+          "n": "Pão de forma c/ 2 presunto + 1 queijo",
+          "k": 200,
+          "p": 15,
+          "c": 15,
+          "f": 9
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco (~150g, prato a peso)",
+          "k": 192,
+          "p": 4,
+          "c": 42,
+          "f": 1
+        },
+        {
+          "n": "Ervilha torta (~30g)",
+          "k": 12,
+          "p": 1,
+          "c": 2,
+          "f": 0
+        },
+        {
+          "n": "Beterraba (~30g)",
+          "k": 12,
+          "p": 0,
+          "c": 3,
+          "f": 0
+        },
+        {
+          "n": "Bife empanado frito (2 un., ~200g)",
+          "k": 560,
+          "p": 50,
+          "c": 24,
+          "f": 34
+        },
+        {
+          "n": "Polenta frita (~50g)",
+          "k": 150,
+          "p": 2,
+          "c": 18,
+          "f": 7
+        },
+        {
+          "n": "Bolinho/croquete frito (~82g)",
+          "k": 189,
+          "p": 7,
+          "c": 16,
+          "f": 11
+        }
+      ],
+      "janta": [
+        {
+          "n": "Arroz branco (200g)",
+          "k": 256,
+          "p": 5,
+          "c": 44,
+          "f": 1
+        },
+        {
+          "n": "Bife à parmegiana (~200g)",
+          "k": 640,
+          "p": 44,
+          "c": 30,
+          "f": 40
+        },
+        {
+          "n": "Chips de batata (~40g)",
+          "k": 88,
+          "p": 1,
+          "c": 10,
+          "f": 6
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia)",
+          "k": 465,
+          "p": 33,
+          "c": 75,
+          "f": 5
+        }
+      ]
+    },
+    "2026-10-01": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 1 scoop aveia, creatina 3g)",
+          "k": 363,
+          "p": 29,
+          "c": 57,
+          "f": 3
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco (~150g, prato a peso)",
+          "k": 192,
+          "p": 4,
+          "c": 42,
+          "f": 1
+        },
+        {
+          "n": "Lentilha guisada (~120g)",
+          "k": 132,
+          "p": 8,
+          "c": 22,
+          "f": 1
+        },
+        {
+          "n": "Peito de peru/frango fatiado (~200g)",
+          "k": 330,
+          "p": 62,
+          "c": 0,
+          "f": 8
+        },
+        {
+          "n": "Salada (rúcula, cenoura, beterraba, tomate; ~80g)",
+          "k": 25,
+          "p": 1,
+          "c": 5,
+          "f": 0
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia) — un. 1",
+          "k": 465,
+          "p": 33,
+          "c": 75,
+          "f": 5
+        },
+        {
+          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia) — un. 2",
+          "k": 465,
+          "p": 33,
+          "c": 75,
+          "f": 5
+        }
+      ],
+      "janta": [
+        {
+          "n": "Estrogonofe de carne (200g)",
+          "k": 360,
+          "p": 30,
+          "c": 12,
+          "f": 22
+        },
+        {
+          "n": "Arroz branco (200g)",
+          "k": 256,
+          "p": 5,
+          "c": 44,
+          "f": 1
+        },
+        {
+          "n": "Alfajor Punta Ballena",
+          "k": 240,
+          "p": 3,
+          "c": 30,
+          "f": 12
+        }
+      ]
+    },
     "2026-10-02": {
       "cafe": [
         {
@@ -1877,288 +2159,6 @@
           "p": 1,
           "c": 11,
           "f": 0
-        }
-      ]
-    },
-    "2026-10-01": {
-      "cafe": [
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 1 scoop aveia, creatina 3g)",
-          "k": 363,
-          "p": 29,
-          "c": 57,
-          "f": 3
-        }
-      ],
-      "almoco": [
-        {
-          "n": "Arroz branco (~150g, prato a peso)",
-          "k": 192,
-          "p": 4,
-          "c": 42,
-          "f": 1
-        },
-        {
-          "n": "Lentilha guisada (~120g)",
-          "k": 132,
-          "p": 8,
-          "c": 22,
-          "f": 1
-        },
-        {
-          "n": "Peito de peru/frango fatiado (~200g)",
-          "k": 330,
-          "p": 62,
-          "c": 0,
-          "f": 8
-        },
-        {
-          "n": "Salada (rúcula, cenoura, beterraba, tomate; ~80g)",
-          "k": 25,
-          "p": 1,
-          "c": 5,
-          "f": 0
-        }
-      ],
-      "lt": [
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia) — un. 1",
-          "k": 465,
-          "p": 33,
-          "c": 75,
-          "f": 5
-        },
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia) — un. 2",
-          "k": 465,
-          "p": 33,
-          "c": 75,
-          "f": 5
-        }
-      ],
-      "janta": [
-        {
-          "n": "Estrogonofe de carne (200g)",
-          "k": 360,
-          "p": 30,
-          "c": 12,
-          "f": 22
-        },
-        {
-          "n": "Arroz branco (200g)",
-          "k": 256,
-          "p": 5,
-          "c": 44,
-          "f": 1
-        },
-        {
-          "n": "Alfajor Punta Ballena",
-          "k": 240,
-          "p": 3,
-          "c": 30,
-          "f": 12
-        }
-      ]
-    },
-    "2026-09-30": {
-      "cafe": [
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia)",
-          "k": 465,
-          "p": 33,
-          "c": 75,
-          "f": 5
-        },
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 1 scoop aveia, creatina 3g)",
-          "k": 363,
-          "p": 29,
-          "c": 57,
-          "f": 3
-        },
-        {
-          "n": "Pão de forma c/ 2 presunto + 1 queijo",
-          "k": 200,
-          "p": 15,
-          "c": 15,
-          "f": 9
-        }
-      ],
-      "almoco": [
-        {
-          "n": "Arroz branco (~150g, prato a peso)",
-          "k": 192,
-          "p": 4,
-          "c": 42,
-          "f": 1
-        },
-        {
-          "n": "Ervilha torta (~30g)",
-          "k": 12,
-          "p": 1,
-          "c": 2,
-          "f": 0
-        },
-        {
-          "n": "Beterraba (~30g)",
-          "k": 12,
-          "p": 0,
-          "c": 3,
-          "f": 0
-        },
-        {
-          "n": "Bife empanado frito (2 un., ~200g)",
-          "k": 560,
-          "p": 50,
-          "c": 24,
-          "f": 34
-        },
-        {
-          "n": "Polenta frita (~50g)",
-          "k": 150,
-          "p": 2,
-          "c": 18,
-          "f": 7
-        },
-        {
-          "n": "Bolinho/croquete frito (~82g)",
-          "k": 189,
-          "p": 7,
-          "c": 16,
-          "f": 11
-        }
-      ],
-      "janta": [
-        {
-          "n": "Arroz branco (200g)",
-          "k": 256,
-          "p": 5,
-          "c": 44,
-          "f": 1
-        },
-        {
-          "n": "Bife à parmegiana (~200g)",
-          "k": 640,
-          "p": 44,
-          "c": 30,
-          "f": 40
-        },
-        {
-          "n": "Chips de batata (~40g)",
-          "k": 88,
-          "p": 1,
-          "c": 10,
-          "f": 6
-        }
-      ],
-      "lt": [
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia)",
-          "k": 465,
-          "p": 33,
-          "c": 75,
-          "f": 5
-        }
-      ]
-    },
-    "2026-09-29": {
-      "cafe": [
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 1 scoop aveia, creatina 3g)",
-          "k": 363,
-          "p": 29,
-          "c": 57,
-          "f": 3
-        },
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia)",
-          "k": 465,
-          "p": 33,
-          "c": 75,
-          "f": 5
-        },
-        {
-          "n": "Pão de forma c/ 2 presunto + 1 queijo",
-          "k": 200,
-          "p": 15,
-          "c": 15,
-          "f": 9
-        }
-      ],
-      "almoco": [
-        {
-          "n": "Iscas de carne bovina grelhadas (~200g, estimado pela foto)",
-          "k": 400,
-          "p": 60,
-          "c": 0,
-          "f": 16
-        },
-        {
-          "n": "Arroz branco (~200g)",
-          "k": 256,
-          "p": 5,
-          "c": 56,
-          "f": 1
-        },
-        {
-          "n": "Ovo frito (1 un.)",
-          "k": 90,
-          "p": 6,
-          "c": 0,
-          "f": 7
-        },
-        {
-          "n": "Legumes assados (cenoura, abobrinha, cebola; ~70g)",
-          "k": 60,
-          "p": 1,
-          "c": 8,
-          "f": 3
-        },
-        {
-          "n": "Beterraba (~40g)",
-          "k": 16,
-          "p": 1,
-          "c": 4,
-          "f": 0
-        },
-        {
-          "n": "Folhas verdes (~10g)",
-          "k": 2,
-          "p": 0,
-          "c": 0,
-          "f": 0
-        }
-      ],
-      "lt": [
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia) — un. 1",
-          "k": 465,
-          "p": 33,
-          "c": 75,
-          "f": 5
-        },
-        {
-          "n": "Shake (água de coco 200ml, banana, whey, 2 scoops aveia) — un. 2",
-          "k": 465,
-          "p": 33,
-          "c": 75,
-          "f": 5
-        }
-      ],
-      "janta": [
-        {
-          "n": "Frango grelhado (220g)",
-          "k": 363,
-          "p": 68,
-          "c": 0,
-          "f": 9
-        },
-        {
-          "n": "Arroz branco (220g)",
-          "k": 282,
-          "p": 6,
-          "c": 62,
-          "f": 1
         }
       ]
     },
@@ -4397,6 +4397,14 @@
           "c": 68,
           "f": 4,
           "src": "mxp1d4nkx141zo"
+        },
+        {
+          "n": "Shake sem whey (água de coco 200 ml, banana, aveia 2 scoops, morango) [est.]",
+          "k": 365,
+          "p": 9,
+          "c": 66,
+          "f": 4,
+          "src": "mxp3a36dxuv7ps"
         }
       ]
     }
@@ -5020,10 +5028,10 @@
       "f": 75
     },
     "2026-12-15": {
-      "k": 2125,
-      "p": 153,
-      "c": 291,
-      "f": 30
+      "k": 2490,
+      "p": 162,
+      "c": 357,
+      "f": 34
     }
   },
   "avaliacoesProf": [
@@ -5708,6 +5716,12 @@
       "d": "2026-12-14",
       "slot": null,
       "k": 0
+    },
+    "mxp3a36dxuv7ps": {
+      "d": "2026-12-15",
+      "slot": "lt",
+      "k": 365,
+      "obs": "possível duplicado do shake sem whey de 15/12 (lt), mas o ditado diz 'outro': lançado como nova porção"
     }
   }
 }
