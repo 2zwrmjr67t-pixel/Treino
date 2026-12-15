@@ -1187,9 +1187,61 @@
         ]
       ],
       "recebido": "2026-12-14T21:38"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxp19n71c8pn89",
+      "d": "2026-12-15",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-15T18:26"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxp19ouuxwu0uu",
+      "d": "2026-12-15",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-15T18:26"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxp19pj0hpli2w",
+      "d": "2026-12-15",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-15T18:26"
+    },
+    {
+      "t": "dieta",
+      "id": "mxp1comhw7az6e",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T15:29",
+      "texto": "Almoço foi 220 g de arroz 200 g de frango sobremesa eu comi quatro morangos mergulhados no doce de leite",
+      "recebido": "2026-12-15T18:29"
+    },
+    {
+      "t": "dieta",
+      "id": "mxp1d4nkx141zo",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T15:29",
+      "texto": "Para a tarde eu tô consumindo shake de água de coco é 200 ml de água de coco dois esculpi de aveia é uma banana e um morango",
+      "recebido": "2026-12-15T18:29"
     }
   ],
-  "ultimoId": "jpHi95iX4Is1",
+  "ultimoId": "J819jt4x52bd",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
