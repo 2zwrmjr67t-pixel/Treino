@@ -1765,38 +1765,6 @@
       ],
       "lt": [
         {
-          "n": "Pão de forma (1 fatia) [est.]",
-          "k": 65,
-          "p": 2,
-          "c": 12,
-          "f": 1,
-          "src": "mxp850t4v4jrji"
-        },
-        {
-          "n": "Queijo (1 fatia ~20 g) [est.]",
-          "k": 60,
-          "p": 4,
-          "c": 0,
-          "f": 5,
-          "src": "mxp850t4v4jrji"
-        },
-        {
-          "n": "Presunto (1 fatia ~15 g) [est.]",
-          "k": 15,
-          "p": 2,
-          "c": 0,
-          "f": 1,
-          "src": "mxp850t4v4jrji"
-        },
-        {
-          "n": "Café preto",
-          "k": 2,
-          "p": 0,
-          "c": 0,
-          "f": 0,
-          "src": "mxp850t4v4jrji"
-        },
-        {
           "n": "Maçã verde (150 g) [est.]",
           "k": 80,
           "p": 0,
@@ -1837,6 +1805,58 @@
           "c": 0,
           "f": 0,
           "src": "mxp85msibjkl78"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "mxp850t4v4jrji"
+        },
+        {
+          "n": "Queijo (1 fatia ~20 g) [est.]",
+          "k": 60,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mxp850t4v4jrji"
+        },
+        {
+          "n": "Presunto (1 fatia ~15 g) [est.]",
+          "k": 15,
+          "p": 2,
+          "c": 0,
+          "f": 1,
+          "src": "mxp850t4v4jrji"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxp850t4v4jrji"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "chat-morgana-2026-12-15-janta"
+        },
+        {
+          "n": "Frango grelhado (100 g)",
+          "k": 165,
+          "p": 31,
+          "c": 0,
+          "f": 4,
+          "src": "chat-morgana-2026-12-15-janta"
         }
       ]
     }
@@ -2400,7 +2420,7 @@
     },
     "mxp850t4v4jrji": {
       "d": "2026-12-15",
-      "slot": "lt",
+      "slot": "lm",
       "k": 142
     },
     "mxp85msibjkl78": {
@@ -2417,6 +2437,11 @@
       "d": "2026-12-15",
       "slot": "lt",
       "k": 80
+    },
+    "chat-morgana-2026-12-15-janta": {
+      "d": "2026-12-15",
+      "slot": "janta",
+      "k": 293
     }
   },
   "totais": {
@@ -2535,10 +2560,10 @@
       "f": 46
     },
     "2026-12-15": {
-      "k": 879,
-      "p": 68,
-      "c": 118,
-      "f": 15
+      "k": 1172,
+      "p": 102,
+      "c": 146,
+      "f": 19
     }
   }
 }

@@ -4381,11 +4381,11 @@
           "src": "mxp1comhw7az6e"
         },
         {
-          "n": "Morangos (4 un.) com doce de leite (~40 g) [est.]",
-          "k": 142,
-          "p": 3,
-          "c": 28,
-          "f": 2,
+          "n": "Morangos (4 un.) com doce de leite (~5 g) [est.]",
+          "k": 31,
+          "p": 1,
+          "c": 7,
+          "f": 0,
           "src": "mxp1comhw7az6e"
         }
       ],
@@ -4405,6 +4405,24 @@
           "c": 66,
           "f": 4,
           "src": "mxp3a36dxuv7ps"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 363,
+          "p": 68,
+          "c": 0,
+          "f": 9,
+          "src": "chat-joao-2026-12-15-janta"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 6,
+          "c": 62,
+          "f": 0,
+          "src": "chat-joao-2026-12-15-janta"
         }
       ]
     }
@@ -5028,10 +5046,10 @@
       "f": 75
     },
     "2026-12-15": {
-      "k": 2490,
-      "p": 162,
-      "c": 357,
-      "f": 34
+      "k": 3024,
+      "p": 234,
+      "c": 398,
+      "f": 41
     }
   },
   "avaliacoesProf": [
@@ -5205,6 +5223,9 @@
     },
     "2026-12-14": {
       "musc": "Peito"
+    },
+    "2026-12-15": {
+      "musc": "Pernas"
     }
   },
   "exames": [
@@ -5634,7 +5655,7 @@
     "mxp1comhw7az6e": {
       "d": "2026-12-15",
       "slot": "almoco",
-      "k": 754
+      "k": 643
     },
     "mxp1d4nkx141zo": {
       "d": "2026-12-15",
@@ -5722,6 +5743,11 @@
       "slot": "lt",
       "k": 365,
       "obs": "possível duplicado do shake sem whey de 15/12 (lt), mas o ditado diz 'outro': lançado como nova porção"
+    },
+    "chat-joao-2026-12-15-janta": {
+      "d": "2026-12-15",
+      "slot": "janta",
+      "k": 645
     }
   }
 }
