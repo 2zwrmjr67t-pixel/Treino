@@ -1751,6 +1751,94 @@
           "src": "mxnxet196zyx8q"
         }
       ]
+    },
+    "2026-12-15": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, psyllium ~5 g)",
+          "k": 269,
+          "p": 25,
+          "c": 40,
+          "f": 2,
+          "src": "mxp84krlyqmatv"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "mxp850t4v4jrji"
+        },
+        {
+          "n": "Queijo (1 fatia ~20 g) [est.]",
+          "k": 60,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mxp850t4v4jrji"
+        },
+        {
+          "n": "Presunto (1 fatia ~15 g) [est.]",
+          "k": 15,
+          "p": 2,
+          "c": 0,
+          "f": 1,
+          "src": "mxp850t4v4jrji"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxp850t4v4jrji"
+        },
+        {
+          "n": "Maçã verde (150 g) [est.]",
+          "k": 80,
+          "p": 0,
+          "c": 21,
+          "f": 0,
+          "src": "mxp85w03eajvuo"
+        },
+        {
+          "n": "Picolé de brigadeiro Cremolato (1 unidade) [est.]",
+          "k": 80,
+          "p": 1,
+          "c": 14,
+          "f": 2,
+          "src": "mxp86xolud4yuq"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (110 g)",
+          "k": 141,
+          "p": 3,
+          "c": 31,
+          "f": 0,
+          "src": "mxp85msibjkl78"
+        },
+        {
+          "n": "Frango grelhado (100 g)",
+          "k": 165,
+          "p": 31,
+          "c": 0,
+          "f": 4,
+          "src": "mxp85msibjkl78"
+        },
+        {
+          "n": "Alface (10 g)",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxp85msibjkl78"
+        }
+      ]
     }
   },
   "health": {
@@ -2304,6 +2392,31 @@
       "slot": "janta",
       "k": 309,
       "obs": "sem horário ou dia no ditado: janta pelo horário do ditado (20:51); 110 lido como gramas de arroz"
+    },
+    "mxp84krlyqmatv": {
+      "d": "2026-12-15",
+      "slot": "cafe",
+      "k": 269
+    },
+    "mxp850t4v4jrji": {
+      "d": "2026-12-15",
+      "slot": "lt",
+      "k": 142
+    },
+    "mxp85msibjkl78": {
+      "d": "2026-12-15",
+      "slot": "almoco",
+      "k": 308
+    },
+    "mxp85w03eajvuo": {
+      "d": "2026-12-15",
+      "slot": "lt",
+      "k": 80
+    },
+    "mxp86xolud4yuq": {
+      "d": "2026-12-15",
+      "slot": "lt",
+      "k": 80
     }
   },
   "totais": {
@@ -2420,6 +2533,12 @@
       "p": 130,
       "c": 144,
       "f": 46
+    },
+    "2026-12-15": {
+      "k": 879,
+      "p": 68,
+      "c": 118,
+      "f": 15
     }
   }
 }
