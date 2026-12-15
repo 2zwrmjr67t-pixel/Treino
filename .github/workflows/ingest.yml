@@ -33,12 +33,33 @@ jobs:
         run: NTFY_TOPIC=pg-ca2a704c401a6f81 OUT_FILE=treinos.json python3 scripts/ingest.py
       - name: Buscar e gravar — Morgana
         run: NTFY_TOPIC=mg-2007bb48a1686974 OUT_FILE=morgana/treinos.json python3 scripts/ingest.py
+      - name: Consolidar no data.json
+        run: python3 scripts/consolidar.py
+      - name: Disparar rotina de ditados
+        env:
+          ROTINA_ATIVA: ${{ vars.ROTINA_ATIVA }}
+          ROTINA_URL: ${{ secrets.ROTINA_URL }}
+          ROTINA_TOKEN: ${{ secrets.ROTINA_TOKEN }}
+          MAX_DIA: ${{ vars.ROTINA_MAX_DIA || '6' }}
+        run: python3 scripts/disparar.py
       - name: Commit
         run: |
-          if git diff --quiet -- treinos.json morgana/treinos.json; then echo "Nada novo"; exit 0; fi
+          F="treinos.json morgana/treinos.json data.json morgana/data.json scripts/disparos.json"
           git config user.name "app-treino-bot"
           git config user.email "app-treino-bot@users.noreply.github.com"
-          git add treinos.json morgana/treinos.json
-          git commit -m "Registros do app"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          git add $F
+          if git diff --cached --quiet; then echo "Nada novo"; exit 0; fi
+          git commit -q -m "Registros do app"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            # conflito (ex.: rotina gravou data.json): refaz sobre o main atual, preservando o estado de disparos
+            git rebase --abort 2>/dev/null; cp scripts/disparos.json "$RUNNER_TEMP/disparos.json"
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/disparos.json" scripts/disparos.json
+            NTFY_TOPIC=pg-ca2a704c401a6f81 OUT_FILE=treinos.json python3 scripts/ingest.py
+            NTFY_TOPIC=mg-2007bb48a1686974 OUT_FILE=morgana/treinos.json python3 scripts/ingest.py
+            python3 scripts/consolidar.py
+            git add $F; git diff --cached --quiet && exit 0
+            git commit -q -m "Registros do app"; sleep 5
+          done
           exit 1
