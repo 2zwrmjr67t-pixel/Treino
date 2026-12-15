@@ -1239,9 +1239,17 @@
       "ts": "2026-12-15T15:29",
       "texto": "Para a tarde eu tô consumindo shake de água de coco é 200 ml de água de coco dois esculpi de aveia é uma banana e um morango",
       "recebido": "2026-12-15T18:29"
+    },
+    {
+      "t": "dieta",
+      "id": "mxp3a36dxuv7ps",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T16:23",
+      "texto": "Tomei outro 200 ml de água de coco e dois esculpi de aveia banana e morango",
+      "recebido": "2026-12-15T19:23"
     }
   ],
-  "ultimoId": "J819jt4x52bd",
+  "ultimoId": "WBBYXYQ4hL26",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
