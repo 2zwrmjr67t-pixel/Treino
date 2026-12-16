@@ -1263,9 +1263,23 @@
       "ts": "2026-12-16T11:11",
       "texto": "Comi uma banana agora pela parte da manhã",
       "recebido": "2026-12-16T14:11"
+    },
+    {
+      "t": "remover",
+      "id": "mxq88y9rzmzg89",
+      "ref": "mxq7l5qi0quf9l",
+      "recebido": "2026-12-16T14:30"
+    },
+    {
+      "t": "dieta",
+      "id": "mxq895b7u36s4a",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T11:30",
+      "texto": "Como um chocolate branco",
+      "recebido": "2026-12-16T14:30"
     }
   ],
-  "ultimoId": "lANVVS910cH7",
+  "ultimoId": "q9n1NTY7i02T",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
