@@ -4425,6 +4425,34 @@
           "src": "chat-joao-2026-12-15-janta"
         }
       ]
+    },
+    "2026-12-16": {
+      "cafe": [
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxpztsh0lmvxzt"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxpztsh0lmvxzt"
+        },
+        {
+          "n": "Morangos (2 un.) [est.]",
+          "k": 6,
+          "p": 0,
+          "c": 2,
+          "f": 0,
+          "src": "mxpztsh0lmvxzt"
+        }
+      ]
     }
   },
   "dobras": [
@@ -5050,6 +5078,12 @@
       "p": 234,
       "c": 398,
       "f": 41
+    },
+    "2026-12-16": {
+      "k": 647,
+      "p": 44,
+      "c": 83,
+      "f": 13
     }
   },
   "avaliacoesProf": [
@@ -5748,6 +5782,12 @@
       "d": "2026-12-15",
       "slot": "janta",
       "k": 645
+    },
+    "mxpztsh0lmvxzt": {
+      "d": "2026-12-16",
+      "slot": "cafe",
+      "k": 647,
+      "obs": "'Moranguinho' interpretado como morango (2 un.); se for sobremesa industrializada, corrigir."
     }
   }
 }
