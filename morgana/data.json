@@ -1867,6 +1867,108 @@
           "src": "mxpb36p9fu8qdq"
         }
       ]
+    },
+    "2026-12-16": {
+      "cafe": [
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "mxqal1ga8b98b7"
+        },
+        {
+          "n": "Queijo (1 fatia ~20 g) [est.]",
+          "k": 61,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mxqal1ga8b98b7"
+        },
+        {
+          "n": "Presunto (1 fatia ~15 g) [est.]",
+          "k": 17,
+          "p": 2,
+          "c": 0,
+          "f": 1,
+          "src": "mxqal1ga8b98b7"
+        },
+        {
+          "n": "Cuca caseira de doce de leite (15 g) [est.]",
+          "k": 54,
+          "p": 1,
+          "c": 8,
+          "f": 2,
+          "src": "mxqanrfhhsfelb"
+        },
+        {
+          "n": "Café preto",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxqanrfhhsfelb"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Pepino japonês (60 g)",
+          "k": 9,
+          "p": 0,
+          "c": 2,
+          "f": 0,
+          "src": "mxqan1ojtfvncx"
+        },
+        {
+          "n": "Cenoura crua (30 g)",
+          "k": 12,
+          "p": 0,
+          "c": 3,
+          "f": 0,
+          "src": "mxqan1ojtfvncx"
+        },
+        {
+          "n": "Beterraba (25 g)",
+          "k": 11,
+          "p": 0,
+          "c": 2,
+          "f": 0,
+          "src": "mxqan1ojtfvncx"
+        },
+        {
+          "n": "Chia (10 g)",
+          "k": 51,
+          "p": 2,
+          "c": 4,
+          "f": 3,
+          "src": "mxqan1ojtfvncx"
+        },
+        {
+          "n": "Batata doce cozida (80 g)",
+          "k": 69,
+          "p": 1,
+          "c": 16,
+          "f": 0,
+          "src": "mxqan1ojtfvncx"
+        },
+        {
+          "n": "Frango grelhado (130 g)",
+          "k": 215,
+          "p": 40,
+          "c": 0,
+          "f": 5,
+          "src": "mxqan1ojtfvncx"
+        },
+        {
+          "n": "Abacaxi (50 g)",
+          "k": 25,
+          "p": 0,
+          "c": 6,
+          "f": 0,
+          "src": "mxqan1ojtfvncx"
+        }
+      ]
     }
   },
   "health": {
@@ -2459,6 +2561,21 @@
       "slot": "janta",
       "k": 8,
       "obs": "duplicado: Arroz branco cozido (100 g), Frango grelhado (100 g) (já lançados em 2026-12-15 janta; não relançados)"
+    },
+    "mxqal1ga8b98b7": {
+      "d": "2026-12-16",
+      "slot": "cafe",
+      "k": 143
+    },
+    "mxqan1ojtfvncx": {
+      "d": "2026-12-16",
+      "slot": "almoco",
+      "k": 392
+    },
+    "mxqanrfhhsfelb": {
+      "d": "2026-12-16",
+      "slot": "cafe",
+      "k": 56
     }
   },
   "totais": {
@@ -2581,6 +2698,12 @@
       "p": 103,
       "c": 147,
       "f": 19
+    },
+    "2026-12-16": {
+      "k": 591,
+      "p": 52,
+      "c": 53,
+      "f": 17
     }
   }
 }
