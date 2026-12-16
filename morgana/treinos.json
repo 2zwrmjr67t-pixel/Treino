@@ -1033,9 +1033,17 @@
       "ts": "2026-12-15T18:40",
       "texto": "Pós almoço teve um picolé de brigadeiro da marca cremolato",
       "recebido": "2026-12-15T21:40"
+    },
+    {
+      "t": "dieta",
+      "id": "mxpb36p9fu8qdq",
+      "d": "2026-12-15",
+      "ts": "2026-12-15T20:01",
+      "texto": "100 de arroz e 100 de frango e 40g de salada",
+      "recebido": "2026-12-15T23:01"
     }
   ],
-  "ultimoId": "NzC8Nx0IW9q8",
+  "ultimoId": "UkRb8KF51Z7G",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
