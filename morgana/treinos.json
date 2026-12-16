@@ -1041,9 +1041,17 @@
       "ts": "2026-12-15T20:01",
       "texto": "100 de arroz e 100 de frango e 40g de salada",
       "recebido": "2026-12-15T23:01"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqal1ga8b98b7",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T12:35",
+      "texto": "Café da manhã foi uma fatia de pão, um fatia de queijo e uma fatia de presunto",
+      "recebido": "2026-12-16T15:35"
     }
   ],
-  "ultimoId": "UkRb8KF51Z7G",
+  "ultimoId": "gDLUBkk4nE4J",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
