@@ -1291,9 +1291,23 @@
       "id": "mxqakdbtprade3",
       "ref": "mxq895b7u36s4a",
       "recebido": "2026-12-16T15:34"
+    },
+    {
+      "t": "remover",
+      "id": "mxqbbv7qquejg7",
+      "ref": "mxqak7n0k53oh0",
+      "recebido": "2026-12-16T15:56"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqbc6aeido24q",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T12:56",
+      "texto": "Almoço foi Entrecot de carne bovina, 220g",
+      "recebido": "2026-12-16T15:56"
     }
   ],
-  "ultimoId": "NF2ijlQJu8aZ",
+  "ultimoId": "9iexedF6m4hU",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }

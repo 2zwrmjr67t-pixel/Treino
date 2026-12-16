@@ -4452,40 +4452,6 @@
           "f": 0,
           "src": "mxpztsh0lmvxzt"
         }
-      ],
-      "almoco": [
-        {
-          "n": "Frango grelhado (250 g) [est.]",
-          "k": 413,
-          "p": 78,
-          "c": 0,
-          "f": 10,
-          "src": "mxqak7n0k53oh0"
-        },
-        {
-          "n": "Arroz branco cozido (220 g) [est.]",
-          "k": 282,
-          "p": 7,
-          "c": 62,
-          "f": 0,
-          "src": "mxqak7n0k53oh0"
-        },
-        {
-          "n": "Lentilha cozida (60 g) [est.]",
-          "k": 70,
-          "p": 5,
-          "c": 12,
-          "f": 0,
-          "src": "mxqak7n0k53oh0"
-        },
-        {
-          "n": "Maionese (40 g) [est.]",
-          "k": 270,
-          "p": 0,
-          "c": 0,
-          "f": 30,
-          "src": "mxqak7n0k53oh0"
-        }
       ]
     }
   },
@@ -5114,10 +5080,10 @@
       "f": 41
     },
     "2026-12-16": {
-      "k": 1682,
-      "p": 134,
-      "c": 157,
-      "f": 53
+      "k": 647,
+      "p": 44,
+      "c": 83,
+      "f": 13
     }
   },
   "avaliacoesProf": [
@@ -5848,6 +5814,11 @@
       "slot": "almoco",
       "k": 1035,
       "obs": "'tricô' não reconhecido; lançado como frango grelhado (confirmar). 'salada de maionese' tratado como a mesma porção de maionese de 40 g."
+    },
+    "mxqbbv7qquejg7": {
+      "d": "2026-12-16",
+      "slot": "almoco",
+      "k": 0
     }
   }
 }
