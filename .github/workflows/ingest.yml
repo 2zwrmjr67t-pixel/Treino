@@ -2,7 +2,7 @@ name: Receber registros do app
 
 on:
   schedule:
-    # de hora em hora, 05:17–22:17 (Brasília = UTC-3); madrugada desligada. Minuto :17 evita o pico do :00.
+    # Reserva: religa a corrente se ela parar. O ciclo normal é o encadeamento abaixo (a cada ~5 min).
     - cron: "17 0,1,8-23 * * *"
   workflow_dispatch:
     inputs:
@@ -10,9 +10,16 @@ on:
         description: "Enviar uma mensagem de teste ao ntfy antes de buscar"
         type: boolean
         default: false
+      espera:
+        description: "Minutos de espera antes do próximo ciclo (teste)"
+        default: "5"
 
+# Encadeamento: cada execução faz uma passada (05h–22h59 de Brasília), espera e dispara a próxima.
+# Só existe 1 execução rodando + 1 pendente (concurrency), então a corrente nunca duplica.
+# Parar: cancelar a execução em andamento ou criar a variável LOOP_ATIVO = false.
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: ingest
@@ -23,6 +30,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Horário
+        id: hora
+        run: |
+          h=$(TZ=America/Sao_Paulo date +%-H)
+          if [ "$h" -ge 5 ] && [ "$h" -lt 23 ]; then echo "ativo=true" >> "$GITHUB_OUTPUT"; echo "Ativo ($h h)"
+          else echo "ativo=false" >> "$GITHUB_OUTPUT"; echo "Madrugada ($h h): sem passada"; fi
       - name: Mensagem de teste
         if: ${{ inputs.teste }}
         run: |
@@ -31,19 +44,24 @@ jobs:
           done
           sleep 3
       - name: Buscar e gravar — João
+        if: steps.hora.outputs.ativo == 'true'
         run: NTFY_TOPIC=pg-ca2a704c401a6f81 OUT_FILE=treinos.json python3 scripts/ingest.py
       - name: Buscar e gravar — Morgana
+        if: steps.hora.outputs.ativo == 'true'
         run: NTFY_TOPIC=mg-2007bb48a1686974 OUT_FILE=morgana/treinos.json python3 scripts/ingest.py
       - name: Consolidar no data.json
+        if: steps.hora.outputs.ativo == 'true'
         run: python3 scripts/consolidar.py
       - name: Disparar rotina de ditados
+        if: steps.hora.outputs.ativo == 'true'
         env:
-          ROTINA_ATIVA: ${{ vars.ROTINA_ATIVA }}
+          ROTINA_ATIVA: ${{ github.ref == 'refs/heads/main' && vars.ROTINA_ATIVA || 'false' }}
           ROTINA_URL: ${{ secrets.ROTINA_URL }}
           ROTINA_TOKEN: ${{ secrets.ROTINA_TOKEN }}
           MAX_DIA: ${{ vars.ROTINA_MAX_DIA || '6' }}
         run: python3 scripts/disparar.py
       - name: Commit
+        if: steps.hora.outputs.ativo == 'true' && github.ref == 'refs/heads/main'
         run: |
           F="treinos.json morgana/treinos.json data.json morgana/data.json scripts/disparos.json"
           git config user.name "app-treino-bot"
@@ -64,3 +82,16 @@ jobs:
             git commit -q -m "Registros do app"; sleep 5
           done
           exit 1
+      - name: Aguardar próximo ciclo
+        if: ${{ !cancelled() && vars.LOOP_ATIVO != 'false' }}
+        run: |
+          m="${{ inputs.espera || '5' }}"
+          [ "${{ steps.hora.outputs.ativo }}" = "true" ] || m=55
+          echo "Próximo ciclo em $m min"; sleep $((m * 60))
+      - name: Disparar próximo ciclo
+        if: ${{ !cancelled() && vars.LOOP_ATIVO != 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "Fora do main: não encadeia (teste)"; exit 0; fi
+          gh workflow run ingest.yml --repo "$GITHUB_REPOSITORY" --ref main
