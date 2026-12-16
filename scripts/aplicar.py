@@ -2,12 +2,9 @@
 """Grava no data.json os itens estimados a partir de ditados.
 
 Entrada (stdin ou arquivo), formato fixo:
-{"joao": [{"id": "<id do ditado>", "itens": [{"d","slot","n","k","p","c","f"}],
-           "medidas": [{"d","peso","cintura","abdomen"}], "obs": "opcional"}],
+{"joao": [{"id": "<id do ditado>", "itens": [{"d","slot","n","k","p","c","f"}], "obs": "opcional"}],
  "morgana": [...]}
 "itens" vazio = ditado sem comida (marca como processado, k 0).
-"medidas" (opcional) grava em health[d] peso (kg), cintura e abdomen (cm); um novo
-valor no mesmo dia substitui o anterior (correção).
 
 Tudo ou nada: se qualquer ditado/item falhar na validação, nada é gravado e o
 script sai com código 1 listando os erros.
@@ -22,8 +19,6 @@ from consolidar import PESSOAS, SLOTS, carregar, gravar, recalcular
 
 FAIXA = {"k": (0, 2000), "p": (0, 150), "c": (0, 300), "f": (0, 150)}
 MAX_ITENS, JANELA_DIAS, MAX_DIA_KCAL = 15, 7, 7000
-# campo: (mínimo, máximo, salto máximo contra o último registro anterior)
-MEDIDAS = {"peso": (40, 150, 5), "cintura": (50, 130, 8), "abdomen": (50, 140, 8)}
 NOME = re.compile(r"^[^\x00-\x1f<>{}`]{2,90}$")
 
 
@@ -47,27 +42,6 @@ def validar_item(it, ts_d):
     calc = 4 * it["p"] + 4 * it["c"] + 9 * it["f"]
     if abs(calc - it["k"]) > max(40, 0.3 * it["k"]):
         return f"kcal {it['k']} incoerente com macros ({calc})"
-    return None
-
-
-def validar_medida(m, ts_d, health):
-    if not isinstance(m, dict) or set(m) - {"d", *MEDIDAS} or not set(m) & set(MEDIDAS):
-        return "medida: campos inválidos"
-    try:
-        d = date.fromisoformat(str(m.get("d")))
-    except ValueError:
-        return "medida: data inválida"
-    if not (ts_d - timedelta(days=JANELA_DIAS) <= d <= ts_d):
-        return f"medida: data {d} fora da janela do ditado ({ts_d})"
-    for x, (lo, hi, salto) in MEDIDAS.items():
-        if x not in m:
-            continue
-        v = m[x]
-        if not isinstance(v, (int, float)) or isinstance(v, bool) or not lo <= v <= hi:
-            return f"{x}={v!r} fora de {lo}-{hi}"
-        antes = [k for k in health if k < d.isoformat() and health[k].get(x) is not None]
-        if antes and abs(v - health[max(antes)][x]) > salto:
-            return f"{x}={v} difere mais de {salto} do registro de {max(antes)}: confira; se duvidoso, omita e anote em obs"
     return None
 
 
@@ -100,14 +74,6 @@ def aplicar(entrada, dry=False):
                 msg = validar_item(it, ts_d)
                 if msg:
                     erros.append(f"{pessoa}/{rid} item {i}: {msg}")
-            medidas = e.get("medidas", [])
-            if not isinstance(medidas, list) or len(medidas) > JANELA_DIAS:
-                erros.append(f"{pessoa}/{rid}: medidas deve ser lista com até {JANELA_DIAS}")
-                continue
-            for i, m in enumerate(medidas):
-                msg = validar_medida(m, ts_d, data.get("health", {}))
-                if msg:
-                    erros.append(f"{pessoa}/{rid} medida {i}: {msg}")
             obs = e.get("obs")
             if obs is not None and (not isinstance(obs, str) or len(obs) > 300):
                 erros.append(f"{pessoa}/{rid}: obs inválida")
@@ -125,16 +91,7 @@ def aplicar(entrada, dry=False):
                     {"n": it["n"].strip(), "k": it["k"], "p": it["p"], "c": it["c"], "f": it["f"], "src": rid})
                 dias.add(it["d"])
             slots = {it["slot"] for it in itens}
-            medidas = e.get("medidas", [])
-            for m in medidas:
-                h = data.setdefault("health", {}).setdefault(m["d"], {})
-                vals = {x: m[x] for x in MEDIDAS if x in m}
-                h.update(vals)
-                h["fonte"] = "manual"
-                log.append(f"[{pessoa}] health {m['d']}: {vals}")
-            if medidas:
-                data["health"] = dict(sorted(data["health"].items()))
-            reg = {"d": itens[0]["d"] if itens else medidas[0]["d"] if medidas else None, "slot": slots.pop() if len(slots) == 1 else None,
+            reg = {"d": itens[0]["d"] if itens else None, "slot": slots.pop() if len(slots) == 1 else None,
                    "k": sum(it["k"] for it in itens)}
             if e.get("obs"):
                 reg["obs"] = e["obs"].strip()
