@@ -3,7 +3,9 @@
    2. Exercícios marcados sobrevivem quando o iPhone recarrega o app (ao sair e voltar).
    3. Treino entra na data em que foi iniciado; um único toque conclui e envia ("Treino enviado ✓"). Cardio idem.
    4. Aviso do tempo de gravação; treino esquecido aberto (> 3 h) fica sinalizado no cronômetro.
-   5. Peso e cintura salvos no app são enviados ao GitHub (antes ficavam só no celular e sumiam ao sincronizar). */
+   5. Peso e cintura salvos no app são enviados ao GitHub (antes ficavam só no celular e sumiam ao sincronizar).
+   6. Envio com tempo limite (15 s) e nova tentativa automática a cada 1 min, ao voltar ao app e ao recuperar a
+      internet; a tela mostra o erro real em vez de ficar parada em "sem conexão". */
 (function(){
   function chkGet(i){try{return JSON.parse(LS.getItem('pgChk_'+i)||'{}')||{}}catch(e){return{}}}
   function chkSet(i,m){try{LS.setItem('pgChk_'+i,JSON.stringify(m))}catch(e){}}
@@ -103,11 +105,35 @@
   var _build=window.buildMusc;
   window.buildMusc=function(){_build();restoreChecks()};
 
+  var ULT_ERRO='';
+  window.postNtfy=async function(p){
+    var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},15000);
+    try{
+      var r=await fetch('https://ntfy.sh/'+NTFY_TOPIC,{method:'POST',body:JSON.stringify(p),signal:ctl.signal});
+      if(!r.ok)throw new Error('ntfy respondeu '+r.status);
+      ULT_ERRO='';
+    }catch(e){
+      ULT_ERRO=e.name==='AbortError'?'sem resposta em 15 s':(e.message||'falha de rede');throw e;
+    }finally{clearTimeout(t)}
+  };
+  var tentando=false;
+  function tentarDeNovo(){
+    if(tentando||!fila().some(function(x){return x.st==='pendente'}))return;
+    tentando=true;
+    processarFila().then(renderEnvios,renderEnvios).then(function(){tentando=false},function(){tentando=false});
+  }
+  setInterval(tentarDeNovo,60000);
+  window.addEventListener('online',tentarDeNovo);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tentarDeNovo()});
+
   var _env=window.renderEnvios;
   window.renderEnvios=function(){
     _env();
-    var ok=recebidosIds(),pend=fila().filter(function(x){return !ok[x.p.id]}).length;
-    document.querySelectorAll('.sendst').forEach(function(e){
-      e.textContent=pend?pend+' envio(s) salvo(s) no celular, aguardando o GitHub (costuma levar até 15 min — não precisa reenviar)':''});
+    var ok=recebidosIds(),f=fila().filter(function(x){return !ok[x.p.id]});
+    var falha=f.filter(function(x){return x.st==='pendente'}).length,pend=f.length-falha;
+    var txt=[];
+    if(falha)txt.push(falha+' envio(s) ainda não saíram do celular'+(ULT_ERRO?' ('+ULT_ERRO+')':'')+' — tentando de novo a cada 1 min');
+    if(pend)txt.push(pend+' envio(s) aguardando o GitHub (costuma levar até 15 min — não precisa reenviar)');
+    document.querySelectorAll('.sendst').forEach(function(e){e.textContent=txt.join(' · ')});
   };
 })();
