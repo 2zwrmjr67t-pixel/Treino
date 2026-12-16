@@ -4452,6 +4452,16 @@
           "f": 0,
           "src": "mxpztsh0lmvxzt"
         }
+      ],
+      "lm": [
+        {
+          "n": "Banana (1 un.)",
+          "k": 90,
+          "p": 1,
+          "c": 23,
+          "f": 0,
+          "src": "mxq7l5qi0quf9l"
+        }
       ]
     }
   },
@@ -5080,9 +5090,9 @@
       "f": 41
     },
     "2026-12-16": {
-      "k": 647,
-      "p": 44,
-      "c": 83,
+      "k": 737,
+      "p": 45,
+      "c": 106,
       "f": 13
     }
   },
@@ -5788,6 +5798,11 @@
       "slot": "cafe",
       "k": 647,
       "obs": "'Moranguinho' interpretado como morango (2 un.); se for sobremesa industrializada, corrigir."
+    },
+    "mxq7l5qi0quf9l": {
+      "d": "2026-12-16",
+      "slot": "lm",
+      "k": 90
     }
   }
 }
