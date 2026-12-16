@@ -1,7 +1,7 @@
 /* Correções do app (carregado depois de app.js, nos apps do João e da Morgana).
    1. Carga salva no celular não é mais desfeita pelo último treino enviado ao abrir/voltar ao app.
    2. Exercícios marcados sobrevivem quando o iPhone recarrega o app (ao sair e voltar).
-   3. Treino entra na data em que foi iniciado; um único toque conclui e envia ("Treino enviado ✓").
+   3. Treino entra na data em que foi iniciado; um único toque conclui e envia ("Treino enviado ✓"). Cardio idem.
    4. Aviso do tempo de gravação; treino esquecido aberto (> 3 h) fica sinalizado no cronômetro. */
 (function(){
   function chkGet(i){try{return JSON.parse(LS.getItem('pgChk_'+i)||'{}')||{}}catch(e){return{}}}
@@ -59,6 +59,15 @@
     d.ex.forEach(function(e,ei){document.getElementById('chk_'+i+'_'+ei).classList.remove('on');document.getElementById('card_'+i+'_'+ei).classList.remove('done')});
     b.dataset.c='';b.textContent='Treino enviado ✓';
     enviar(p).then(function(){setTimeout(renderRunBars,2500);renderDash()});
+  };
+
+  window.concluirCardio=function(i){
+    var b=document.getElementById('cbtn_'+i);
+    var pk=parseFloat((document.getElementById('cpk_'+i).value||'').replace(',','.')),f1=parseFloat((document.getElementById('cf1_'+i).value||'').replace(',','.'));
+    var p={v:1,t:'cardio',id:uid(),d:keyOf(new Date()),sess:CARD[i].n,pico:isNaN(pk)?null:pk,fc1:isNaN(f1)?null:f1};
+    document.getElementById('cpk_'+i).value='';document.getElementById('cf1_'+i).value='';
+    b.dataset.c='';b.textContent='Cardio enviado ✓';setTimeout(function(){b.textContent='Concluir e enviar cardio'},3000);
+    enviar(p).then(function(){renderDash()});
   };
 
   var _runBars=window.renderRunBars;
