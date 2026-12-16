@@ -1,8 +1,8 @@
 /* Correções do app (carregado depois de app.js, nos apps do João e da Morgana).
    1. Carga salva no celular não é mais desfeita pelo último treino enviado ao abrir/voltar ao app.
    2. Exercícios marcados sobrevivem quando o iPhone recarrega o app (ao sair e voltar).
-   3. Treino entra na data em que foi iniciado; botão confirma "Treino enviado ✓".
-   4. Aviso realista do tempo de gravação (o GitHub atrasa horas). */
+   3. Treino entra na data em que foi iniciado; um único toque conclui e envia ("Treino enviado ✓").
+   4. Aviso do tempo de gravação; treino esquecido aberto (> 3 h) fica sinalizado no cronômetro. */
 (function(){
   function chkGet(i){try{return JSON.parse(LS.getItem('pgChk_'+i)||'{}')||{}}catch(e){return{}}}
   function chkSet(i,m){try{LS.setItem('pgChk_'+i,JSON.stringify(m))}catch(e){}}
@@ -50,7 +50,6 @@
     if(!TREINO_RUN||TREINO_RUN.i!==i){
       TREINO_RUN={i:i,ini:Date.now()};LS.setItem('pgRun',JSON.stringify(TREINO_RUN));renderRunBars();return;
     }
-    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para confirmar';setTimeout(function(){if(b.dataset.c==='1')renderRunBars()},5000);return}
     var d=MUSC[i],ex=d.ex.map(function(e,ei){
       var c=LS.getItem(getKey(i,ei)),on=document.getElementById('chk_'+i+'_'+ei).classList.contains('on');
       return[e.n.slice(0,40),c?parseFloat(c):null,on?1:0]});
@@ -62,6 +61,15 @@
     enviar(p).then(function(){setTimeout(renderRunBars,2500);renderDash()});
   };
 
+  var _runBars=window.renderRunBars;
+  window.renderRunBars=function(){
+    _runBars();
+    if(!TREINO_RUN)return;
+    var t=document.getElementById('runtmr_'+TREINO_RUN.i);
+    if(t&&Date.now()-TREINO_RUN.ini>3*3600000)
+      t.textContent='⚠ aberto desde '+new Date(TREINO_RUN.ini).toLocaleString('pt-BR',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+  };
+
   var _build=window.buildMusc;
   window.buildMusc=function(){_build();restoreChecks()};
 
@@ -70,6 +78,6 @@
     _env();
     var ok=recebidosIds(),pend=fila().filter(function(x){return !ok[x.p.id]}).length;
     document.querySelectorAll('.sendst').forEach(function(e){
-      e.textContent=pend?pend+' envio(s) salvo(s) no celular, aguardando o GitHub (pode levar algumas horas — não precisa reenviar)':''});
+      e.textContent=pend?pend+' envio(s) salvo(s) no celular, aguardando o GitHub (costuma levar até 15 min — não precisa reenviar)':''});
   };
 })();
