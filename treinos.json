@@ -1247,9 +1247,17 @@
       "ts": "2026-12-15T16:23",
       "texto": "Tomei outro 200 ml de água de coco e dois esculpi de aveia banana e morango",
       "recebido": "2026-12-15T19:23"
+    },
+    {
+      "t": "dieta",
+      "id": "mxpztsh0lmvxzt",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T07:34",
+      "texto": "Café da manhã uma fatia de pão com duas de presunto e uma de queijo além de 200 ml de água de coco um esculpe way dois esculpe de aveia uma banana e dois Moranguinho",
+      "recebido": "2026-12-16T10:34"
     }
   ],
-  "ultimoId": "WBBYXYQ4hL26",
+  "ultimoId": "24c1sNVZEnaV",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
