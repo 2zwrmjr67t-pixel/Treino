@@ -1049,9 +1049,25 @@
       "ts": "2026-12-16T12:35",
       "texto": "Café da manhã foi uma fatia de pão, um fatia de queijo e uma fatia de presunto",
       "recebido": "2026-12-16T15:35"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqan1ojtfvncx",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T12:36",
+      "texto": "Almoço 60g de pepino japonês, 30g de cenoura crua, 25g de beterraba, 10g de chia, 80g de batata doce e 130g de frango grelhado, 50g de abacaxi",
+      "recebido": "2026-12-16T15:36"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqanrfhhsfelb",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T12:37",
+      "texto": "Café da manhã 15g de cuca caseira de doce de leite um café preto",
+      "recebido": "2026-12-16T15:37"
     }
   ],
-  "ultimoId": "gDLUBkk4nE4J",
+  "ultimoId": "gK6xrw9ykD0P",
   "ultimoTeste": "2026-11-26T13:02",
   "ultimoTesteId": "teste-45825180674"
 }
