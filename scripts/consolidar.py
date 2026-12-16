@@ -3,6 +3,7 @@
 
 refeicao -> diet[d][slot] (src = id) | remover -> tira itens com src = ref
 treino   -> treinos[d].musc         | cardio  -> treinos[d].cardio
+medida   -> health[d].peso / .cintura (o último envio do dia prevalece)
 Ditados (t = dieta) ficam pendentes: ver pendentes.py / aplicar.py.
 
 Idempotente: cada id aplicado entra em processados. Registros com "ignorar": true
@@ -35,7 +36,7 @@ def carregar(pessoa):
     cfg = PESSOAS[pessoa]
     regs = ler(cfg["treinos"])[0].get("registros", [])
     data, nl = ler(cfg["data"])
-    for k in ("diet", "totais", "treinos", "processados"):
+    for k in ("diet", "totais", "treinos", "processados", "health"):
         data.setdefault(k, {})
     return regs, data, nl
 
@@ -73,13 +74,22 @@ def consolidar(regs, data):
     novos_treino = {}
     for r in regs:
         t, rid = r.get("t"), r.get("id")
-        if not rid or rid in pr or t not in ("refeicao", "remover", "treino", "cardio"):
+        if not rid or rid in pr or t not in ("refeicao", "remover", "treino", "cardio", "medida"):
             continue
         if r.get("ignorar"):
             pr[rid] = {"d": r.get("d"), "slot": None, "k": 0, "obs": "ignorar"}
             log.append(f"{rid} ignorado")
             continue
         d = r.get("d")
+        if t == "medida":
+            h = data["health"].setdefault(d, {})
+            for campo in ("peso", "cintura"):
+                if r.get(campo) is not None:
+                    h[campo] = r[campo]
+            h.setdefault("fonte", "app")
+            pr[rid] = {"d": d, "slot": None, "k": 0}
+            log.append(f"{rid} medida {d}: peso {h.get('peso')} cintura {h.get('cintura')}")
+            continue
         if t == "refeicao":
             if r.get("slot") not in SLOTS:
                 continue
@@ -115,6 +125,7 @@ def consolidar(regs, data):
                 log.append(f"{rid} {t} {d}: {campo} = {data['treinos'][d][campo]}")
             pr[rid] = {"d": d, "slot": None, "k": 0}
     data["treinos"] = dict(sorted(data["treinos"].items()))
+    data["health"] = dict(sorted(data["health"].items()))
     recalcular(data, dias)
     return log, dias
 

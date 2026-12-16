@@ -64,6 +64,13 @@ def clean(p):
         return {"t": "refeicao", "id": cid, "d": p["d"], "slot": p["slot"], "n": n, "k": int(k),
                 "p": int(num(p.get("p"), 0, 400) or 0), "c": int(num(p.get("c"), 0, 600) or 0),
                 "f": int(num(p.get("f"), 0, 300) or 0)}
+    if t == "medida":
+        if not DATE.match(str(p.get("d", ""))):
+            return None
+        peso, cint = num(p.get("peso"), 30, 250), num(p.get("cintura"), 40, 200)
+        if peso is None and cint is None:
+            return None
+        return {"t": "medida", "id": cid, "d": p["d"], "peso": peso, "cintura": cint}
     if t == "remover":
         ref = clip(p.get("ref"), 40)
         if not ref or not re.match(r"^[A-Za-z0-9_-]+$", ref):

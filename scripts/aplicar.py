@@ -2,7 +2,7 @@
 """Grava no data.json os itens estimados a partir de ditados.
 
 Entrada (stdin ou arquivo), formato fixo:
-{"joao": [{"id": "<id do ditado>", "itens": [{"d","slot","n","k","p","c","f"}], "obs": "opcional"}],
+{"joao": [{"id": "<id do ditado>", "itens": [{"d","slot","n","k","p","c","f"}], "medidas": [{"d","peso","cintura"}], "obs": "opcional"}],
  "morgana": [...]}
 "itens" vazio = ditado sem comida (marca como processado, k 0).
 
@@ -45,6 +45,25 @@ def validar_item(it, ts_d):
     return None
 
 
+def validar_medida(m, ts_d):
+    if not isinstance(m, dict) or set(m) - {"d", "peso", "cintura"}:
+        return "campos inválidos"
+    try:
+        d = date.fromisoformat(str(m.get("d")))
+    except ValueError:
+        return "data inválida"
+    if not (ts_d - timedelta(days=JANELA_DIAS) <= d <= ts_d):
+        return f"data {d} fora da janela do ditado ({ts_d})"
+    faixas = {"peso": (30, 250), "cintura": (40, 200)}
+    if all(m.get(x) is None for x in faixas):
+        return "sem peso nem cintura"
+    for x, (lo, hi) in faixas.items():
+        v = m.get(x)
+        if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi):
+            return f"{x}={v!r} fora de {lo}-{hi}"
+    return None
+
+
 def aplicar(entrada, dry=False):
     erros, planos = [], []
     if not isinstance(entrada, dict) or set(entrada) - set(PESSOAS):
@@ -74,6 +93,12 @@ def aplicar(entrada, dry=False):
                 msg = validar_item(it, ts_d)
                 if msg:
                     erros.append(f"{pessoa}/{rid} item {i}: {msg}")
+            for i, m in enumerate(e.get("medidas") or []):
+                msg = validar_medida(m, ts_d)
+                if msg:
+                    erros.append(f"{pessoa}/{rid} medida {i}: {msg}")
+            if e.get("medidas") is not None and not isinstance(e.get("medidas"), list):
+                erros.append(f"{pessoa}/{rid}: medidas deve ser lista")
             obs = e.get("obs")
             if obs is not None and (not isinstance(obs, str) or len(obs) > 300):
                 erros.append(f"{pessoa}/{rid}: obs inválida")
@@ -90,6 +115,13 @@ def aplicar(entrada, dry=False):
                 data["diet"].setdefault(it["d"], {}).setdefault(it["slot"], []).append(
                     {"n": it["n"].strip(), "k": it["k"], "p": it["p"], "c": it["c"], "f": it["f"], "src": rid})
                 dias.add(it["d"])
+            for m in e.get("medidas") or []:
+                h = data.setdefault("health", {}).setdefault(m["d"], {})
+                for x in ("peso", "cintura"):
+                    if m.get(x) is not None:
+                        h[x] = m[x]
+                h.setdefault("fonte", "ditado")
+                log.append(f"[{pessoa}] {rid}: medida {m['d']} peso {h.get('peso')} cintura {h.get('cintura')}")
             slots = {it["slot"] for it in itens}
             reg = {"d": itens[0]["d"] if itens else None, "slot": slots.pop() if len(slots) == 1 else None,
                    "k": sum(it["k"] for it in itens)}

@@ -36,6 +36,9 @@ def main(argv):
             "media7d_kcal": round(sum(semana) / len(semana)) if semana else None,
             "dias_com_registro_7d": len(semana),
             "treino": data["treinos"].get(d),
+            "medida_hoje": {k: v for k, v in (data.get("health", {}).get(d) or {}).items() if k in ("peso", "cintura")} or None,
+            "ultima_pesagem": next(({"d": x, "peso": data["health"][x]["peso"]} for x in sorted(data.get("health", {}), reverse=True)
+                                    if data["health"][x].get("peso") is not None), None),
             "pendentes": [r["texto"][:200] for r in pendentes(p)[0]],
             "obs": [v["obs"] for v in data["processados"].values() if v.get("d") == d and v.get("obs") and v["obs"] != "ignorar"],
         }

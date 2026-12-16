@@ -2,7 +2,8 @@
    1. Carga salva no celular não é mais desfeita pelo último treino enviado ao abrir/voltar ao app.
    2. Exercícios marcados sobrevivem quando o iPhone recarrega o app (ao sair e voltar).
    3. Treino entra na data em que foi iniciado; um único toque conclui e envia ("Treino enviado ✓"). Cardio idem.
-   4. Aviso do tempo de gravação; treino esquecido aberto (> 3 h) fica sinalizado no cronômetro. */
+   4. Aviso do tempo de gravação; treino esquecido aberto (> 3 h) fica sinalizado no cronômetro.
+   5. Peso e cintura salvos no app são enviados ao GitHub (antes ficavam só no celular e sumiam ao sincronizar). */
 (function(){
   function chkGet(i){try{return JSON.parse(LS.getItem('pgChk_'+i)||'{}')||{}}catch(e){return{}}}
   function chkSet(i,m){try{LS.setItem('pgChk_'+i,JSON.stringify(m))}catch(e){}}
@@ -68,6 +69,26 @@
     document.getElementById('cpk_'+i).value='';document.getElementById('cf1_'+i).value='';
     b.dataset.c='';b.textContent='Cardio enviado ✓';setTimeout(function(){b.textContent='Concluir e enviar cardio'},3000);
     enviar(p).then(function(){renderDash()});
+  };
+
+  var _saveMeas=window.saveMeas;
+  window.saveMeas=function(){
+    var w=parseFloat((document.getElementById('mW').value||'').replace(',','.'));
+    var wa=parseFloat((document.getElementById('mWa').value||'').replace(',','.'));
+    _saveMeas();
+    if(isNaN(w)&&isNaN(wa))return;
+    enviar({v:1,t:'medida',id:uid(),d:keyOf(new Date()),peso:isNaN(w)?null:w,cintura:isNaN(wa)?null:wa});
+  };
+  /* medidas ainda não gravadas no GitHub continuam aparecendo depois de sincronizar */
+  var _renderMeas=window.renderMeas;
+  window.renderMeas=function(){
+    var ok=recebidosIds();DB.health=DB.health||{};
+    fila().forEach(function(x){
+      if(x.p.t!=='medida'||ok[x.p.id])return;
+      var h=DB.health[x.p.d]=DB.health[x.p.d]||{};
+      if(x.p.peso!=null)h.peso=x.p.peso;if(x.p.cintura!=null)h.cintura=x.p.cintura;
+    });
+    _renderMeas();
   };
 
   var _runBars=window.renderRunBars;
