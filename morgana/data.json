@@ -1857,6 +1857,14 @@
           "c": 0,
           "f": 4,
           "src": "chat-morgana-2026-12-15-janta"
+        },
+        {
+          "n": "Salada (40 g)",
+          "k": 8,
+          "p": 1,
+          "c": 1,
+          "f": 0,
+          "src": "mxpb36p9fu8qdq"
         }
       ]
     }
@@ -2442,6 +2450,12 @@
       "d": "2026-12-15",
       "slot": "janta",
       "k": 293
+    },
+    "mxpb36p9fu8qdq": {
+      "d": "2026-12-15",
+      "slot": "janta",
+      "k": 8,
+      "obs": "duplicado: Arroz branco cozido (100 g), Frango grelhado (100 g) (já lançados em 2026-12-15 janta; não relançados)"
     }
   },
   "totais": {
@@ -2560,9 +2574,9 @@
       "f": 46
     },
     "2026-12-15": {
-      "k": 1172,
-      "p": 102,
-      "c": 146,
+      "k": 1180,
+      "p": 103,
+      "c": 147,
       "f": 19
     }
   }
