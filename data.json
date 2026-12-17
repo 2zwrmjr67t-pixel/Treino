@@ -4461,6 +4461,30 @@
           "c": 0,
           "f": 37,
           "src": "mxqbc6aeido24q"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "correcao-2026-12-16-almoco"
+        },
+        {
+          "n": "Lentilha cozida (60 g)",
+          "k": 70,
+          "p": 5,
+          "c": 12,
+          "f": 0,
+          "src": "correcao-2026-12-16-almoco"
+        },
+        {
+          "n": "Maionese (40 g)",
+          "k": 270,
+          "p": 0,
+          "c": 0,
+          "f": 30,
+          "src": "correcao-2026-12-16-almoco"
         }
       ]
     }
@@ -5090,10 +5114,10 @@
       "f": 41
     },
     "2026-12-16": {
-      "k": 1204,
-      "p": 100,
-      "c": 83,
-      "f": 50
+      "k": 1826,
+      "p": 112,
+      "c": 157,
+      "f": 80
     }
   },
   "avaliacoesProf": [
