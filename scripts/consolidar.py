@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aplica no data.json os registros do app que não precisam de interpretação.
 
-refeicao -> diet[d][slot] (src = id) | remover -> tira itens com src = ref
+refeicao -> diet[d][slot] (src = id) | remover -> tira o item com src = ref e nome n
 treino   -> treinos[d].musc         | cardio  -> treinos[d].cardio
 medida   -> health[d].peso / .cintura (o último envio do dia prevalece)
 Ditados (t = dieta) ficam pendentes: ver pendentes.py / aplicar.py.
@@ -67,6 +67,29 @@ def _cardio_txt(r):
     return txt + (" — " + ", ".join(extra) if extra else "")
 
 
+def remover(diet, r):
+    """Tira UM item: o de src = ref com mesmo nome (n), de preferência no dia/refeição indicados.
+    Um ditado gera vários itens com o mesmo src; sem n (app antigo), só remove se o src
+    identificar um único item. Devolve ([(dia, slot, kcal)], motivo se nada saiu)."""
+    ref, n = r.get("ref"), r.get("n")
+    achados = [(dd, sl, i) for dd, slots in diet.items() for sl, its in slots.items()
+               for i, it in enumerate(its) if it.get("src") == ref]
+    if n is None:
+        if len(achados) > 1:
+            return [], f"ambíguo ({len(achados)} itens com esse src e sem nome): nada removido"
+    else:
+        achados = [a for a in achados if str(diet[a[0]][a[1]][a[2]].get("n", ""))[:80] == n]
+        exato = [a for a in achados if a[0] == r.get("d") and a[1] == r.get("slot")]
+        achados = exato or achados
+    if not achados:
+        return [], "nada encontrado"
+    dd, sl, i = achados[0]
+    it = diet[dd][sl].pop(i)
+    if not diet[dd][sl]:
+        del diet[dd][sl]
+    return [(dd, sl, it.get("k", 0))], ""
+
+
 def consolidar(regs, data):
     """Aplica os registros determinísticos. Devolve (log, dias_tocados)."""
     pr, log, dias = data["processados"], [], set()
@@ -99,19 +122,12 @@ def consolidar(regs, data):
             dias.add(d)
             log.append(f"{rid} refeicao {d} {r['slot']} +{r['k']} kcal")
         elif t == "remover":
-            ref, tirados = r.get("ref"), []
-            for dd, slots in data["diet"].items():
-                for sl, its in slots.items():
-                    fica = [i for i in its if i.get("src") != ref]
-                    if len(fica) != len(its):
-                        tirados.append((dd, sl, sum(i.get("k", 0) for i in its if i.get("src") == ref)))
-                        slots[sl] = fica
-                for sl in [s for s, its in slots.items() if not its]:
-                    del slots[sl]
+            tirados, motivo = remover(data["diet"], r)
             for dd, _, _ in tirados:
                 dias.add(dd)
             pr[rid] = {"d": tirados[0][0] if tirados else None, "slot": tirados[0][1] if tirados else None, "k": 0}
-            log.append(f"{rid} remover {ref}: " + (", ".join(f"{a} {b} -{c}" for a, b, c in tirados) or "nada encontrado"))
+            log.append(f"{rid} remover {r.get('ref')} {r.get('n') or ''}: "
+                       + (", ".join(f"{a} {b} -{c}" for a, b, c in tirados) or motivo))
         else:
             campo = "musc" if t == "treino" else "cardio"
             txt = r.get("dia") if t == "treino" else _cardio_txt(r)

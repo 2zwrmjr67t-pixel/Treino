@@ -41,6 +41,7 @@ document.body.insertAdjacentHTML('afterbegin',`
     <textarea id="ditTxt" placeholder="Toque no microfone do teclado e fale: o que comeu e quanto. Ex.: almoço, arroz 200 g, feijão uma concha, frango 150 g, salada."></textarea>
     <button class="gobtn" id="ditBtn" onclick="enviarDitado()">Enviar refeição</button>
     <div class="note" style="margin:8px 0 0">Sai com data e hora de agora. O Claude calcula kcal e macros no fechamento do dia.</div>
+    <div class="sendst" style="margin:8px 0 0"></div>
     <div id="ditList"></div>
   </div>
   <div class="datebar">
@@ -220,6 +221,7 @@ async function loadRemoteData(){
     if(remote.avaliacoesProf)DB.avaliacoesProf=remote.avaliacoesProf;
     if(remote.treinos)DB.treinos=remote.treinos;
     try{var r2=await fetch('treinos.json',{cache:'no-store'});if(r2.ok)DB.recebidos=await r2.json()}catch(e){}
+    DB.processados=remote.processados||{};
     aplicarRecebidos();
     if(remote.planoRevisoes)DB.planoRevisoes=remote.planoRevisoes;
     if(remote.exames)DB.exames=remote.exames;
@@ -400,31 +402,94 @@ function resetCardioWeek(){var wk=weekKeyOf(new Date());DB.cardioWeek=DB.cardioW
 
 /* ============================================================
    ENVIO PELO APP — app -> ntfy.sh (anônimo) -> GitHub Actions -> treinos.json
-   Fila local guarda tudo até aparecer no treinos.json.
+   Canal reserva (opcional, C.relay): Cloudflare Worker lido pelo mesmo ingest.
+   Fila local guarda tudo até aparecer no treinos.json; o id evita duplicar.
+   Cada canal tem espera própria após falha: 1 → 2 → 5 → 15 → 30 min (não prolonga ban).
 ============================================================ */
 var NTFY_TOPIC=C.ntfy;
+var RELAY_URL=(C.relay||'').replace(/\/+$/,'');
+var ESPERA_MIN=[1,2,5,15,30];
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function nowTs(){var n=new Date();return keyOf(n)+'T'+pad(n.getHours())+':'+pad(n.getMinutes())}
 function fila(){try{return JSON.parse(LS.getItem('pgFila')||'[]')}catch(e){return[]}}
 function setFila(f){try{LS.setItem('pgFila',JSON.stringify(f.slice(-60)))}catch(e){}}
-async function postNtfy(p){
-  var r=await fetch('https://ntfy.sh/'+NTFY_TOPIC,{method:'POST',body:JSON.stringify(p)});
-  if(!r.ok)throw new Error('ntfy '+r.status);
+/* altera um item da fila relendo o armazenamento (não sobrescreve envios feitos no meio) */
+function mudarFila(id,fn){var f=fila();f.forEach(function(x){if(x.p.id===id)fn(x)});setFila(f)}
+function envSt(){try{return JSON.parse(LS.getItem('pgEnvio')||'{}')||{}}catch(e){return{}}}
+function setEnvSt(s){try{LS.setItem('pgEnvio',JSON.stringify(s))}catch(e){}}
+function canais(){
+  var c=[{k:'ntfy',url:'https://ntfy.sh/'+NTFY_TOPIC}];
+  if(RELAY_URL)c.push({k:'reserva',url:RELAY_URL+'/'+NTFY_TOPIC});
+  return c;
+}
+function canalLivre(k){var s=envSt()[k];return !s||!s.prox||Date.now()>=s.prox}
+function algumCanalLivre(){return canais().some(function(c){return canalLivre(c.k)})}
+function marcarCanal(k,erro){
+  var s=envSt(),c=s[k]||{f:0};
+  if(erro){c.f=(c.f||0)+1;c.prox=Date.now()+ESPERA_MIN[Math.min(c.f,ESPERA_MIN.length)-1]*60000;c.erro=erro;c.em=Date.now()}
+  else{c={f:0};s.ok={em:Date.now(),canal:k}}
+  s[k]=c;setEnvSt(s);
+}
+function msgErro(e){
+  if(e&&e.name==='AbortError')return 'sem resposta em 15 s';
+  var m=(e&&e.message)||'falha de rede';
+  return /load failed|failed to fetch|network/i.test(m)?m+' — conexão recusada (bloqueio de IP/rede?)':m;
+}
+async function postUrl(url,p){
+  var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},15000);
+  try{
+    var r=await fetch(url,{method:'POST',body:JSON.stringify(p),signal:ctl.signal});
+    if(!r.ok)throw new Error('respondeu '+r.status);
+  }finally{clearTimeout(t)}
+}
+/* tenta os canais em ordem; pula o que está em espera (salvo forcar). Devolve o canal que aceitou. */
+async function postar(p,forcar){
+  var ult=null,cs=canais();
+  for(var i=0;i<cs.length;i++){
+    if(!forcar&&!canalLivre(cs[i].k))continue;
+    try{await postUrl(cs[i].url,p);marcarCanal(cs[i].k,null);return cs[i].k}
+    catch(e){ult=e;marcarCanal(cs[i].k,msgErro(e))}
+  }
+  throw ult||new Error('em espera');
 }
 async function enviar(p){
   var f=fila();f.push({p:p,st:'pendente',em:nowTs()});setFila(f);
   await processarFila();renderEnvios();
 }
-async function processarFila(){
-  var f=fila(),ok=recebidosIds();
-  for(var i=0;i<f.length;i++){
-    if(ok[f[i].p.id])f[i].st='gravado';
-    else if(f[i].st==='pendente'){try{await postNtfy(f[i].p);f[i].st='enviado';f[i].env=Date.now()}catch(e){}}
-    /* rede de segurança: o GitHub às vezes atrasa horas; se ainda não gravou após 2 h, reenvia (o id evita duplicar) */
-    else if(f[i].st==='enviado'&&Date.now()-(f[i].env||0)>2*3600000){try{await postNtfy(f[i].p);f[i].env=Date.now()}catch(e){}}
-  }
-  setFila(f);
+/* uma passada por vez; pedidos durante a passada geram uma nova passada logo depois */
+var _fila={rodando:null,denovo:false,forcar:false};
+function processarFila(forcar){
+  if(forcar)_fila.forcar=true;
+  if(_fila.rodando){_fila.denovo=true;return _fila.rodando}
+  _fila.rodando=(async function(){
+    do{
+      _fila.denovo=false;var fz=_fila.forcar;_fila.forcar=false;
+      await passadaFila(fz);
+    }while(_fila.denovo);
+  })().then(function(){_fila.rodando=null},function(){_fila.rodando=null});
+  return _fila.rodando;
 }
+async function passadaFila(forcar){
+  var ok=recebidosIds(),f=fila();
+  f.forEach(function(x){if(ok[x.p.id])x.st='gravado'});setFila(f);
+  for(var i=0;i<f.length;i++){
+    var x=f[i],reenvio=x.st==='enviado'&&Date.now()-(x.env||0)>2*3600000;
+    /* reenvio: o GitHub às vezes atrasa horas; se ainda não gravou após 2 h, reenvia (o id evita duplicar) */
+    if(x.st!=='pendente'&&!reenvio)continue;
+    try{var via=await postar(x.p,forcar)}
+    catch(e){break}  /* rede/canais falhando: não insiste com os outros itens agora */
+    mudarFila(x.p.id,function(y){y.st='enviado';y.env=Date.now();y.via=via});
+    forcar=false;
+  }
+}
+function tentarDeNovo(forcar){
+  if(!fila().some(function(x){return x.st==='pendente'}))return;
+  if(!forcar&&!algumCanalLivre())return;
+  processarFila(forcar).then(renderEnvios,renderEnvios);
+}
+setInterval(function(){tentarDeNovo(false)},30000);
+window.addEventListener('online',function(){tentarDeNovo(false)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tentarDeNovo(false)});
 function recebidosIds(){var m={};((DB.recebidos||{}).registros||[]).forEach(function(r){m[r.id]=1});return m}
 function stTxt(st){if(st&&st.k!=null)return 'calculado · '+Math.round(st.k).toLocaleString('pt-BR')+' kcal';return st==='gravado'?'✓ gravado':st==='enviado'?'enviado · aguardando GitHub':'sem conexão · vai reenviar'}
 /* --- Treino --- */
@@ -502,18 +567,41 @@ function enviarDitado(){
   var el=document.getElementById('ditTxt'),tx=(el.value||'').trim();if(!tx)return;
   el.value='';enviar({v:1,t:'dieta',id:uid(),ts:nowTs(),texto:tx.slice(0,1500)});
 }
+function hmQuando(ms){
+  var d=new Date(ms),h=pad(d.getHours())+':'+pad(d.getMinutes());
+  return keyOf(d)===keyOf(new Date())?'hoje '+h:pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+h;
+}
+/* linha de diagnóstico (abas Treino, Cardio e Dieta) */
+function textoEnvios(){
+  var ok=recebidosIds(),f=fila().filter(function(x){return !ok[x.p.id]}),s=envSt(),txt=[];
+  var falha=f.filter(function(x){return x.st==='pendente'}).length,pend=f.length-falha;
+  if(falha){
+    var errs=canais().map(function(c){var e=s[c.k];if(!e||!e.f)return '';
+      return (c.k==='ntfy'?'ntfy.sh':'reserva')+': '+(e.erro||'falha')+' · nova tentativa '+(e.prox>Date.now()?'às '+hmQuando(e.prox).replace('hoje ',''):'agora')}).filter(Boolean);
+    txt.push(falha+' envio(s) ainda no celular'+(errs.length?' ('+errs.join(' | ')+')':'')+(RELAY_URL?'':' · canal reserva não configurado'));
+  }
+  if(pend)txt.push(pend+' envio(s) aguardando o GitHub (até ~15 min — não precisa reenviar)');
+  if(s.ok)txt.push('último envio aceito: '+hmQuando(s.ok.em)+' via '+(s.ok.canal==='ntfy'?'ntfy.sh':'reserva'));
+  return {t:txt.join(' · '),falha:falha};
+}
 function renderEnvios(){
   renderHrrHist();
-  var box=document.getElementById('ditList');if(!box)return;
-  var hoje=keyOf(new Date()),ok=recebidosIds(),rows=[];
-  fila().forEach(function(x){if(x.p.t==='dieta'&&x.p.ts&&x.p.ts.slice(0,10)===hoje){var pr=(DB.processados||{})[x.p.id];rows.push([x.p.ts.slice(11),x.p.texto,pr?pr:(ok[x.p.id]?'gravado':x.st)])}});
-  box.innerHTML=rows.length?'<div class="lbl" style="margin:12px 0 2px">Enviados hoje</div>':'';
-  rows.reverse().forEach(function(r){var d=document.createElement('div');d.className='qrow';
-    var a=document.createElement('span');a.textContent=r[0]+' · '+r[1];var b=document.createElement('span');b.textContent=stTxt(r[2]);
-    d.appendChild(a);d.appendChild(b);box.appendChild(d)});
-  var st=document.getElementById('sendSt');
-  var pend=fila().filter(function(x){return !ok[x.p.id]}).length;
-  document.querySelectorAll('.sendst').forEach(function(e){e.textContent=pend?pend+' envio(s) aguardando o GitHub (até ~15 min)':''});
+  var box=document.getElementById('ditList');
+  if(box){
+    var hoje=keyOf(new Date()),ok=recebidosIds(),rows=[];
+    fila().forEach(function(x){if(x.p.t==='dieta'&&x.p.ts&&x.p.ts.slice(0,10)===hoje){var pr=(DB.processados||{})[x.p.id];rows.push([x.p.ts.slice(11),x.p.texto,pr?pr:(ok[x.p.id]?'gravado':x.st)])}});
+    box.innerHTML=rows.length?'<div class="lbl" style="margin:12px 0 2px">Enviados hoje</div>':'';
+    rows.reverse().forEach(function(r){var d=document.createElement('div');d.className='qrow';
+      var a=document.createElement('span');a.textContent=r[0]+' · '+r[1];var b=document.createElement('span');b.textContent=stTxt(r[2]);
+      d.appendChild(a);d.appendChild(b);box.appendChild(d)});
+  }
+  var st=textoEnvios();
+  document.querySelectorAll('.sendst').forEach(function(e){
+    e.textContent=st.t;e.classList.toggle('err',!!st.falha);
+    if(st.falha){var b=document.createElement('button');b.className='retry';b.textContent='tentar agora';
+      b.onclick=function(){b.disabled=true;b.textContent='tentando…';processarFila(true).then(renderEnvios,renderEnvios)};
+      e.appendChild(document.createTextNode(' '));e.appendChild(b)}
+  });
 }
 /* registros recebidos -> treinos do Dashboard e cargas */
 function aplicarRecebidos(){
@@ -530,12 +618,25 @@ function aplicarRecebidos(){
   renderHrrHist();
   cardioBadge();
 }
-/* Refeições lançadas no app: aparecem na Dieta mesmo antes do fechamento da noite */
+/* Refeições lançadas no app: aparecem na Dieta mesmo antes do fechamento da noite.
+   Remoções ainda não consolidadas tiram só o item apontado (ref + dia + refeição + nome);
+   as já consolidadas estão refletidas no data.json e não são reaplicadas. */
+function removerItemLocal(r){
+  if(r.n==null){  /* envio antigo, sem nome: só vale se o ref identifica um único item */
+    var achou=[];Object.keys(DB.diet||{}).forEach(function(k){SLOTS.forEach(function(s){(DB.diet[k][s[0]]||[]).forEach(function(x,i){if(x.src===r.ref)achou.push([k,s[0],i])})})});
+    if(achou.length===1)DB.diet[achou[0][0]][achou[0][1]].splice(achou[0][2],1);
+    return;
+  }
+  var a=((DB.diet||{})[r.d]||{})[r.slot]||[];
+  for(var i=0;i<a.length;i++)if(a[i].src===r.ref&&String(a[i].n).slice(0,80)===r.n){a.splice(i,1);return}
+}
 function mesclarRefeicoes(){
-  var regs=((DB.recebidos||{}).registros||[]).filter(function(r){return !r.ignorar}),proc=DB.processados||{},rem={};
+  var regs=((DB.recebidos||{}).registros||[]).filter(function(r){return !r.ignorar}),proc=DB.processados||{},rem={},vistos={};
   var fl=fila().filter(function(x){return x.st!=='gravado'}).map(function(x){return x.p});
-  regs.concat(fl).forEach(function(r){if(r.t==='remover')rem[r.ref]=1});
-  Object.keys(DB.diet||{}).forEach(function(k){SLOTS.forEach(function(s){var a=DB.diet[k][s[0]];if(a)DB.diet[k][s[0]]=a.filter(function(x){return !(x.src&&rem[x.src])})})});
+  regs.concat(fl).forEach(function(r){
+    if(r.t!=='remover'||proc[r.id]||vistos[r.id])return;vistos[r.id]=1;
+    rem[r.ref]=1;removerItemLocal(r);
+  });
   regs.concat(fl).forEach(function(r){
     if(r.t!=='refeicao'||proc[r.id]||rem[r.id])return;
     var d=dietDay(r.d);d[r.slot]=d[r.slot]||[];
@@ -594,8 +695,9 @@ function addMeal(){
   ['mName','mK','mP','mC','mF'].forEach(function(id){document.getElementById(id).value=''});
   renderDiet();
 }
-function delMeal(slot,idx){var d=dietDay(keyOf(curDate)),it=d[slot][idx];d[slot].splice(idx,1);save();renderDiet();
-  if(it&&it.src)enviar({v:1,t:'remover',id:uid(),ref:it.src})}
+function delMeal(slot,idx){var dk=keyOf(curDate),d=dietDay(dk),it=d[slot][idx];d[slot].splice(idx,1);save();renderDiet();
+  /* ref = origem (ditado ou refeição); dia + refeição + nome apontam o item — um ditado tem vários itens */
+  if(it&&it.src)enviar({v:1,t:'remover',id:uid(),ref:it.src,d:dk,slot:slot,n:String(it.n).slice(0,80)})}
 function dayTotals(k){
   var d=dietDay(k);var t={k:0,p:0,c:0,f:0};
   SLOTS.forEach(function(s){(d[s[0]]||[]).forEach(function(x){t.k+=x.k;t.p+=x.p;t.c+=x.c;t.f+=x.f})});

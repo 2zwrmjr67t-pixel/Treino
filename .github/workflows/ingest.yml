@@ -28,6 +28,10 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    env:
+      # Canal reserva (relay/worker.js). Vazio = só ntfy.sh.
+      RELAY_URL: ${{ vars.RELAY_URL }}
+      RELAY_KEY: ${{ secrets.RELAY_KEY }}
     steps:
       - uses: actions/checkout@v4
       - name: Horário
@@ -41,6 +45,9 @@ jobs:
         run: |
           for t in pg-ca2a704c401a6f81 mg-2007bb48a1686974; do
             curl -s -d "{\"v\":1,\"t\":\"teste\",\"id\":\"teste-${GITHUB_RUN_ID}\"}" https://ntfy.sh/$t
+            if [ -n "$RELAY_URL" ]; then
+              curl -s -d "{\"v\":1,\"t\":\"teste\",\"id\":\"teste-${GITHUB_RUN_ID}\"}" "${RELAY_URL%/}/$t"; echo
+            fi
           done
           sleep 3
       - name: Buscar e gravar — João

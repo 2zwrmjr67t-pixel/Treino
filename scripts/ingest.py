@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Busca os registros enviados pelo app ao ntfy.sh e grava em treinos.json.
+"""Busca os registros enviados pelo app e grava em treinos.json.
 
-Fluxo: app -> ntfy.sh/<TOPIC> (POST anônimo) -> este script (GitHub Actions, a cada 15 min) -> treinos.json.
-O tópico é público: tudo que chega é tratado como dado não confiável e validado antes de gravar.
+Fontes (mesmo formato de linha JSON do ntfy):
+  1. ntfy.sh/<TOPIC>                — canal principal
+  2. RELAY_URL/<TOPIC> (opcional)   — canal reserva (Cloudflare Worker, relay/worker.js),
+     usado pelo app quando o ntfy.sh falha. Leitura com RELAY_KEY (Bearer), se definido.
+O app pode mandar o mesmo id pelos dois canais: a deduplicação é pelo id do registro.
+Tudo que chega é dado não confiável e é validado antes de gravar.
 """
 import json, os, re, sys, time, urllib.request
 
 TOPIC = os.environ.get("NTFY_TOPIC", "pg-ca2a704c401a6f81")
 BASE = "https://ntfy.sh/" + TOPIC
+RELAY = os.environ.get("RELAY_URL", "").rstrip("/")
+RELAY_KEY = os.environ.get("RELAY_KEY", "")
+SLOTS = ("cafe", "lm", "almoco", "lt", "janta", "ceia")
+SOBREPOSICAO = 600  # s: a listagem do KV pode atrasar; relê os últimos 10 min (id deduplica)
 OUT = os.environ.get("OUT_FILE", "treinos.json")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
@@ -55,7 +63,7 @@ def clean(p):
             return None
         return {"t": "dieta", "id": cid, "d": p["ts"][:10], "ts": p["ts"][:16], "texto": txt.strip()}
     if t == "refeicao":
-        if not DATE.match(str(p.get("d", ""))) or p.get("slot") not in ("cafe", "lm", "almoco", "lt", "janta", "ceia"):
+        if not DATE.match(str(p.get("d", ""))) or p.get("slot") not in SLOTS:
             return None
         n = clip(p.get("n"), 80)
         k = num(p.get("k"), 1, 3000)
@@ -75,10 +83,30 @@ def clean(p):
         ref = clip(p.get("ref"), 40)
         if not ref or not re.match(r"^[A-Za-z0-9_-]+$", ref):
             return None
-        return {"t": "remover", "id": cid, "ref": ref}
+        rec = {"t": "remover", "id": cid, "ref": ref}
+        if p.get("n") is not None:  # app novo: aponta o item (um ditado tem vários)
+            n = clip(p.get("n"), 80)
+            if not n or not DATE.match(str(p.get("d", ""))) or p.get("slot") not in SLOTS:
+                return None
+            rec.update({"d": p["d"], "slot": p["slot"], "n": n})
+        return rec
     if t == "teste":
         return {"t": "teste", "id": cid, "ts": time.strftime("%Y-%m-%dT%H:%M")}
     return None
+
+
+def buscar(url, headers=None):
+    req = urllib.request.Request(url, headers=headers or {})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        out = []
+        for ln in r.read().decode("utf-8").splitlines():
+            try:
+                m = json.loads(ln)
+            except ValueError:
+                continue
+            if m.get("event") == "message":
+                out.append(m)
+        return out
 
 
 def main():
@@ -86,39 +114,58 @@ def main():
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             db.update(json.load(f))
-    since = db.get("ultimoId") or "all"
-    url = BASE + "/json?poll=1&since=" + since
-    with urllib.request.urlopen(url, timeout=30) as r:
-        lines = r.read().decode("utf-8").splitlines()
-    seen = {x.get("id") for x in db["registros"]}
-    seen.add(db.get("ultimoTesteId"))
-    novos = 0
-    for ln in lines:
+    msgs, falhas, fontes = [], [], 0
+    # 1. ntfy.sh
+    fontes += 1
+    try:
+        m = buscar(BASE + "/json?poll=1&since=" + (db.get("ultimoId") or "all"))
+        for x in m:
+            db["ultimoId"] = x.get("id") or db["ultimoId"]
+        msgs += [("ntfy", x) for x in m]
+    except Exception as ex:  # segue com a reserva
+        falhas.append(f"ntfy.sh: {ex}")
+    # 2. reserva
+    if RELAY:
+        fontes += 1
+        desde = max(0, int(db.get("ultimoRelay") or 0) - SOBREPOSICAO)
         try:
-            m = json.loads(ln)
-        except ValueError:
-            continue
-        if m.get("event") != "message":
-            continue
-        db["ultimoId"] = m.get("id") or db["ultimoId"]
+            h = {"Authorization": "Bearer " + RELAY_KEY} if RELAY_KEY else {}
+            m = buscar(f"{RELAY}/{TOPIC}/json?since={desde}", h)
+            for x in m:
+                db["ultimoRelay"] = max(int(db.get("ultimoRelay") or 0), int(x.get("time") or 0))
+            msgs += [("reserva", x) for x in m]
+        except Exception as ex:
+            falhas.append(f"reserva: {ex}")
+    seen = {x.get("id") for x in db["registros"]}
+    novos = 0
+    for via, m in sorted(msgs, key=lambda vm: vm[1].get("time") or 0):  # ordem de chegada entre canais
         try:
             rec = clean(json.loads(m.get("message", "")))
         except ValueError:
             rec = None
-        if not rec or rec["id"] in seen:
+        if not rec:
             continue
-        rec["recebido"] = time.strftime("%Y-%m-%dT%H:%M", time.gmtime(m.get("time", time.time())))
-        if rec["t"] == "teste":
-            db["ultimoTeste"] = rec["recebido"]
-            db["ultimoTesteId"] = rec["id"]
-        else:
-            db["registros"].append(rec)
+        recebido = time.strftime("%Y-%m-%dT%H:%M", time.gmtime(m.get("time", time.time())))
+        if rec["t"] == "teste":  # registra por canal (o mesmo id de teste vai aos dois)
+            tv = db.setdefault("ultimoTesteVia", {})
+            if tv.get(via) != recebido:
+                tv[via] = recebido
+                novos += 1
+            if via == "ntfy" and rec["id"] != db.get("ultimoTesteId"):
+                db["ultimoTeste"], db["ultimoTesteId"] = recebido, rec["id"]
+            continue
+        if rec["id"] in seen:
+            continue
+        rec["recebido"] = recebido
+        rec["via"] = via
+        db["registros"].append(rec)
         seen.add(rec["id"])
         novos += 1
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(db, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"{novos} registro(s) novo(s)")
+    print(f"{novos} registro(s) novo(s)" + "".join(f" · falha {x}" for x in falhas))
+    return 1 if len(falhas) == fontes else 0
 
 
 if __name__ == "__main__":
