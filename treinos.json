@@ -1416,10 +1416,37 @@
       ],
       "recebido": "2026-12-17T12:51",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxrk7n886hecs2",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T09:52",
+      "texto": "Café da manhã foi scoop de whey 200ml de água de coco, 2 scoop de aveia e 2 morangos",
+      "recebido": "2026-12-17T12:52",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxrk7wdesf931d",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T09:52",
+      "texto": "Duas fatias de pão, 2 presuntos e 1 queijo",
+      "recebido": "2026-12-17T12:52",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxrk8o1qo69jjk",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T09:53",
+      "texto": "Ainda ontem comi 6 rodelas de salame e fatias equivalentes ao tamanho de queijo colonial, com uma bolacha daquelas bem leves",
+      "recebido": "2026-12-17T12:53",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797511916
+  "ultimoRelay": 1797512010
 }
