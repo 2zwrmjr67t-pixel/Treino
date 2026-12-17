@@ -4567,6 +4567,14 @@
           "c": 70,
           "f": 6,
           "src": "mxrk7n886hecs2"
+        },
+        {
+          "n": "Pão de forma (2 fatias) + presunto (2 fatias) + queijo (1 fatia)",
+          "k": 225,
+          "p": 14,
+          "c": 24,
+          "f": 8,
+          "src": "mxrk7wdesf931d"
         }
       ],
       "almoco": [
@@ -4613,12 +4621,12 @@
       ],
       "lt": [
         {
-          "n": "Pão de forma (2 fatias) + presunto (2 fatias) + queijo (1 fatia)",
-          "k": 225,
-          "p": 14,
-          "c": 24,
-          "f": 8,
-          "src": "mxrk7wdesf931d"
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops, morangos 2 un.) [est.]",
+          "k": 487,
+          "p": 33,
+          "c": 71,
+          "f": 6,
+          "src": "corr-20261217-shake-tarde"
         }
       ],
       "janta": [
@@ -5296,10 +5304,10 @@
       "f": 128
     },
     "2026-12-17": {
-      "k": 2178,
-      "p": 162,
-      "c": 203,
-      "f": 76
+      "k": 2665,
+      "p": 195,
+      "c": 274,
+      "f": 82
     }
   },
   "avaliacoesProf": [
