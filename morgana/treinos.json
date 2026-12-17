@@ -1065,9 +1065,83 @@
       "ts": "2026-12-16T12:37",
       "texto": "Café da manhã 15g de cuca caseira de doce de leite um café preto",
       "recebido": "2026-12-16T15:37"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqs2fxpvvbm2x",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T20:44",
+      "texto": "Almoço, torta de maracujá (fruta) 80g",
+      "recebido": "2026-12-17T13:02",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqs4fchj8w1ng",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T20:46",
+      "texto": "Lanche da tarde, um shake com 200 ml de água de coco, 1 dose de whey, 1 dose pequena de psyllium, 1 banana e 3 morangos. Um pedaço de cuca caseira de 30g",
+      "recebido": "2026-12-17T13:02",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqs54lgmd2as3",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T20:46",
+      "texto": "Janta 100g de arroz e 110 de frango, 20g de salada",
+      "recebido": "2026-12-17T13:02",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqs5xu25glmkv",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T20:47",
+      "texto": "Lanche da tarde, 40g de salame e 55 g de queijo colonial",
+      "recebido": "2026-12-17T13:02",
+      "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxrdwbosi24mmd",
+      "d": "2026-12-17",
+      "dia": "Inferiores B",
+      "ini": "06:27",
+      "dur": 29.0,
+      "ex": [
+        [
+          "Agachamento no smith ou leg press",
+          70.0,
+          1
+        ],
+        [
+          "Afundo búlgaro com halteres",
+          10.0,
+          1
+        ],
+        [
+          "Cadeira extensora",
+          35.0,
+          1
+        ],
+        [
+          "Panturrilha",
+          27.5,
+          1
+        ],
+        [
+          "Prancha lateral",
+          0.1,
+          1
+        ]
+      ],
+      "recebido": "2026-12-17T13:02",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
-  "ultimoTesteId": "teste-49946306116"
+  "ultimoTesteId": "teste-49946306116",
+  "ultimoRelay": 1797512576
 }

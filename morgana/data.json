@@ -2163,6 +2163,9 @@
     },
     "2026-12-15": {
       "musc": "Superiores A · Costas"
+    },
+    "2026-12-17": {
+      "musc": "Inferiores B"
     }
   },
   "exames": [],
@@ -2640,6 +2643,11 @@
       "d": "2026-12-16",
       "slot": "cafe",
       "k": 56
+    },
+    "mxrdwbosi24mmd": {
+      "d": "2026-12-17",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {
