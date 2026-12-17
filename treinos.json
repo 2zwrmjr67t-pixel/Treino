@@ -1305,9 +1305,121 @@
       "ts": "2026-12-16T12:56",
       "texto": "Almoço foi Entrecot de carne bovina, 220g",
       "recebido": "2026-12-16T15:56"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqjqp8boqvqq4",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T16:51",
+      "texto": "Dois shakes de 200ml água de coco, 2 scoops de aveia, banana e 2 morangos, cada shake",
+      "recebido": "2026-12-17T12:51",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxqs6qgluxkl93",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T20:48",
+      "texto": "Vamos comer agora 220 g de frango com 220 g de arroz",
+      "recebido": "2026-12-17T12:51",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxquwogn89ll33",
+      "d": "2026-12-16",
+      "ts": "2026-12-16T22:04",
+      "texto": "Comi quatro Moranguinho com uma colher de sopa de doce de leite",
+      "recebido": "2026-12-17T12:51",
+      "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxqv7d8mv0lai3",
+      "d": "2026-12-16",
+      "dia": "Peito",
+      "ini": "18:07",
+      "dur": 245.0,
+      "ex": [
+        [
+          "Supino inclinado articulado (anilhas)",
+          40.0,
+          0
+        ],
+        [
+          "Supino reto articulado deitado (anilhas)",
+          40.0,
+          0
+        ],
+        [
+          "Crossover cabo alto",
+          15.0,
+          0
+        ],
+        [
+          "Tríceps corda no cabo",
+          25.0,
+          0
+        ],
+        [
+          "Pulldown de braços estendidos com corda",
+          40.0,
+          0
+        ],
+        [
+          "Tríceps pushdown barra V",
+          null,
+          0
+        ]
+      ],
+      "recebido": "2026-12-17T12:51",
+      "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxrdy0shzcqzac",
+      "d": "2026-12-17",
+      "dia": "Ombros",
+      "ini": "06:25",
+      "dur": 32.0,
+      "ex": [
+        [
+          "Elevação lateral no cabo baixo bilateral",
+          5.0,
+          1
+        ],
+        [
+          "Face pull com corda",
+          28.0,
+          1
+        ],
+        [
+          "Shrug inclinado apoiado no peito (halter",
+          28.0,
+          1
+        ],
+        [
+          "Dead bug + Pallof press alternados",
+          30.0,
+          0
+        ],
+        [
+          "Extensora",
+          null,
+          1
+        ],
+        [
+          "Panturrilha na Rotary Calf (Technogym)",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-17T12:51",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
-  "ultimoTesteId": "teste-49946306116"
+  "ultimoTesteId": "teste-49946306116",
+  "ultimoRelay": 1797511916
 }
