@@ -1147,10 +1147,37 @@
       "texto": "Café de manhã, uma fatia de pão, uma fatia de queijo e uma fatia de presunto e uma café",
       "recebido": "2026-12-17T13:04",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxrrs4vxg6y0mq",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T13:24",
+      "texto": "Café da manhã teve um shake com 200 ml de água de coco uma dose de psyllium uma banana",
+      "recebido": "2026-12-17T16:24",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxrrwf8876cks5",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T13:27",
+      "texto": "De almoço mais ou menos umas 80 g de frango mais umas 40 g de carne alcatra teve umas 40 g de massa 60 g de pepino 10 g de alface 30 g de cenoura crua um pedaço de moranga caramelizada de mais ou menos umas 50 g 30g de abacaxi 1 pastel de queijo",
+      "recebido": "2026-12-17T16:27",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxrrwyrvmop2mp",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T13:28",
+      "texto": "Almoço palha Argentina 90h",
+      "recebido": "2026-12-17T16:28",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797512658
+  "ultimoRelay": 1797524901
 }
