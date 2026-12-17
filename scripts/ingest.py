@@ -96,7 +96,8 @@ def clean(p):
 
 
 def buscar(url, headers=None):
-    req = urllib.request.Request(url, headers=headers or {})
+    # User-Agent próprio: a Cloudflare recusa (403) o padrão "Python-urllib" no workers.dev
+    req = urllib.request.Request(url, headers={"User-Agent": "treino-ingest/1.0", **(headers or {})})
     with urllib.request.urlopen(req, timeout=30) as r:
         out = []
         for ln in r.read().decode("utf-8").splitlines():
