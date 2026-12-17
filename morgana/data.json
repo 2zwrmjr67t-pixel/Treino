@@ -1968,6 +1968,54 @@
           "f": 0,
           "src": "mxqan1ojtfvncx"
         }
+      ],
+      "lt": [
+        {
+          "n": "Cuca caseira de doce de leite (20 g)",
+          "k": 72,
+          "p": 1,
+          "c": 11,
+          "f": 3,
+          "src": "manual-chat-2026-12-17"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, whey 1 scoop, psyllium ~5 g [est.], banana, morangos 2 un. [est.])",
+          "k": 278,
+          "p": 25,
+          "c": 39,
+          "f": 2,
+          "src": "manual-chat-2026-12-17"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "manual-chat-2026-12-17"
+        },
+        {
+          "n": "Frango grelhado (100 g)",
+          "k": 165,
+          "p": 31,
+          "c": 0,
+          "f": 4,
+          "src": "manual-chat-2026-12-17"
+        }
+      ]
+    },
+    "2026-12-17": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, whey 1 scoop, psyllium ~5 g [est.], banana)",
+          "k": 269,
+          "p": 25,
+          "c": 40,
+          "f": 2,
+          "src": "manual-chat-2026-12-17"
+        }
       ]
     }
   },
@@ -2700,10 +2748,16 @@
       "f": 19
     },
     "2026-12-16": {
-      "k": 591,
-      "p": 52,
-      "c": 53,
-      "f": 17
+      "k": 1234,
+      "p": 112,
+      "c": 131,
+      "f": 26
+    },
+    "2026-12-17": {
+      "k": 269,
+      "p": 25,
+      "c": 40,
+      "f": 2
     }
   }
 }

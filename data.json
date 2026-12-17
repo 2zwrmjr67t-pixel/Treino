@@ -4486,6 +4486,52 @@
           "f": 30,
           "src": "correcao-2026-12-16-almoco"
         }
+      ],
+      "lt": [
+        {
+          "n": "Shake sem whey ×2 (cada: água de coco 200 ml, banana, aveia 2 scoops, morangos 2 un.)",
+          "k": 734,
+          "p": 18,
+          "c": 136,
+          "f": 8,
+          "src": "manual-chat-2026-12-17"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 363,
+          "p": 68,
+          "c": 0,
+          "f": 9,
+          "src": "manual-chat-2026-12-17"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "manual-chat-2026-12-17"
+        }
+      ],
+      "ceia": [
+        {
+          "n": "Morangos (4 un.) [est.]",
+          "k": 12,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "manual-chat-2026-12-17"
+        },
+        {
+          "n": "Doce de leite (1 colher de sopa ~20 g) [est.]",
+          "k": 63,
+          "p": 1,
+          "c": 11,
+          "f": 2,
+          "src": "manual-chat-2026-12-17"
+        }
       ]
     }
   },
@@ -5114,10 +5160,10 @@
       "f": 41
     },
     "2026-12-16": {
-      "k": 1826,
-      "p": 112,
-      "c": 157,
-      "f": 80
+      "k": 3280,
+      "p": 206,
+      "c": 370,
+      "f": 99
     }
   },
   "avaliacoesProf": [
