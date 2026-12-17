@@ -271,6 +271,8 @@ details.plan[open] .psum .tog .a{display:none} details.plan:not([open]) .psum .t
 .sendbar .gobtn.run{background:var(--ac);color:#1a1408}
 .sendbar .tmr{font-size:12px;color:var(--mt);min-width:52px;text-align:right}
 .sendst{font-size:11px;color:var(--mt);margin:-6px 0 12px}
+.sendst.err{color:var(--rd)}
+.sendst .retry{font:inherit;font-size:11px;background:none;border:1px solid var(--br);color:var(--tx);border-radius:6px;padding:2px 8px;margin-left:2px}
 .cfin{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .cfin input,.dit textarea{width:100%;background:var(--s2);border:1px solid var(--br);border-radius:8px;color:var(--tx);padding:9px 10px;font:13px inherit;font-family:inherit}
 .dit textarea{min-height:74px;resize:vertical}
