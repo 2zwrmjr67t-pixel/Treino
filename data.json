@@ -4561,25 +4561,17 @@
     "2026-12-17": {
       "cafe": [
         {
-          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops, morangos 2 un.) [est.]",
-          "k": 487,
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops, morango 1 un.) [est.]",
+          "k": 483,
           "p": 33,
-          "c": 71,
+          "c": 70,
           "f": 6,
           "src": "mxrk7n886hecs2"
-        },
-        {
-          "n": "Pão de forma (2 fatias) + presunto (2 fatias) + queijo (1 fatia)",
-          "k": 225,
-          "p": 14,
-          "c": 24,
-          "f": 8,
-          "src": "mxrk7wdesf931d"
         }
       ],
       "almoco": [
         {
-          "n": "Torta de moranga (150 g) [est.]",
+          "n": "Tortéi de moranga (150 g) [est.]",
           "k": 324,
           "p": 8,
           "c": 37,
@@ -4617,6 +4609,58 @@
           "c": 16,
           "f": 7,
           "src": "mxrq3wlcicyjbg"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Pão de forma (2 fatias) + presunto (2 fatias) + queijo (1 fatia)",
+          "k": 225,
+          "p": 14,
+          "c": 24,
+          "f": 8,
+          "src": "mxrk7wdesf931d"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Pão francês (bauru, 50 g) [est.]",
+          "k": 150,
+          "p": 4,
+          "c": 29,
+          "f": 2,
+          "src": "corr-20261217-bauru"
+        },
+        {
+          "n": "Carne bovina magra (bauru, 100 g) [est.]",
+          "k": 172,
+          "p": 27,
+          "c": 0,
+          "f": 7,
+          "src": "corr-20261217-bauru"
+        },
+        {
+          "n": "Queijo mussarela (bauru, 30 g) [est.]",
+          "k": 84,
+          "p": 6,
+          "c": 1,
+          "f": 6,
+          "src": "corr-20261217-bauru"
+        },
+        {
+          "n": "Alface e tomate (bauru) [est.]",
+          "k": 16,
+          "p": 1,
+          "c": 3,
+          "f": 0,
+          "src": "corr-20261217-bauru"
+        },
+        {
+          "n": "Ovo (1 un.) [est.]",
+          "k": 72,
+          "p": 6,
+          "c": 0,
+          "f": 5,
+          "src": "corr-20261217-bauru"
         }
       ]
     }
@@ -5252,10 +5296,10 @@
       "f": 128
     },
     "2026-12-17": {
-      "k": 1688,
-      "p": 118,
-      "c": 171,
-      "f": 56
+      "k": 2178,
+      "p": 162,
+      "c": 203,
+      "f": 76
     }
   },
   "avaliacoesProf": [
