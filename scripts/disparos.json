@@ -9,8 +9,8 @@
    "tentativas": 6
   },
   "2026-12-17": {
-   "ok": 1,
-   "tentativas": 1
+   "ok": 2,
+   "tentativas": 2
   }
  },
  "ids": {
@@ -120,6 +120,10 @@
   },
   "mxrkmjo86vd2u7": {
    "em": "2026-12-17T13:18",
+   "n": 1
+  },
+  "mxrq3wlcicyjbg": {
+   "em": "2026-12-17T15:51",
    "n": 1
   }
  }
