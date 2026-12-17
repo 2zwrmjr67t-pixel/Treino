@@ -7,7 +7,7 @@ window.CFG={
   dbKey:'protocoloMorgana',
   raiz:'../',
   ntfy:'mg-2007bb48a1686974',
-  relay:'',                          /* canal reserva (URL do Worker); vazio = só ntfy.sh */
+  relay:'https://treino-reserva.p6yrz74zjf.workers.dev', /* canal reserva (URL do Worker); vazio = só ntfy.sh */
   sexo:'F',
   nascimento:[1991,8,9],             /* 09/08/1991 */
   metaKcalTxt:'1.600–1.700',

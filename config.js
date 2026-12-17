@@ -6,7 +6,7 @@ window.CFG={
   dbKey:'protocoloGuilherme',
   raiz:'',                           /* caminho até a raiz do site (demo3d.html) */
   ntfy:'pg-ca2a704c401a6f81',        /* tópico de envio — exclusivo desta pessoa */
-  relay:'',                          /* canal reserva (URL do Worker em relay/worker.js); vazio = só ntfy.sh */
+  relay:'https://treino-reserva.p6yrz74zjf.workers.dev', /* canal reserva (URL do Worker em relay/worker.js); vazio = só ntfy.sh */
   sexo:'M',
   nascimento:[1989,6,12],
   metaKcalTxt:'3.550–3.700',
