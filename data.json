@@ -4576,6 +4576,48 @@
           "f": 8,
           "src": "mxrk7wdesf931d"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Torta de moranga (150 g) [est.]",
+          "k": 324,
+          "p": 8,
+          "c": 37,
+          "f": 16,
+          "src": "mxrq3wlcicyjbg"
+        },
+        {
+          "n": "Molho vermelho com carne moída (120 g) [est.]",
+          "k": 127,
+          "p": 9,
+          "c": 7,
+          "f": 7,
+          "src": "mxrq3wlcicyjbg"
+        },
+        {
+          "n": "Polenta frita (100 g) [est.]",
+          "k": 126,
+          "p": 2,
+          "c": 16,
+          "f": 6,
+          "src": "mxrq3wlcicyjbg"
+        },
+        {
+          "n": "Frango grelhado (160 g) [est.]",
+          "k": 264,
+          "p": 50,
+          "c": 0,
+          "f": 6,
+          "src": "mxrq3wlcicyjbg"
+        },
+        {
+          "n": "Maionese de batata (100 g) [est.]",
+          "k": 135,
+          "p": 2,
+          "c": 16,
+          "f": 7,
+          "src": "mxrq3wlcicyjbg"
+        }
       ]
     }
   },
@@ -5210,10 +5252,10 @@
       "f": 128
     },
     "2026-12-17": {
-      "k": 712,
-      "p": 47,
-      "c": 95,
-      "f": 14
+      "k": 1688,
+      "p": 118,
+      "c": 171,
+      "f": 56
     }
   },
   "avaliacoesProf": [
@@ -6006,6 +6048,12 @@
       "slot": "lt",
       "k": 379,
       "obs": "slot ambíguo (retroativo, 'ainda ontem' = 16/12); 6 rodelas de salame ≈ 48 g; quantidade de queijo colonial e bolacha estimadas"
+    },
+    "mxrq3wlcicyjbg": {
+      "d": "2026-12-17",
+      "slot": "almoco",
+      "k": 976,
+      "obs": "Quantidades de torta, molho, polenta e maionese não informadas (estimadas). Frango 160 g dito como aproximado. Ditado no presente/futuro ('será'), lançado como almoço de 17/12."
     }
   }
 }
