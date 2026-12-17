@@ -1967,6 +1967,14 @@
           "c": 6,
           "f": 0,
           "src": "mxqan1ojtfvncx"
+        },
+        {
+          "n": "Maracujá (fruta, 80 g)",
+          "k": 80,
+          "p": 2,
+          "c": 18,
+          "f": 0,
+          "src": "mxqs2fxpvvbm2x"
         }
       ],
       "lt": [
@@ -2019,6 +2027,14 @@
           "c": 0,
           "f": 4,
           "src": "manual-chat-2026-12-17"
+        },
+        {
+          "n": "Salada (20 g)",
+          "k": 4,
+          "p": 0,
+          "c": 1,
+          "f": 0,
+          "src": "mxqs54lgmd2as3"
         }
       ]
     },
@@ -2031,6 +2047,38 @@
           "c": 40,
           "f": 2,
           "src": "manual-chat-2026-12-17"
+        },
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 3,
+          "c": 12,
+          "f": 1,
+          "src": "mxrkmjo86vd2u7"
+        },
+        {
+          "n": "Queijo (1 fatia ~20 g) [est.]",
+          "k": 60,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mxrkmjo86vd2u7"
+        },
+        {
+          "n": "Presunto (1 fatia ~15 g) [est.]",
+          "k": 15,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mxrkmjo86vd2u7"
+        },
+        {
+          "n": "Café preto (1 xícara)",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxrkmjo86vd2u7"
         }
       ]
     }
@@ -2648,6 +2696,35 @@
       "d": "2026-12-17",
       "slot": null,
       "k": 0
+    },
+    "mxqs2fxpvvbm2x": {
+      "d": "2026-12-16",
+      "slot": "almoco",
+      "k": 80,
+      "obs": "'torta de maracujá (fruta)' lançado como maracujá in natura 80 g; se for torta, reestimar"
+    },
+    "mxqs4fchj8w1ng": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "duplicado: Shake (água de coco 200 ml, whey 1 scoop, psyllium ~5 g, banana, morangos 2 un.) 278 kcal e Cuca caseira de doce de leite (20 g) 72 kcal já lançados em lt de 16/12; ditado diz 3 morangos e cuca de 30 g — conferir"
+    },
+    "mxqs54lgmd2as3": {
+      "d": "2026-12-16",
+      "slot": "janta",
+      "k": 4,
+      "obs": "duplicado: Arroz branco cozido (100 g) e Frango grelhado (100 g) já lançados em janta de 16/12 (ditado diz frango 110 g); só a salada (20 g) foi lançada"
+    },
+    "mxqs5xu25glmkv": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "duplicado: Salame (80 g) e Queijo colonial (85 g) já lançados em lt de 16/12; ditado diz 40 g e 55 g — conferir"
+    },
+    "mxrkmjo86vd2u7": {
+      "d": "2026-12-17",
+      "slot": "cafe",
+      "k": 142
     }
   },
   "totais": {
@@ -2772,16 +2849,16 @@
       "f": 19
     },
     "2026-12-16": {
-      "k": 1858,
-      "p": 152,
-      "c": 135,
+      "k": 1942,
+      "p": 154,
+      "c": 154,
       "f": 75
     },
     "2026-12-17": {
-      "k": 269,
-      "p": 25,
-      "c": 40,
-      "f": 2
+      "k": 411,
+      "p": 35,
+      "c": 52,
+      "f": 9
     }
   }
 }

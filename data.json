@@ -4495,6 +4495,30 @@
           "c": 136,
           "f": 8,
           "src": "manual-chat-2026-12-17"
+        },
+        {
+          "n": "Salame (48 g) [est.]",
+          "k": 192,
+          "p": 11,
+          "c": 1,
+          "f": 17,
+          "src": "mxrk8o1qo69jjk"
+        },
+        {
+          "n": "Queijo colonial (40 g) [est.]",
+          "k": 144,
+          "p": 9,
+          "c": 1,
+          "f": 11,
+          "src": "mxrk8o1qo69jjk"
+        },
+        {
+          "n": "Bolacha leve (~10 g) [est.]",
+          "k": 43,
+          "p": 1,
+          "c": 7,
+          "f": 1,
+          "src": "mxrk8o1qo69jjk"
         }
       ],
       "janta": [
@@ -4531,6 +4555,26 @@
           "c": 11,
           "f": 2,
           "src": "manual-chat-2026-12-17"
+        }
+      ]
+    },
+    "2026-12-17": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops, morangos 2 un.) [est.]",
+          "k": 487,
+          "p": 33,
+          "c": 71,
+          "f": 6,
+          "src": "mxrk7n886hecs2"
+        },
+        {
+          "n": "Pão de forma (2 fatias) + presunto (2 fatias) + queijo (1 fatia)",
+          "k": 225,
+          "p": 14,
+          "c": 24,
+          "f": 8,
+          "src": "mxrk7wdesf931d"
         }
       ]
     }
@@ -5160,10 +5204,16 @@
       "f": 41
     },
     "2026-12-16": {
-      "k": 3280,
-      "p": 206,
-      "c": 370,
-      "f": 99
+      "k": 3659,
+      "p": 227,
+      "c": 379,
+      "f": 128
+    },
+    "2026-12-17": {
+      "k": 712,
+      "p": 47,
+      "c": 95,
+      "f": 14
     }
   },
   "avaliacoesProf": [
@@ -5920,6 +5970,42 @@
       "d": "2026-12-17",
       "slot": null,
       "k": 0
+    },
+    "mxqjqp8boqvqq4": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "duplicado: Shake sem whey x2 (cada: água de coco 200 ml, banana, aveia 2 scoops, morangos 2 un.) já lançado em lt de 16/12"
+    },
+    "mxqs6qgluxkl93": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "duplicado: Frango grelhado (220 g) e Arroz branco cozido (220 g) já lançados em janta de 16/12"
+    },
+    "mxquwogn89ll33": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "duplicado: Morangos (4 un.) e Doce de leite (1 colher de sopa) já lançados em ceia de 16/12"
+    },
+    "mxrk7n886hecs2": {
+      "d": "2026-12-17",
+      "slot": "cafe",
+      "k": 487,
+      "obs": "banana incluída pelo padrão do shake (ditado não diz que não leva); morangos 2 un. estimados"
+    },
+    "mxrk7wdesf931d": {
+      "d": "2026-12-17",
+      "slot": "cafe",
+      "k": 225,
+      "obs": "2ª fatia de pão estimada em ~65 kcal, somada ao padrão de 1 fatia + 2 presuntos + 1 queijo"
+    },
+    "mxrk8o1qo69jjk": {
+      "d": "2026-12-16",
+      "slot": "lt",
+      "k": 379,
+      "obs": "slot ambíguo (retroativo, 'ainda ontem' = 16/12); 6 rodelas de salame ≈ 48 g; quantidade de queijo colonial e bolacha estimadas"
     }
   }
 }
