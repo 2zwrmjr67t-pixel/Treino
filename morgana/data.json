@@ -2080,6 +2080,80 @@
           "f": 0,
           "src": "mxrkmjo86vd2u7"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (80 g)",
+          "k": 132,
+          "p": 25,
+          "c": 0,
+          "f": 3,
+          "src": "mxrrwf8876cks5"
+        },
+        {
+          "n": "Carne alcatra (40 g)",
+          "k": 84,
+          "p": 12,
+          "c": 0,
+          "f": 4,
+          "src": "mxrrwf8876cks5"
+        },
+        {
+          "n": "Massa cozida (40 g)",
+          "k": 63,
+          "p": 2,
+          "c": 12,
+          "f": 0,
+          "src": "mxrrwf8876cks5"
+        },
+        {
+          "n": "Pepino japonês (60 g)",
+          "k": 9,
+          "p": 0,
+          "c": 2,
+          "f": 0,
+          "src": "mxrrwf8876cks5"
+        },
+        {
+          "n": "Alface (10 g)",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxrrwf8876cks5"
+        },
+        {
+          "n": "Cenoura crua (30 g)",
+          "k": 12,
+          "p": 0,
+          "c": 3,
+          "f": 0,
+          "src": "mxrrwf8876cks5"
+        },
+        {
+          "n": "Moranga caramelizada (50 g) [est.]",
+          "k": 48,
+          "p": 1,
+          "c": 9,
+          "f": 1,
+          "src": "mxrrwf8876cks5"
+        },
+        {
+          "n": "Abacaxi (30 g)",
+          "k": 15,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "mxrrwf8876cks5"
+        },
+        {
+          "n": "Pastel de queijo (1 un.) [est.]",
+          "k": 190,
+          "p": 6,
+          "c": 20,
+          "f": 10,
+          "src": "mxrrwf8876cks5"
+        }
       ]
     }
   },
@@ -2725,6 +2799,24 @@
       "d": "2026-12-17",
       "slot": "cafe",
       "k": 142
+    },
+    "mxrrs4vxg6y0mq": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "duplicado: shake (água de coco 200 ml, psyllium, banana) já lançado no café de 2026-12-17"
+    },
+    "mxrrwf8876cks5": {
+      "d": "2026-12-17",
+      "slot": "almoco",
+      "k": 555,
+      "obs": "quantidades aproximadas informadas pelo ditado ('mais ou menos'); moranga e pastel estimados"
+    },
+    "mxrrwyrvmop2mp": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "ambíguo: 'Almoço palha Argentina 90h' não identificado (ex.: palha italiana?) e '90h' sem unidade clara; não lançado, confirmar item e quantidade"
     }
   },
   "totais": {
@@ -2855,10 +2947,10 @@
       "f": 75
     },
     "2026-12-17": {
-      "k": 411,
-      "p": 35,
-      "c": 52,
-      "f": 9
+      "k": 966,
+      "p": 81,
+      "c": 102,
+      "f": 27
     }
   }
 }
