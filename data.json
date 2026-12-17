@@ -4575,6 +4575,14 @@
           "c": 24,
           "f": 8,
           "src": "mxrk7wdesf931d"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxs629yrieubft"
         }
       ],
       "almoco": [
@@ -5304,10 +5312,10 @@
       "f": 128
     },
     "2026-12-17": {
-      "k": 2665,
-      "p": 195,
-      "c": 274,
-      "f": 82
+      "k": 2825,
+      "p": 206,
+      "c": 286,
+      "f": 89
     }
   },
   "avaliacoesProf": [
@@ -6106,6 +6114,11 @@
       "slot": "almoco",
       "k": 976,
       "obs": "Quantidades de torta, molho, polenta e maionese não informadas (estimadas). Frango 160 g dito como aproximado. Ditado no presente/futuro ('será'), lançado como almoço de 17/12."
+    },
+    "mxs629yrieubft": {
+      "d": "2026-12-17",
+      "slot": "cafe",
+      "k": 160
     }
   }
 }

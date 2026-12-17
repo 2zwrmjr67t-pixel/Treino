@@ -1452,10 +1452,23 @@
       "texto": "Almoço será tortei de moranga com molho ali que é uma linha vermelha com pedacinhos de carne adicionalmente uma polenta bruto Lada frango deve ser uma 160 g algo assim imagino maionese de batata",
       "recebido": "2026-12-17T15:37",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxs629yrieubft",
+      "d": "2026-12-17",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-17T23:04",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797521867
+  "ultimoRelay": 1797548664
 }
