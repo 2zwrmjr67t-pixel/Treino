@@ -1138,10 +1138,19 @@
       ],
       "recebido": "2026-12-17T13:02",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxrkmjo86vd2u7",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T10:04",
+      "texto": "Café de manhã, uma fatia de pão, uma fatia de queijo e uma fatia de presunto e uma café",
+      "recebido": "2026-12-17T13:04",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797512576
+  "ultimoRelay": 1797512658
 }
