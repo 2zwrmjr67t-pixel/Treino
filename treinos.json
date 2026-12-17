@@ -1443,10 +1443,19 @@
       "texto": "Ainda ontem comi 6 rodelas de salame e fatias equivalentes ao tamanho de queijo colonial, com uma bolacha daquelas bem leves",
       "recebido": "2026-12-17T12:53",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxrq3wlcicyjbg",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T12:37",
+      "texto": "Almoço será tortei de moranga com molho ali que é uma linha vermelha com pedacinhos de carne adicionalmente uma polenta bruto Lada frango deve ser uma 160 g algo assim imagino maionese de batata",
+      "recebido": "2026-12-17T15:37",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797512010
+  "ultimoRelay": 1797521867
 }
