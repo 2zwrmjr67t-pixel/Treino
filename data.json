@@ -4726,6 +4726,16 @@
           "f": 0,
           "src": "mxtdvx37nqs77h"
         }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 0,5 scoop, aveia 2 scoops) [est.]",
+          "k": 418,
+          "p": 21,
+          "c": 67,
+          "f": 5,
+          "src": "sessao-2026-12-18-lt"
+        }
       ]
     }
   },
@@ -5366,10 +5376,10 @@
       "f": 89
     },
     "2026-12-18": {
-      "k": 1608,
-      "p": 130,
-      "c": 175,
-      "f": 41
+      "k": 2026,
+      "p": 151,
+      "c": 242,
+      "f": 46
     }
   },
   "avaliacoesProf": [
