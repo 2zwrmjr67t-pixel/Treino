@@ -4691,6 +4691,14 @@
           "c": 45,
           "f": 4,
           "src": "mxsspno9ldkbn9"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxszolrzgzq1jf"
         }
       ]
     }
@@ -5332,10 +5340,10 @@
       "f": 89
     },
     "2026-12-18": {
-      "k": 320,
-      "p": 26,
-      "c": 45,
-      "f": 4
+      "k": 480,
+      "p": 37,
+      "c": 57,
+      "f": 11
     }
   },
   "avaliacoesProf": [
@@ -6160,6 +6168,11 @@
       "d": "2026-12-18",
       "slot": null,
       "k": 0
+    },
+    "mxszolrzgzq1jf": {
+      "d": "2026-12-18",
+      "slot": "cafe",
+      "k": 160
     }
   }
 }

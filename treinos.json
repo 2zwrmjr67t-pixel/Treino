@@ -1534,10 +1534,32 @@
       ],
       "recebido": "2026-12-18T10:30",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxszolrzgzq1jf",
+      "d": "2026-12-18",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-18T12:53",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxszp2o00p7ekw",
+      "d": "2026-12-18",
+      "ts": "2026-12-18T09:53",
+      "texto": "Tomei um shake com 200 ml de água de coco dois esculpi de uma banana e dois morangos",
+      "recebido": "2026-12-18T12:53",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797589819
+  "ultimoRelay": 1797598436
 }
