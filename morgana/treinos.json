@@ -1183,10 +1183,19 @@
       "texto": "Janta 1/4 de um Bauru de coração sem tomate e uma coca cola mini sem açúcar",
       "recebido": "2026-12-18T00:13",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxsa6s34dfqc55",
+      "d": "2026-12-17",
+      "ts": "2026-12-17T21:59",
+      "texto": "Ceia 14g um bombom de chocolate preto com recheio de brigadeiro",
+      "recebido": "2026-12-18T00:59",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797552805
+  "ultimoRelay": 1797555593
 }
