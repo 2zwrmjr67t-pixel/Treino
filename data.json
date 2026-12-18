@@ -4681,6 +4681,18 @@
           "src": "mxssp4sycws31f"
         }
       ]
+    },
+    "2026-12-18": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 150 ml, banana, whey 1 scoop, doce de leite 1 colher ~20 g) [est.]",
+          "k": 320,
+          "p": 26,
+          "c": 45,
+          "f": 4,
+          "src": "mxsspno9ldkbn9"
+        }
+      ]
     }
   },
   "dobras": [
@@ -5318,6 +5330,12 @@
       "p": 206,
       "c": 286,
       "f": 89
+    },
+    "2026-12-18": {
+      "k": 320,
+      "p": 26,
+      "c": 45,
+      "f": 4
     }
   },
   "avaliacoesProf": [
@@ -6128,6 +6146,12 @@
       "d": "2026-12-17",
       "slot": "lm",
       "k": 160
+    },
+    "mxsspno9ldkbn9": {
+      "d": "2026-12-18",
+      "slot": "cafe",
+      "k": 320,
+      "obs": "Sem aveia. Creatina sem kcal, não lançada. Slot pela hora do ts (06h)."
     }
   }
 }
