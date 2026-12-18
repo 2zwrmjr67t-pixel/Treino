@@ -1497,10 +1497,47 @@
       "texto": "Uma banana com a colher de doce de leite além de 150 ml de água de coco com um esculpe de e um de creatina",
       "recebido": "2026-12-18T09:38",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxsuk9jerjou35",
+      "d": "2026-12-18",
+      "dia": "Costas",
+      "ini": "06:48",
+      "dur": 42.0,
+      "ex": [
+        [
+          "Puxada articulada pegada aberta (anilhas",
+          100.0,
+          1
+        ],
+        [
+          "Remada articulada com apoio peitoral (an",
+          80.0,
+          1
+        ],
+        [
+          "Remada polia baixa pegada neutra",
+          60.0,
+          1
+        ],
+        [
+          "Rosca direta barra EZ",
+          34.0,
+          1
+        ],
+        [
+          "Rosca martelo simultânea",
+          22.0,
+          1
+        ]
+      ],
+      "recebido": "2026-12-18T10:30",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797586706
+  "ultimoRelay": 1797589819
 }

@@ -5515,6 +5515,9 @@
     },
     "2026-12-17": {
       "musc": "Ombros"
+    },
+    "2026-12-18": {
+      "musc": "Costas"
     }
   },
   "exames": [
@@ -6152,6 +6155,11 @@
       "slot": "cafe",
       "k": 320,
       "obs": "Sem aveia. Creatina sem kcal, não lançada. Slot pela hora do ts (06h)."
+    },
+    "mxsuk9jerjou35": {
+      "d": "2026-12-18",
+      "slot": null,
+      "k": 0
     }
   }
 }

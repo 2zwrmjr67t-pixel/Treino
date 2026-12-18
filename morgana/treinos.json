@@ -1192,10 +1192,47 @@
       "texto": "Ceia 14g um bombom de chocolate preto com recheio de brigadeiro",
       "recebido": "2026-12-18T00:59",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxsuks1wdtuyc1",
+      "d": "2026-12-18",
+      "dia": "Superiores B · Costas",
+      "ini": "06:50",
+      "dur": 40.0,
+      "ex": [
+        [
+          "Remada unilateral com halter",
+          12.0,
+          1
+        ],
+        [
+          "Puxada pegada neutra fechada",
+          35.0,
+          1
+        ],
+        [
+          "Supino inclinado com halteres",
+          12.0,
+          1
+        ],
+        [
+          "Elevação lateral com halteres",
+          4.0,
+          1
+        ],
+        [
+          "Crucifixo inverso curvado com halteres",
+          8.0,
+          1
+        ]
+      ],
+      "recebido": "2026-12-18T10:30",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797555593
+  "ultimoRelay": 1797589839
 }

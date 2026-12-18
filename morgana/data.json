@@ -2316,6 +2316,9 @@
     },
     "2026-12-17": {
       "musc": "Inferiores B"
+    },
+    "2026-12-18": {
+      "musc": "Superiores B · Costas"
     }
   },
   "exames": [],
@@ -2856,6 +2859,11 @@
       "d": "2026-12-17",
       "slot": "ceia",
       "k": 80
+    },
+    "mxsuks1wdtuyc1": {
+      "d": "2026-12-18",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {
