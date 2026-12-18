@@ -1556,10 +1556,19 @@
       "texto": "Tomei um shake com 200 ml de água de coco dois esculpi de uma banana e dois morangos",
       "recebido": "2026-12-18T12:53",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxtdvx37nqs77h",
+      "d": "2026-12-18",
+      "ts": "2026-12-18T16:31",
+      "texto": "De almoço hoje eu comi 220 g de carne moída com 230 g de arroz branco",
+      "recebido": "2026-12-18T19:31",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797598436
+  "ultimoRelay": 1797622271
 }
