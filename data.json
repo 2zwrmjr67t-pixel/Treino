@@ -4575,14 +4575,6 @@
           "c": 24,
           "f": 8,
           "src": "mxrk7wdesf931d"
-        },
-        {
-          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
-          "k": 160,
-          "p": 11,
-          "c": 12,
-          "f": 7,
-          "src": "mxs629yrieubft"
         }
       ],
       "almoco": [
@@ -4677,6 +4669,16 @@
           "c": 0,
           "f": 5,
           "src": "corr-20261217-bauru"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxssp4sycws31f"
         }
       ]
     }
@@ -6115,6 +6117,16 @@
     "mxs629yrieubft": {
       "d": "2026-12-17",
       "slot": "cafe",
+      "k": 160
+    },
+    "mxssox2p4zxfs8": {
+      "d": "2026-12-17",
+      "slot": "cafe",
+      "k": 0
+    },
+    "mxssp4sycws31f": {
+      "d": "2026-12-17",
+      "slot": "lm",
       "k": 160
     }
   }
