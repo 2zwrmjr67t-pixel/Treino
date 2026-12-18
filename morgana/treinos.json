@@ -1229,10 +1229,37 @@
       ],
       "recebido": "2026-12-18T10:30",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxtllxxk3iqz10",
+      "d": "2026-12-18",
+      "ts": "2026-12-18T20:07",
+      "texto": "Café da manhã um café preto",
+      "recebido": "2026-12-18T23:07",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxtlmfy5cajg50",
+      "d": "2026-12-18",
+      "ts": "2026-12-18T20:07",
+      "texto": "Almoço 100 g de carne moída e 100 g de arroz",
+      "recebido": "2026-12-18T23:07",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxtlnn7finof7l",
+      "d": "2026-12-18",
+      "ts": "2026-12-18T20:08",
+      "texto": "Lanche da tarde 40 g de sal Itu e 80 g de queijo 15 g de doce de leite",
+      "recebido": "2026-12-18T23:08",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797589839
+  "ultimoRelay": 1797635321
 }
