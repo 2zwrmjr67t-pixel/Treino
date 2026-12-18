@@ -4708,6 +4708,24 @@
           "f": 4,
           "src": "mxszp2o00p7ekw"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Carne moída (220 g)",
+          "k": 462,
+          "p": 57,
+          "c": 0,
+          "f": 26,
+          "src": "mxtdvx37nqs77h"
+        },
+        {
+          "n": "Arroz branco cozido (230 g)",
+          "k": 294,
+          "p": 7,
+          "c": 64,
+          "f": 0,
+          "src": "mxtdvx37nqs77h"
+        }
       ]
     }
   },
@@ -5348,10 +5366,10 @@
       "f": 89
     },
     "2026-12-18": {
-      "k": 852,
-      "p": 66,
-      "c": 111,
-      "f": 15
+      "k": 1608,
+      "p": 130,
+      "c": 175,
+      "f": 41
     }
   },
   "avaliacoesProf": [
@@ -6187,6 +6205,11 @@
       "slot": "cafe",
       "k": 372,
       "obs": "dois scoops divididos 1 whey + 1 aveia por inferência (padrão do shake); morangos 2 un. estimados"
+    },
+    "mxtdvx37nqs77h": {
+      "d": "2026-12-18",
+      "slot": "almoco",
+      "k": 756
     }
   }
 }
