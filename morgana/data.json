@@ -2172,6 +2172,16 @@
           "f": 0,
           "src": "mxs8j0qay6kvvc"
         }
+      ],
+      "ceia": [
+        {
+          "n": "Bombom de chocolate preto com recheio de brigadeiro (14 g) [est.]",
+          "k": 80,
+          "p": 1,
+          "c": 8,
+          "f": 5,
+          "src": "mxsa6s34dfqc55"
+        }
       ]
     }
   },
@@ -2841,6 +2851,11 @@
       "slot": "janta",
       "k": 161,
       "obs": "Quantidade do bauru estimada como 1/4 de sanduíche (pão francês, queijo, presunto, sem tomate); 'coração' não identificado, estimado como bauru padrão."
+    },
+    "mxsa6s34dfqc55": {
+      "d": "2026-12-17",
+      "slot": "ceia",
+      "k": 80
     }
   },
   "totais": {
@@ -2971,10 +2986,10 @@
       "f": 75
     },
     "2026-12-17": {
-      "k": 1127,
-      "p": 90,
-      "c": 122,
-      "f": 32
+      "k": 1207,
+      "p": 91,
+      "c": 130,
+      "f": 37
     }
   }
 }
