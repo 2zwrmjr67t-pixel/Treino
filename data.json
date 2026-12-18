@@ -4699,6 +4699,14 @@
           "c": 12,
           "f": 7,
           "src": "mxszolrzgzq1jf"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, morango 2 un.) [est.]",
+          "k": 372,
+          "p": 29,
+          "c": 54,
+          "f": 4,
+          "src": "mxszp2o00p7ekw"
         }
       ]
     }
@@ -5340,10 +5348,10 @@
       "f": 89
     },
     "2026-12-18": {
-      "k": 480,
-      "p": 37,
-      "c": 57,
-      "f": 11
+      "k": 852,
+      "p": 66,
+      "c": 111,
+      "f": 15
     }
   },
   "avaliacoesProf": [
@@ -6173,6 +6181,12 @@
       "d": "2026-12-18",
       "slot": "cafe",
       "k": 160
+    },
+    "mxszp2o00p7ekw": {
+      "d": "2026-12-18",
+      "slot": "cafe",
+      "k": 372,
+      "obs": "dois scoops divididos 1 whey + 1 aveia por inferência (padrão do shake); morangos 2 un. estimados"
     }
   }
 }
