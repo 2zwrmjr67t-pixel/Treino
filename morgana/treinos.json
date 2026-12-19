@@ -1265,10 +1265,19 @@
       "texto": "Janta 1 espetinho de coração",
       "recebido": "2026-12-19T00:17",
       "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "mxuci6s6k7agaa",
+      "d": "2026-12-19",
+      "peso": 61.9,
+      "cintura": null,
+      "recebido": "2026-12-19T11:40",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797639475
+  "ultimoRelay": 1797680418
 }

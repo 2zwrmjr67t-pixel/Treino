@@ -2284,6 +2284,10 @@
         }
       },
       "fonte": "manual"
+    },
+    "2026-12-19": {
+      "peso": 61.9,
+      "fonte": "app"
     }
   },
   "dobras": [
@@ -2952,6 +2956,11 @@
       "slot": "janta",
       "k": 132,
       "obs": "coração assumido de frango"
+    },
+    "mxuci6s6k7agaa": {
+      "d": "2026-12-19",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {
