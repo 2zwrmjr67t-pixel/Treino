@@ -2249,6 +2249,42 @@
           "src": "mxto4nsr8y0gzp"
         }
       ]
+    },
+    "2026-12-19": {
+      "cafe": [
+        {
+          "n": "Wrap Rap10 (1 un., ~36 g) [est.]",
+          "k": 90,
+          "p": 3,
+          "c": 15,
+          "f": 2,
+          "src": "mxue0bb8uo51ai"
+        },
+        {
+          "n": "Queijo mussarela (1 fatia, ~20 g) [est.]",
+          "k": 56,
+          "p": 5,
+          "c": 0,
+          "f": 4,
+          "src": "mxue0bb8uo51ai"
+        },
+        {
+          "n": "Presunto (1 fatia, ~15 g) [est.]",
+          "k": 21,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mxue0bb8uo51ai"
+        },
+        {
+          "n": "Café preto (1 xícara)",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxue0bb8uo51ai"
+        }
+      ]
     }
   },
   "health": {
@@ -2961,6 +2997,12 @@
       "d": "2026-12-19",
       "slot": null,
       "k": 0
+    },
+    "mxue0bb8uo51ai": {
+      "d": "2026-12-19",
+      "slot": "cafe",
+      "k": 169,
+      "obs": "rap10 estimado como 1 unidade de wrap (~36 g); quantidades de queijo e presunto estimadas como 1 fatia cada"
     }
   },
   "totais": {
@@ -3101,6 +3143,12 @@
       "p": 83,
       "c": 38,
       "f": 55
+    },
+    "2026-12-19": {
+      "k": 169,
+      "p": 11,
+      "c": 15,
+      "f": 7
     }
   }
 }
