@@ -4761,6 +4761,14 @@
           "c": 28,
           "f": 2,
           "src": "mxto2oaixrqz0i"
+        },
+        {
+          "n": "Espetinho de queijo coalho (½ un., ~50 g) [est.]",
+          "k": 150,
+          "p": 11,
+          "c": 1,
+          "f": 12,
+          "src": "mxuder44rs0f0r"
         }
       ]
     },
@@ -5426,10 +5434,10 @@
       "f": 89
     },
     "2026-12-18": {
-      "k": 2596,
-      "p": 204,
-      "c": 308,
-      "f": 59
+      "k": 2746,
+      "p": 215,
+      "c": 309,
+      "f": 71
     },
     "2026-12-19": {
       "k": 641,
@@ -6302,6 +6310,12 @@
       "d": "2026-12-19",
       "slot": null,
       "k": 0
+    },
+    "mxuder44rs0f0r": {
+      "d": "2026-12-18",
+      "slot": "janta",
+      "k": 150,
+      "obs": "duplicado: espetinho de carne (já lançado na janta de 18/12 como 2 un.)"
     }
   }
 }
