@@ -2283,6 +2283,22 @@
           "c": 0,
           "f": 0,
           "src": "mxue0bb8uo51ai"
+        },
+        {
+          "n": "Orelha de macaco (3 un., ~100 g) [est.]",
+          "k": 400,
+          "p": 5,
+          "c": 50,
+          "f": 20,
+          "src": "mxurfj2yqs1pbu"
+        },
+        {
+          "n": "Bombom de chocolate ao leite recheado com brigadeiro (14 g)",
+          "k": 76,
+          "p": 1,
+          "c": 9,
+          "f": 4,
+          "src": "mxurfj2yqs1pbu"
         }
       ],
       "almoco": [
@@ -3019,6 +3035,12 @@
       "slot": "almoco",
       "k": 326,
       "obs": "ditado: 'uma caesar salad do Mama Mia'; porção estimada sem detalhes de ingredientes"
+    },
+    "mxurfj2yqs1pbu": {
+      "d": "2026-12-19",
+      "slot": "cafe",
+      "k": 476,
+      "obs": "Ditado 'café da tarde' → slot cafe pelo texto (ts 15:38). Quantidade das orelhas estimada."
     }
   },
   "totais": {
@@ -3161,10 +3183,10 @@
       "f": 55
     },
     "2026-12-19": {
-      "k": 495,
-      "p": 25,
-      "c": 33,
-      "f": 29
+      "k": 971,
+      "p": 31,
+      "c": 92,
+      "f": 53
     }
   }
 }
