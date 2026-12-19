@@ -17,8 +17,8 @@
    "tentativas": 5
   },
   "2026-12-19": {
-   "ok": 3,
-   "tentativas": 3
+   "ok": 4,
+   "tentativas": 4
   }
  },
  "ids": {
@@ -196,6 +196,10 @@
   },
   "mxup2fhii3rnwx": {
    "em": "2026-12-19T17:41",
+   "n": 1
+  },
+  "mxurfj2yqs1pbu": {
+   "em": "2026-12-19T18:49",
    "n": 1
   }
  }
