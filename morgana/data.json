@@ -2238,6 +2238,16 @@
           "f": 1,
           "src": "mxtlnn7finof7l"
         }
+      ],
+      "janta": [
+        {
+          "n": "Espetinho de coração (1 un., ~80 g) [est.]",
+          "k": 132,
+          "p": 24,
+          "c": 0,
+          "f": 4,
+          "src": "mxto4nsr8y0gzp"
+        }
       ]
     }
   },
@@ -2936,6 +2946,12 @@
       "slot": "lt",
       "k": 484,
       "obs": "'sal Itu' interpretado como salame (40 g); confirmar."
+    },
+    "mxto4nsr8y0gzp": {
+      "d": "2026-12-18",
+      "slot": "janta",
+      "k": 132,
+      "obs": "coração assumido de frango"
     }
   },
   "totais": {
@@ -3072,10 +3088,10 @@
       "f": 37
     },
     "2026-12-18": {
-      "k": 853,
-      "p": 59,
+      "k": 985,
+      "p": 83,
       "c": 38,
-      "f": 51
+      "f": 55
     }
   }
 }

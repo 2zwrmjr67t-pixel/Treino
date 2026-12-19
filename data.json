@@ -4744,6 +4744,24 @@
           "f": 1,
           "src": "sessao-2026-12-18-melancia"
         }
+      ],
+      "janta": [
+        {
+          "n": "Espetinho de carne bovina (2 un., ~160 g) [est.]",
+          "k": 270,
+          "p": 45,
+          "c": 0,
+          "f": 10,
+          "src": "mxto2oaixrqz0i"
+        },
+        {
+          "n": "Pão (1 pedaço, ~50 g) [est.]",
+          "k": 150,
+          "p": 5,
+          "c": 28,
+          "f": 2,
+          "src": "mxto2oaixrqz0i"
+        }
       ]
     }
   },
@@ -5384,10 +5402,10 @@
       "f": 89
     },
     "2026-12-18": {
-      "k": 2176,
-      "p": 154,
-      "c": 280,
-      "f": 47
+      "k": 2596,
+      "p": 204,
+      "c": 308,
+      "f": 59
     }
   },
   "avaliacoesProf": [
@@ -6233,6 +6251,12 @@
       "d": "2026-12-18",
       "slot": "janta",
       "k": 0
+    },
+    "mxto2oaixrqz0i": {
+      "d": "2026-12-18",
+      "slot": "janta",
+      "k": 420,
+      "obs": "pizza citada na negação, não lançada; espetinho assumido de carne bovina"
     }
   }
 }
