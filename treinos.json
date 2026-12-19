@@ -1584,10 +1584,54 @@
       "texto": "Ao fim eu não comi pizza eu comi dois espetinhos de churrasco e um pedaço de pão",
       "recebido": "2026-12-19T00:16",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxuder44rs0f0r",
+      "d": "2026-12-19",
+      "ts": "2026-12-19T09:05",
+      "texto": "Na janta de ontem à noite eu ainda comi meio espetinho de queijo coalho e meio espetinho de carne",
+      "recebido": "2026-12-19T12:05",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxudex6ln0omc9",
+      "d": "2026-12-19",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-19T12:05",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxudey330b9etd",
+      "d": "2026-12-19",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-19T12:05",
+      "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "mxudf6u57lslda",
+      "d": "2026-12-19",
+      "peso": 78.5,
+      "cintura": null,
+      "recebido": "2026-12-19T12:05",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797639381
+  "ultimoRelay": 1797681956
 }
