@@ -1292,10 +1292,19 @@
       "texto": "Almoço uma cardar salad do mama mia",
       "recebido": "2026-12-19T17:31",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxurfj2yqs1pbu",
+      "d": "2026-12-19",
+      "ts": "2026-12-19T15:38",
+      "texto": "Café da tarde 3 orelhas de macaco e um bombom de 14g de chocolate ao leite recheado com brigadeiro",
+      "recebido": "2026-12-19T18:38",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797701517
+  "ultimoRelay": 1797705487
 }
