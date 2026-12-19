@@ -1274,10 +1274,19 @@
       "cintura": null,
       "recebido": "2026-12-19T11:40",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxue0bb8uo51ai",
+      "d": "2026-12-19",
+      "ts": "2026-12-19T09:22",
+      "texto": "Café da manhã, um rap10 com uma fatia de queijo e uma fatia de presunto, um café preto",
+      "recebido": "2026-12-19T12:22",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797680418
+  "ultimoRelay": 1797682943
 }
