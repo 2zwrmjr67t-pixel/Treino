@@ -1301,10 +1301,28 @@
       "texto": "Café da tarde 3 orelhas de macaco e um bombom de 14g de chocolate ao leite recheado com brigadeiro",
       "recebido": "2026-12-19T18:38",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxuvifhmilo26f",
+      "d": "2026-12-19",
+      "ts": "2026-12-19T17:32",
+      "texto": "Café da tarde, 22g de maracujá",
+      "recebido": "2026-12-19T20:32",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxuvjbpvgcz41p",
+      "d": "2026-12-19",
+      "ts": "2026-12-19T17:33",
+      "texto": "Café da tarde, 170g de iogurte natural integral",
+      "recebido": "2026-12-19T20:33",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797705487
+  "ultimoRelay": 1797712382
 }
