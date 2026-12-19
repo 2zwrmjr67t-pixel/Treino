@@ -2284,6 +2284,16 @@
           "f": 0,
           "src": "mxue0bb8uo51ai"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Salada Caesar (1 porção, ~250 g) [est.]",
+          "k": 326,
+          "p": 14,
+          "c": 18,
+          "f": 22,
+          "src": "mxup2fhii3rnwx"
+        }
       ]
     }
   },
@@ -3003,6 +3013,12 @@
       "slot": "cafe",
       "k": 169,
       "obs": "rap10 estimado como 1 unidade de wrap (~36 g); quantidades de queijo e presunto estimadas como 1 fatia cada"
+    },
+    "mxup2fhii3rnwx": {
+      "d": "2026-12-19",
+      "slot": "almoco",
+      "k": 326,
+      "obs": "ditado: 'uma caesar salad do Mama Mia'; porção estimada sem detalhes de ingredientes"
     }
   },
   "totais": {
@@ -3145,10 +3161,10 @@
       "f": 55
     },
     "2026-12-19": {
-      "k": 169,
-      "p": 11,
-      "c": 15,
-      "f": 7
+      "k": 495,
+      "p": 25,
+      "c": 33,
+      "f": 29
     }
   }
 }
