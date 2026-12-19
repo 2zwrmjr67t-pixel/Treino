@@ -1256,10 +1256,19 @@
       "texto": "Lanche da tarde 40 g de sal Itu e 80 g de queijo 15 g de doce de leite",
       "recebido": "2026-12-18T23:08",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxto4nsr8y0gzp",
+      "d": "2026-12-18",
+      "ts": "2026-12-18T21:17",
+      "texto": "Janta 1 espetinho de coração",
+      "recebido": "2026-12-19T00:17",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797635321
+  "ultimoRelay": 1797639475
 }

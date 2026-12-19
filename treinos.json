@@ -1565,10 +1565,29 @@
       "texto": "De almoço hoje eu comi 220 g de carne moída com 230 g de arroz branco",
       "recebido": "2026-12-18T19:31",
       "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "mxto203oa4r6le",
+      "ref": "sessao-2026-12-18-pizza",
+      "d": "2026-12-18",
+      "slot": "janta",
+      "n": "Pizza napolitana (4 fatias) [est.]",
+      "recebido": "2026-12-19T00:15",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxto2oaixrqz0i",
+      "d": "2026-12-18",
+      "ts": "2026-12-18T21:16",
+      "texto": "Ao fim eu não comi pizza eu comi dois espetinhos de churrasco e um pedaço de pão",
+      "recebido": "2026-12-19T00:16",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797622271
+  "ultimoRelay": 1797639381
 }
