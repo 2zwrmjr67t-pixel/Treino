@@ -1283,10 +1283,19 @@
       "texto": "Café da manhã, um rap10 com uma fatia de queijo e uma fatia de presunto, um café preto",
       "recebido": "2026-12-19T12:22",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxup2fhii3rnwx",
+      "d": "2026-12-19",
+      "ts": "2026-12-19T14:31",
+      "texto": "Almoço uma cardar salad do mama mia",
+      "recebido": "2026-12-19T17:31",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797682943
+  "ultimoRelay": 1797701517
 }
