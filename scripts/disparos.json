@@ -13,8 +13,8 @@
    "tentativas": 5
   },
   "2026-12-18": {
-   "ok": 4,
-   "tentativas": 4
+   "ok": 5,
+   "tentativas": 5
   }
  },
  "ids": {
@@ -172,6 +172,14 @@
   },
   "mxtlnn7finof7l": {
    "em": "2026-12-18T23:22",
+   "n": 1
+  },
+  "mxto2oaixrqz0i": {
+   "em": "2026-12-19T00:31",
+   "n": 1
+  },
+  "mxto4nsr8y0gzp": {
+   "em": "2026-12-19T00:31",
    "n": 1
   }
  }
