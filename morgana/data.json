@@ -2310,6 +2310,24 @@
           "f": 22,
           "src": "mxup2fhii3rnwx"
         }
+      ],
+      "lt": [
+        {
+          "n": "Maracujá (polpa, 22 g)",
+          "k": 21,
+          "p": 0,
+          "c": 5,
+          "f": 0,
+          "src": "mxuvifhmilo26f"
+        },
+        {
+          "n": "Iogurte natural integral (170 g)",
+          "k": 110,
+          "p": 6,
+          "c": 8,
+          "f": 6,
+          "src": "mxuvjbpvgcz41p"
+        }
       ]
     }
   },
@@ -3041,6 +3059,16 @@
       "slot": "cafe",
       "k": 476,
       "obs": "Ditado 'café da tarde' → slot cafe pelo texto (ts 15:38). Quantidade das orelhas estimada."
+    },
+    "mxuvifhmilo26f": {
+      "d": "2026-12-19",
+      "slot": "lt",
+      "k": 21
+    },
+    "mxuvjbpvgcz41p": {
+      "d": "2026-12-19",
+      "slot": "lt",
+      "k": 110
     }
   },
   "totais": {
@@ -3183,10 +3211,10 @@
       "f": 55
     },
     "2026-12-19": {
-      "k": 971,
-      "p": 31,
-      "c": 92,
-      "f": 53
+      "k": 1102,
+      "p": 37,
+      "c": 105,
+      "f": 59
     }
   }
 }
