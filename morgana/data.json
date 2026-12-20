@@ -2390,6 +2390,56 @@
           "f": 1,
           "src": "mxvrtwj3wyuca5"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Aipim cozido (120 g)",
+          "k": 150,
+          "p": 1,
+          "c": 36,
+          "f": 0,
+          "src": "mxw6iu5zczh6f0"
+        },
+        {
+          "n": "Carne alcatra (150 g) [est.]",
+          "k": 277,
+          "p": 40,
+          "c": 0,
+          "f": 13,
+          "src": "mxw6iu5zczh6f0"
+        },
+        {
+          "n": "Manga (8 g) [est.]",
+          "k": 4,
+          "p": 0,
+          "c": 1,
+          "f": 0,
+          "src": "mxw6iu5zczh6f0"
+        },
+        {
+          "n": "Coração de galinha (30 g) [est.]",
+          "k": 40,
+          "p": 5,
+          "c": 0,
+          "f": 2,
+          "src": "mxw6iu5zczh6f0"
+        },
+        {
+          "n": "Coxinha de frango (1 un., ~90 g) [est.]",
+          "k": 278,
+          "p": 10,
+          "c": 28,
+          "f": 14,
+          "src": "mxw6iu5zczh6f0"
+        },
+        {
+          "n": "Sorvete de casquinha com 1 bola (~60 g) [est.]",
+          "k": 175,
+          "p": 3,
+          "c": 23,
+          "f": 8,
+          "src": "mxw6iu5zczh6f0"
+        }
       ]
     }
   },
@@ -3142,6 +3192,12 @@
       "d": "2026-12-20",
       "slot": "cafe",
       "k": 408
+    },
+    "mxw6iu5zczh6f0": {
+      "d": "2026-12-20",
+      "slot": "almoco",
+      "k": 924,
+      "obs": "Sobremesa lançada no almoço. Quantidades de carne, coração, coxinha, manga e sorvete estimadas."
     }
   },
   "totais": {
@@ -3290,10 +3346,10 @@
       "f": 89
     },
     "2026-12-20": {
-      "k": 408,
-      "p": 17,
-      "c": 32,
-      "f": 21
+      "k": 1332,
+      "p": 76,
+      "c": 120,
+      "f": 58
     }
   }
 }
