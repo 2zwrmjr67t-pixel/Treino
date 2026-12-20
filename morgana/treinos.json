@@ -1319,10 +1319,19 @@
       "texto": "Café da tarde, 170g de iogurte natural integral",
       "recebido": "2026-12-19T20:33",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxv63s61zigm2n",
+      "d": "2026-12-19",
+      "ts": "2026-12-19T22:28",
+      "texto": "Janta 200 g de carne de entrecot e 40g batata feito no forno eletrico",
+      "recebido": "2026-12-20T01:28",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797712382
+  "ultimoRelay": 1797730133
 }
