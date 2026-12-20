@@ -4790,6 +4790,144 @@
           "f": 7,
           "src": "mxudey330b9etd"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (200 g)",
+          "k": 256,
+          "p": 6,
+          "c": 56,
+          "f": 0,
+          "src": "mxvwglr9dhh4uk"
+        },
+        {
+          "n": "Carne de frango (140 g)",
+          "k": 231,
+          "p": 43,
+          "c": 0,
+          "f": 6,
+          "src": "mxvwglr9dhh4uk"
+        },
+        {
+          "n": "Carne de panela (90 g) [est.]",
+          "k": 195,
+          "p": 24,
+          "c": 0,
+          "f": 11,
+          "src": "mxvwglr9dhh4uk"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Picolé de Nutella com requeijão e leite ninho (1/2 unidade) [est.]",
+          "k": 185,
+          "p": 4,
+          "c": 22,
+          "f": 9,
+          "src": "mxvwh197i7vq4d"
+        },
+        {
+          "n": "Pêssego (2 unidades, ~300 g) [est.]",
+          "k": 133,
+          "p": 3,
+          "c": 28,
+          "f": 1,
+          "src": "mxvwhxou7r70my"
+        },
+        {
+          "n": "Chocolate ao leite Cacau Show (2 tabletes, ~50 g) [est.]",
+          "k": 271,
+          "p": 4,
+          "c": 30,
+          "f": 15,
+          "src": "mxvwi9ryox314j"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Carne bovina (costela e carne de tricô, 300 g) [est.]",
+          "k": 675,
+          "p": 81,
+          "c": 0,
+          "f": 39,
+          "src": "mxvwhxou7r70my"
+        },
+        {
+          "n": "Batata frita no forno (70 g) [est.]",
+          "k": 111,
+          "p": 1,
+          "c": 20,
+          "f": 3,
+          "src": "mxvwhxou7r70my"
+        }
+      ]
+    },
+    "2026-12-20": {
+      "cafe": [
+        {
+          "n": "Pão chibata (50 g) [est.]",
+          "k": 150,
+          "p": 4,
+          "c": 29,
+          "f": 2,
+          "src": "mxvwiuoykquk8f"
+        },
+        {
+          "n": "Salame (5 rodelas, ~25 g) [est.]",
+          "k": 88,
+          "p": 4,
+          "c": 0,
+          "f": 8,
+          "src": "mxvwiuoykquk8f"
+        },
+        {
+          "n": "Nata (tipo cream cheese, ~15 g) [est.]",
+          "k": 53,
+          "p": 1,
+          "c": 1,
+          "f": 5,
+          "src": "mxvwiuoykquk8f"
+        },
+        {
+          "n": "Queijo (1 fatia, ~20 g) [est.]",
+          "k": 74,
+          "p": 5,
+          "c": 0,
+          "f": 6,
+          "src": "mxvwiuoykquk8f"
+        },
+        {
+          "n": "Pão chibata (meio, ~25 g) [est.]",
+          "k": 77,
+          "p": 2,
+          "c": 15,
+          "f": 1,
+          "src": "mxvwiuoykquk8f"
+        },
+        {
+          "n": "Salame (4 rodelas, ~20 g) [est.]",
+          "k": 66,
+          "p": 3,
+          "c": 0,
+          "f": 6,
+          "src": "mxvwiuoykquk8f"
+        },
+        {
+          "n": "Queijo (meia fatia, ~10 g) [est.]",
+          "k": 35,
+          "p": 2,
+          "c": 0,
+          "f": 3,
+          "src": "mxvwiuoykquk8f"
+        },
+        {
+          "n": "Café com leite (150 ml) [est.]",
+          "k": 93,
+          "p": 5,
+          "c": 7,
+          "f": 5,
+          "src": "mxvwizzbtz9d7g"
+        }
       ]
     }
   },
@@ -5440,10 +5578,16 @@
       "f": 71
     },
     "2026-12-19": {
-      "k": 641,
-      "p": 44,
-      "c": 81,
-      "f": 13
+      "k": 2698,
+      "p": 210,
+      "c": 237,
+      "f": 97
+    },
+    "2026-12-20": {
+      "k": 636,
+      "p": 26,
+      "c": 52,
+      "f": 36
     }
   },
   "avaliacoesProf": [
@@ -6316,6 +6460,42 @@
       "slot": "janta",
       "k": 150,
       "obs": "duplicado: espetinho de carne (já lançado na janta de 18/12 como 2 un.)"
+    },
+    "mxvwglr9dhh4uk": {
+      "d": "2026-12-19",
+      "slot": "almoco",
+      "k": 682,
+      "obs": "Data 19 (relato de 'ontem'). 'torneio' lido como porção. Carne de panela: faixa 80–100 g, usado 90 g."
+    },
+    "mxvwh197i7vq4d": {
+      "d": "2026-12-19",
+      "slot": "lt",
+      "k": 185,
+      "obs": "Data 19 (relato de ontem, 'ainda comi... lá'). Slot ambíguo."
+    },
+    "mxvwhxou7r70my": {
+      "d": "2026-12-19",
+      "slot": null,
+      "k": 919,
+      "obs": "Data 19: 'à tarde' e 'à noite' não podem ser de hoje (ditado às 10h47)."
+    },
+    "mxvwi9ryox314j": {
+      "d": "2026-12-19",
+      "slot": "lt",
+      "k": 271,
+      "obs": "Data 19 (relato de ontem). Slot ambíguo. Tablete estimado em 25 g cada."
+    },
+    "mxvwiuoykquk8f": {
+      "d": "2026-12-20",
+      "slot": "cafe",
+      "k": 543,
+      "obs": "'sal mito' lido como salame; 'nata' estimada como cream cheese 15 g."
+    },
+    "mxvwizzbtz9d7g": {
+      "d": "2026-12-20",
+      "slot": "cafe",
+      "k": 93,
+      "obs": "Leite integral 150 ml estimado, sem açúcar."
     }
   }
 }
