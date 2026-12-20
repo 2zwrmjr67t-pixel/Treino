@@ -1346,10 +1346,28 @@
       "texto": "Almoço 120g de aipim, 150g de carne alcatra, 8g de manga, 30g de coração de galinha e 1 coxinha de frango. Sobremesa 1 sorvete de casquinha com 1 bola de sorvete",
       "recebido": "2026-12-20T18:28",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxw6jpq1mkgw9y",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T15:29",
+      "texto": "Lanche da tarde 1 bolo de coalhada 75g",
+      "recebido": "2026-12-20T22:06",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxwebs9j06ny42",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T19:06",
+      "texto": "Lanche da tarde 1 fatia de pão de milho, 2 fatia de bolo de maçã integral",
+      "recebido": "2026-12-20T22:06",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797791302
+  "ultimoRelay": 1797804409
 }
