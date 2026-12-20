@@ -2440,6 +2440,32 @@
           "f": 8,
           "src": "mxw6iu5zczh6f0"
         }
+      ],
+      "lt": [
+        {
+          "n": "Bolo de coalhada (75 g) [est.]",
+          "k": 260,
+          "p": 5,
+          "c": 40,
+          "f": 9,
+          "src": "mxw6jpq1mkgw9y"
+        },
+        {
+          "n": "Pão de milho (1 fatia, ~50 g) [est.]",
+          "k": 147,
+          "p": 4,
+          "c": 26,
+          "f": 3,
+          "src": "mxwebs9j06ny42"
+        },
+        {
+          "n": "Bolo de maçã integral (2 fatias, ~120 g) [est.]",
+          "k": 302,
+          "p": 5,
+          "c": 48,
+          "f": 10,
+          "src": "mxwebs9j06ny42"
+        }
       ]
     }
   },
@@ -3198,6 +3224,16 @@
       "slot": "almoco",
       "k": 924,
       "obs": "Sobremesa lançada no almoço. Quantidades de carne, coração, coxinha, manga e sorvete estimadas."
+    },
+    "mxw6jpq1mkgw9y": {
+      "d": "2026-12-20",
+      "slot": "lt",
+      "k": 260
+    },
+    "mxwebs9j06ny42": {
+      "d": "2026-12-20",
+      "slot": "lt",
+      "k": 449
     }
   },
   "totais": {
@@ -3346,10 +3382,10 @@
       "f": 89
     },
     "2026-12-20": {
-      "k": 1332,
-      "p": 76,
-      "c": 120,
-      "f": 58
+      "k": 2041,
+      "p": 90,
+      "c": 234,
+      "f": 80
     }
   }
 }
