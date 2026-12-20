@@ -1628,10 +1628,64 @@
       "cintura": null,
       "recebido": "2026-12-19T12:05",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxvwglr9dhh4uk",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T10:46",
+      "texto": "Ontem eu comi torneio de umas 200 g de arroz 140 de carne de frango e mais umas 80 100 g aí de carne de panela isso no almoço",
+      "recebido": "2026-12-20T13:46",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxvwh197i7vq4d",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T10:47",
+      "texto": "Ainda comi um picolé lá que basicamente era um recheio de Nutella metade de um picolé ele tinha requeijão não quer ela e o resto era de leite ninho",
+      "recebido": "2026-12-20T13:47",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxvwhxou7r70my",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T10:47",
+      "texto": "À tarde em casa comi uns dois pêssegos e e à noite de janta eu devo ter comido pelo menos umas 300 g de carne entre carne de tricô e costela pode ser adicionalmente umas 70 g de batata frita no forno",
+      "recebido": "2026-12-20T13:47",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxvwi9ryox314j",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T10:47",
+      "texto": "Comi também uns dois tabletes assim da Cacau Show",
+      "recebido": "2026-12-20T13:47",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxvwiuoykquk8f",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T10:48",
+      "texto": "Hoje pela manhã o café foram foi um mini chibata com umas cinco rodelas de sal mito e nata e uma fatia de queijo depois eu comi mais meio chibata desses pequenininha com mais umas quatro rodelas de sal e meio de queijo",
+      "recebido": "2026-12-20T13:48",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxvwizzbtz9d7g",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T10:48",
+      "texto": "Hoje pela manhã ainda também tomei um café com leite viu",
+      "recebido": "2026-12-20T13:48",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797681956
+  "ultimoRelay": 1797774512
 }
