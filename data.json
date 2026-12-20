@@ -4928,6 +4928,40 @@
           "f": 5,
           "src": "mxvwizzbtz9d7g"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (180 g) [est.]",
+          "k": 230,
+          "p": 5,
+          "c": 50,
+          "f": 0,
+          "src": "mxw45zo3gf97yd"
+        },
+        {
+          "n": "Aipim cozido (80 g) [est.]",
+          "k": 100,
+          "p": 1,
+          "c": 24,
+          "f": 0,
+          "src": "mxw45zo3gf97yd"
+        },
+        {
+          "n": "Carne bovina de churrasco (200 g) [est.]",
+          "k": 478,
+          "p": 52,
+          "c": 0,
+          "f": 30,
+          "src": "mxw45zo3gf97yd"
+        },
+        {
+          "n": "Sorvete de casquinha (3 mordidas, ~60 g) [est.]",
+          "k": 134,
+          "p": 2,
+          "c": 18,
+          "f": 6,
+          "src": "mxw468yyg502qe"
+        }
       ]
     }
   },
@@ -5584,10 +5618,10 @@
       "f": 97
     },
     "2026-12-20": {
-      "k": 636,
-      "p": 26,
-      "c": 52,
-      "f": 36
+      "k": 1578,
+      "p": 86,
+      "c": 144,
+      "f": 72
     }
   },
   "avaliacoesProf": [
@@ -6496,6 +6530,17 @@
       "slot": "cafe",
       "k": 93,
       "obs": "Leite integral 150 ml estimado, sem açúcar."
+    },
+    "mxw45zo3gf97yd": {
+      "d": "2026-12-20",
+      "slot": "almoco",
+      "k": 808
+    },
+    "mxw468yyg502qe": {
+      "d": "2026-12-20",
+      "slot": "almoco",
+      "k": 134,
+      "obs": "sabor não informado; slot almoco pela hora do ts"
     }
   }
 }
