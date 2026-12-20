@@ -1682,10 +1682,28 @@
       "texto": "Hoje pela manhã ainda também tomei um café com leite viu",
       "recebido": "2026-12-20T13:48",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxw45zo3gf97yd",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T14:22",
+      "texto": "Almoço foram em torno de 180 g de arroz mas 80 de aipim e uns 200 g de de carne foi churrasco ali",
+      "recebido": "2026-12-20T17:22",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxw468yyg502qe",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T14:22",
+      "texto": "Sobremesa eu dei só umas três mordidas ali no sorvete de uma casquinha de",
+      "recebido": "2026-12-20T17:22",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797774512
+  "ultimoRelay": 1797787354
 }
