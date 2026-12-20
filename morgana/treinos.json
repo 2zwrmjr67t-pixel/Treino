@@ -1328,10 +1328,19 @@
       "texto": "Janta 200 g de carne de entrecot e 40g batata feito no forno eletrico",
       "recebido": "2026-12-20T01:28",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxvrtwj3wyuca5",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T08:37",
+      "texto": "Café da manhã, pão ciabata com salame, queijo e nata. 60ml de café com leite",
+      "recebido": "2026-12-20T11:37",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797730133
+  "ultimoRelay": 1797766624
 }
