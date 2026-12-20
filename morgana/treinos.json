@@ -1364,10 +1364,19 @@
       "texto": "Lanche da tarde 1 fatia de pão de milho, 2 fatia de bolo de maçã integral",
       "recebido": "2026-12-20T22:06",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxwhk81snan53i",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T20:37",
+      "texto": "Janta comi 1/2 Bauru de coração",
+      "recebido": "2026-12-20T23:37",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797804409
+  "ultimoRelay": 1797809842
 }
