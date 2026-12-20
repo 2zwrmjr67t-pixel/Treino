@@ -2347,6 +2347,50 @@
           "src": "mxv63s61zigm2n"
         }
       ]
+    },
+    "2026-12-20": {
+      "cafe": [
+        {
+          "n": "Pão ciabata (1 un., ~60 g) [est.]",
+          "k": 160,
+          "p": 5,
+          "c": 29,
+          "f": 1,
+          "src": "mxvrtwj3wyuca5"
+        },
+        {
+          "n": "Salame (2 fatias, ~30 g) [est.]",
+          "k": 130,
+          "p": 7,
+          "c": 0,
+          "f": 11,
+          "src": "mxvrtwj3wyuca5"
+        },
+        {
+          "n": "Queijo (1 fatia, ~20 g) [est.]",
+          "k": 58,
+          "p": 4,
+          "c": 0,
+          "f": 4,
+          "src": "mxvrtwj3wyuca5"
+        },
+        {
+          "n": "Nata (1 colher, ~20 g) [est.]",
+          "k": 40,
+          "p": 0,
+          "c": 1,
+          "f": 4,
+          "src": "mxvrtwj3wyuca5"
+        },
+        {
+          "n": "Café com leite (60 ml) [est.]",
+          "k": 20,
+          "p": 1,
+          "c": 2,
+          "f": 1,
+          "src": "mxvrtwj3wyuca5"
+        }
+      ]
     }
   },
   "health": {
@@ -3093,6 +3137,11 @@
       "slot": "janta",
       "k": 459,
       "obs": "carne considerada crua (200 g)"
+    },
+    "mxvrtwj3wyuca5": {
+      "d": "2026-12-20",
+      "slot": "cafe",
+      "k": 408
     }
   },
   "totais": {
@@ -3239,6 +3288,12 @@
       "p": 76,
       "c": 113,
       "f": 89
+    },
+    "2026-12-20": {
+      "k": 408,
+      "p": 17,
+      "c": 32,
+      "f": 21
     }
   }
 }
