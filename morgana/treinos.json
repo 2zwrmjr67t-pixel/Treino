@@ -1337,10 +1337,19 @@
       "texto": "Café da manhã, pão ciabata com salame, queijo e nata. 60ml de café com leite",
       "recebido": "2026-12-20T11:37",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxw6iu5zczh6f0",
+      "d": "2026-12-20",
+      "ts": "2026-12-20T15:28",
+      "texto": "Almoço 120g de aipim, 150g de carne alcatra, 8g de manga, 30g de coração de galinha e 1 coxinha de frango. Sobremesa 1 sorvete de casquinha com 1 bola de sorvete",
+      "recebido": "2026-12-20T18:28",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797766624
+  "ultimoRelay": 1797791302
 }
