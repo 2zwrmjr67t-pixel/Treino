@@ -4962,6 +4962,72 @@
           "f": 6,
           "src": "mxw468yyg502qe"
         }
+      ],
+      "janta": [
+        {
+          "n": "Bauru (pão francês 50 g, presunto 40 g, mussarela 30 g) [est.]",
+          "k": 290,
+          "p": 19,
+          "c": 30,
+          "f": 11,
+          "src": "correcao-2026-12-20-joao"
+        },
+        {
+          "n": "Ovo (1 un., com o bauru) [est.]",
+          "k": 90,
+          "p": 6,
+          "c": 1,
+          "f": 7,
+          "src": "correcao-2026-12-20-joao"
+        },
+        {
+          "n": "Batata frita (porção ~100 g) [est.]",
+          "k": 312,
+          "p": 3,
+          "c": 41,
+          "f": 15,
+          "src": "correcao-2026-12-20-joao"
+        },
+        {
+          "n": "Bife bovino (~150 g) [est.]",
+          "k": 290,
+          "p": 40,
+          "c": 0,
+          "f": 14,
+          "src": "correcao-2026-12-20-joao"
+        },
+        {
+          "n": "Pão de milho (3 fatias, ~150 g) [est.]",
+          "k": 441,
+          "p": 12,
+          "c": 78,
+          "f": 9,
+          "src": "correcao-2026-12-20-joao"
+        },
+        {
+          "n": "Nata (sobre 1 fatia de pão de milho, ~15 g) [est.]",
+          "k": 53,
+          "p": 1,
+          "c": 1,
+          "f": 5,
+          "src": "correcao-2026-12-20-joao"
+        },
+        {
+          "n": "Doce de leite (2 porções, ~40 g) [est.]",
+          "k": 116,
+          "p": 2,
+          "c": 22,
+          "f": 3,
+          "src": "correcao-2026-12-20-joao"
+        },
+        {
+          "n": "Pão de milho + doce de leite (1 fatia, PREVISTO, confirmar) [est.]",
+          "k": 205,
+          "p": 5,
+          "c": 37,
+          "f": 5,
+          "src": "correcao-2026-12-20-joao"
+        }
       ]
     }
   },
@@ -5618,10 +5684,10 @@
       "f": 97
     },
     "2026-12-20": {
-      "k": 1578,
-      "p": 86,
-      "c": 144,
-      "f": 72
+      "k": 3375,
+      "p": 174,
+      "c": 354,
+      "f": 141
     }
   },
   "avaliacoesProf": [
