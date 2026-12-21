@@ -1781,10 +1781,100 @@
       "f": 7,
       "recebido": "2026-12-21T10:05",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxxxe0gyun0jp5",
+      "d": "2026-12-21",
+      "ts": "2026-12-21T20:48",
+      "texto": "Comi umas duas umas quatro colheradas de sorvete e um combinado de 32 peças de sushi dividida ao meio e a mais salmão era mais limpo",
+      "recebido": "2026-12-21T23:48",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxxxfjaejclz33",
+      "d": "2026-12-21",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana , aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-21T23:49",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxxxgds2pfp95k",
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
+      "k": 361,
+      "p": 9,
+      "c": 67,
+      "f": 5,
+      "recebido": "2026-12-21T23:50",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "mxxxgh3wb667eg",
+      "ref": "mxxxgds2pfp95k",
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
+      "recebido": "2026-12-21T23:50",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxxxgjfpuomfd9",
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
+      "k": 361,
+      "p": 9,
+      "c": 67,
+      "f": 5,
+      "recebido": "2026-12-21T23:50",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxxxgn9838xozw",
+      "d": "2026-12-21",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
+      "k": 361,
+      "p": 9,
+      "c": 67,
+      "f": 5,
+      "recebido": "2026-12-21T23:50",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "mxxxgocuouowx1",
+      "ref": "mxxxgjfpuomfd9",
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
+      "recebido": "2026-12-21T23:50",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxxxh700vi8axc",
+      "d": "2026-12-21",
+      "ts": "2026-12-21T20:50",
+      "texto": "Almoço foram 200 g de carne gado, 220g de arroz e 60g de purê de mandioquinha",
+      "recebido": "2026-12-21T23:50",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797847518
+  "ultimoRelay": 1797897040
 }

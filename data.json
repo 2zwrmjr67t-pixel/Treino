@@ -5056,6 +5056,24 @@
           "f": 7,
           "src": "mxx3zrpx9kwsdj"
         }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana , aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxxxfjaejclz33"
+        },
+        {
+          "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
+          "k": 361,
+          "p": 9,
+          "c": 67,
+          "f": 5,
+          "src": "mxxxgn9838xozw"
+        }
       ]
     }
   },
@@ -5718,10 +5736,10 @@
       "f": 141
     },
     "2026-12-21": {
-      "k": 1005,
-      "p": 73,
-      "c": 133,
-      "f": 17
+      "k": 1847,
+      "p": 115,
+      "c": 269,
+      "f": 28
     }
   },
   "avaliacoesProf": [
@@ -6664,6 +6682,36 @@
       "d": "2026-12-21",
       "slot": "cafe",
       "k": 160
+    },
+    "mxxxfjaejclz33": {
+      "d": "2026-12-21",
+      "slot": "lt",
+      "k": 481
+    },
+    "mxxxgds2pfp95k": {
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "k": 361
+    },
+    "mxxxgh3wb667eg": {
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "k": 0
+    },
+    "mxxxgjfpuomfd9": {
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "k": 361
+    },
+    "mxxxgn9838xozw": {
+      "d": "2026-12-21",
+      "slot": "lt",
+      "k": 361
+    },
+    "mxxxgocuouowx1": {
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "k": 0
     }
   }
 }
