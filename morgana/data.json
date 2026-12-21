@@ -2477,6 +2477,100 @@
           "src": "mxwhk81snan53i"
         }
       ]
+    },
+    "2026-12-21": {
+      "cafe": [
+        {
+          "n": "Shake: água de coco (200 ml) + whey (1 scoop) + banana (1 un.)",
+          "k": 254,
+          "p": 25,
+          "c": 36,
+          "f": 2,
+          "src": "mxxjgfmrpfsn04"
+        },
+        {
+          "n": "Psyllium (1 dose, ~5 g) [est.]",
+          "k": 15,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "mxxjgfmrpfsn04"
+        },
+        {
+          "n": "Pão (1 fatia, ~25 g) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "mxxjgfmrpfsn04"
+        },
+        {
+          "n": "Queijo (1 fatia, ~20 g) [est.]",
+          "k": 58,
+          "p": 4,
+          "c": 1,
+          "f": 4,
+          "src": "mxxjgfmrpfsn04"
+        },
+        {
+          "n": "Presunto (1 fatia, ~15 g) [est.]",
+          "k": 20,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mxxjgfmrpfsn04"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (80 g)",
+          "k": 102,
+          "p": 2,
+          "c": 22,
+          "f": 0,
+          "src": "mxxjihuxm2k742"
+        },
+        {
+          "n": "Carne (100 g, tipo não informado) [est.]",
+          "k": 230,
+          "p": 26,
+          "c": 0,
+          "f": 14,
+          "src": "mxxjihuxm2k742"
+        },
+        {
+          "n": "Pepino japonês (40 g)",
+          "k": 6,
+          "p": 0,
+          "c": 1,
+          "f": 0,
+          "src": "mxxjihuxm2k742"
+        },
+        {
+          "n": "Chia (1 colher, ~10 g) [est.]",
+          "k": 49,
+          "p": 2,
+          "c": 4,
+          "f": 3,
+          "src": "mxxjihuxm2k742"
+        },
+        {
+          "n": "Pão de milho (1 fatia pequena, 10 g) [est.]",
+          "k": 27,
+          "p": 1,
+          "c": 5,
+          "f": 0,
+          "src": "mxxjihuxm2k742"
+        },
+        {
+          "n": "Doce de leite (1 colher, ~20 g) [est.]",
+          "k": 60,
+          "p": 1,
+          "c": 12,
+          "f": 1,
+          "src": "mxxjihuxm2k742"
+        }
+      ]
     }
   },
   "health": {
@@ -3258,6 +3352,16 @@
       "d": "2026-12-21",
       "slot": null,
       "k": 0
+    },
+    "mxxjgfmrpfsn04": {
+      "d": "2026-12-21",
+      "slot": "cafe",
+      "k": 412
+    },
+    "mxxjihuxm2k742": {
+      "d": "2026-12-21",
+      "slot": "almoco",
+      "k": 474
     }
   },
   "totais": {
@@ -3410,6 +3514,12 @@
       "p": 105,
       "c": 264,
       "f": 89
+    },
+    "2026-12-21": {
+      "k": 886,
+      "p": 66,
+      "c": 97,
+      "f": 26
     }
   }
 }
