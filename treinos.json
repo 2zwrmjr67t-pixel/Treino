@@ -1700,10 +1700,52 @@
       "texto": "Sobremesa eu dei só umas três mordidas ali no sorvete de uma casquinha de",
       "recebido": "2026-12-20T17:22",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxx3wdx98a3smn",
+      "d": "2026-12-21",
+      "dia": "Peito",
+      "ini": "06:28",
+      "dur": 35.0,
+      "ex": [
+        [
+          "Supino inclinado articulado (anilhas)",
+          40.0,
+          1
+        ],
+        [
+          "Supino reto articulado deitado (anilhas)",
+          40.0,
+          1
+        ],
+        [
+          "Crossover cabo alto",
+          15.0,
+          1
+        ],
+        [
+          "Tríceps corda no cabo",
+          25.0,
+          1
+        ],
+        [
+          "Pulldown de braços estendidos com corda",
+          40.0,
+          1
+        ],
+        [
+          "Tríceps pushdown barra V",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-21T10:02",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797787354
+  "ultimoRelay": 1797847361
 }

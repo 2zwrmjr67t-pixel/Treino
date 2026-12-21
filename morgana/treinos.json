@@ -1373,10 +1373,47 @@
       "texto": "Janta comi 1/2 Bauru de coração",
       "recebido": "2026-12-20T23:37",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxx3wzlzc7ix54",
+      "d": "2026-12-21",
+      "dia": "Inferiores A",
+      "ini": "06:54",
+      "dur": 8.0,
+      "ex": [
+        [
+          "Hip thrust (barra ou máquina)",
+          30.0,
+          1
+        ],
+        [
+          "Stiff com halteres",
+          12.0,
+          1
+        ],
+        [
+          "Cadeira flexora",
+          35.0,
+          1
+        ],
+        [
+          "Abdução de quadril na máquina",
+          55.0,
+          1
+        ],
+        [
+          "Prancha alta com toque no ombro",
+          null,
+          1
+        ]
+      ],
+      "recebido": "2026-12-21T10:03",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797809842
+  "ultimoRelay": 1797847390
 }
