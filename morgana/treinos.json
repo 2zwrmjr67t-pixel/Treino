@@ -1410,10 +1410,28 @@
       ],
       "recebido": "2026-12-21T10:03",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxxjgfmrpfsn04",
+      "d": "2026-12-21",
+      "ts": "2026-12-21T14:18",
+      "texto": "Café da manhã 200 ml de água de coco, 1 dose de whey, 1 dose de psyllium e uma banana.\n\n1 fatia de pão, uma fatia de queijo e uma fatia de presunto",
+      "recebido": "2026-12-21T17:18",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxxjihuxm2k742",
+      "d": "2026-12-21",
+      "ts": "2026-12-21T14:19",
+      "texto": "Almoço 80g arroz 100g de carne, 40g de pepino japonês com chia\nUma fatia pequena (10g) de pão de milho com doce de leite",
+      "recebido": "2026-12-21T17:19",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797847390
+  "ultimoRelay": 1797873586
 }
