@@ -798,7 +798,7 @@ function renderYest(now){
   h+='<div class="ymac">';
   [['p','Proteína'],['c','Carbo'],['f','Gordura']].forEach(function(m){
     var v=Math.round(t[m[0]]),cr=sinalCor(m[0],t[m[0]]);
-    h+='<div class="ym"><div class="ymh"><span class="sl '+cr+'"></span>'+m[1]+'</div><div class="ymv">'+v+'<small> / '+TARGET[m[0]]+' g</small></div><div class="yms '+cr+'">'+Math.round(t[m[0]]/TARGET[m[0]]*100)+'% · '+cores[cr]+'</div></div>';
+    h+='<div class="ym"><div class="ymh"><span class="sl '+cr+'"></span>'+m[1]+'</div><div class="ymv">'+v+' <small style="white-space:nowrap">/ '+((TARGET.txt||{})[m[0]]||TARGET[m[0]])+' g</small></div><div class="yms '+cr+'">'+Math.round(t[m[0]]/TARGET[m[0]]*100)+'% · '+cores[cr]+'</div></div>';
   });
   h+='</div>';
   el.innerHTML=h;
@@ -814,7 +814,7 @@ function renderDash(){
   if(m||t.musc)h+='<span class="chip '+(t.musc?'ok':'')+'">'+(t.musc?'✓ treino registrado · '+escH(t.musc):'treino não registrado')+'</span>';
   if(c||t.cardio)h+='<span class="chip '+(t.cardio?'ok':'')+'">'+(t.cardio?'✓ cardio registrado · '+escH(t.cardio):'cardio não registrado')+'</span>';
   var nd=fila().filter(function(x){return x.p.t==='dieta'&&x.p.ts.slice(0,10)===kHoje&&!(DB.processados||{})[x.p.id]}).length;
-  h+='<span class="chip '+(kc>=TARGET.kcal?'ok':'')+'">dieta '+(kc>0?Math.round(kc).toLocaleString('pt-BR'):'0')+' / '+TARGET.kcal.toLocaleString('pt-BR')+' kcal</span>'+(nd?'<span class="chip">'+nd+' refeição(ões) ditada(s) · aguardando cálculo</span>':'')+'</div>';
+  h+='<span class="chip '+(kc>=TARGET.kcal?'ok':'')+'">dieta '+(kc>0?Math.round(kc).toLocaleString('pt-BR'):'0')+' / '+C.metaKcalTxt+' kcal</span>'+(nd?'<span class="chip">'+nd+' refeição(ões) ditada(s) · aguardando cálculo</span>':'')+'</div>';
   if(m)h+='<button class="gobtn" onclick="openTreino('+m.i+',false)">Abrir treino de hoje →</button>';
   else if(c)h+='<button class="gobtn" onclick="openTreino('+c.i+',true)">Abrir cardio de hoje →</button>';
   document.getElementById('dToday').innerHTML=h;
@@ -864,7 +864,7 @@ function renderDash(){
   var pw=healthSorted('peso'),lastP=pw.length?pw[pw.length-1].d:null,gp=lastP?daysBetween(dParse(lastP),now):null;
   if(gp===null||gp>=4)al.push(['a','Peso sem registro há '+(gp===null?'—':gp+' dias'),'No bulk vale a média semanal: pese 3–4× por semana em jejum.']);
   var ex=(DB.exames||[]).filter(function(e){return e.tipo==='sangue'}).sort(function(a,b){return a.d<b.d?-1:1}),le=ex.length?ex[ex.length-1]:null;
-  if(le){var me=Math.floor(daysBetween(dParse(le.d),now)/30.4);if(me>=6)al.push(['r','Exame de sangue com '+me+' meses','Último: '+le.d.split('-').reverse().join('/')+'. '+(C.exameNota||'Fazer painel novo.')+''])}
+  if(le){var me=Math.floor(daysBetween(dParse(le.d),now)/30.4);if(me>=6)al.push(['a','Último exame de sangue registrado há '+me+' meses','Registro de '+le.d.split('-').reverse().join('/')+'.'])}
   var ap=(DB.avaliacoesProf||[]).filter(function(x){return !x.caseira}).sort(function(a,b){return a.d<b.d?-1:1}),la=ap.length?ap[ap.length-1]:null;
   if(la){var ma=Math.floor(daysBetween(dParse(la.d),now)/30.4);if(ma>=4)al.push(['a','Avaliação profissional de composição há '+ma+' meses','Última: '+la.d.split('-').reverse().join('/')+' ('+String(la.bf).replace('.',',')+'%). '+(C.composicaoNota||'')+''])}
   var ah='<div class="lbl">Alertas</div>';
@@ -1112,18 +1112,39 @@ function drawChart(){
   var cv=document.getElementById('wChart');if(!cv)return;
   var dpr=window.devicePixelRatio||1;var W=cv.clientWidth,H=120;
   cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
-  var pts=healthSorted('peso').map(function(e){return e.v});
-  if(pts.length<2){x.fillStyle='#6b6760';x.font='12px -apple-system';x.textAlign='center';x.fillText('Registre 2+ pesos para ver a tendência',W/2,H/2);return}
+  var ws=healthSorted('peso').map(function(e){return{t:dParse(e.d).getTime(),v:e.v}});
+  if(ws.length<2){x.fillStyle='#6b6760';x.font='12px -apple-system';x.textAlign='center';x.fillText('Registre 2+ pesos para ver a tendência',W/2,H/2);return}
+  var pts=ws.map(function(e){return e.v}),t0=ws[0].t,t1=ws[ws.length-1].t;
   var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts);var pad=Math.max((mx-mn)*0.25,0.4);mn-=pad;mx+=pad;
-  var px=8,py=12,pw=W-16,ph=H-26;
-  function X(i){return px+pw*(i/(pts.length-1))}
+  var px=8,py=12,pw=W-16,ph=H-34;
+  function X(t){return px+pw*((t-t0)/(t1-t0))}   /* posição pela data, não pela ordem */
   function Y(v){return py+ph*(1-(v-mn)/(mx-mn))}
+  /* eixo de datas */
+  x.font='10px -apple-system,sans-serif';x.lineWidth=1;
+  dateTicks(t0,t1).forEach(function(k){
+    var kx=X(k.t),w=x.measureText(k.l).width/2;
+    x.strokeStyle='rgba(255,255,255,.07)';x.beginPath();x.moveTo(kx,py);x.lineTo(kx,py+ph+4);x.stroke();
+    x.fillStyle='#8a847a';x.textAlign='center';x.fillText(k.l,Math.min(W-w-1,Math.max(w+1,kx)),H-6);
+  });
+  x.strokeStyle='rgba(255,255,255,.14)';x.beginPath();x.moveTo(px,py+ph);x.lineTo(px+pw,py+ph);x.stroke();
   var grad=x.createLinearGradient(0,py,0,py+ph);grad.addColorStop(0,'rgba(201,160,90,.3)');grad.addColorStop(1,'rgba(201,160,90,0)');
-  x.beginPath();x.moveTo(X(0),Y(pts[0]));pts.forEach(function(v,i){x.lineTo(X(i),Y(v))});
-  x.lineTo(X(pts.length-1),py+ph);x.lineTo(X(0),py+ph);x.closePath();x.fillStyle=grad;x.fill();
-  x.beginPath();x.moveTo(X(0),Y(pts[0]));pts.forEach(function(v,i){x.lineTo(X(i),Y(v))});
-  x.strokeStyle='#c9a05a';x.lineWidth=2;x.lineJoin='round';x.stroke();
-  var li=pts.length-1;x.beginPath();x.arc(X(li),Y(pts[li]),3.5,0,7);x.fillStyle='#6a9a6a';x.fill();
+  function linha(){x.beginPath();ws.forEach(function(e,i){x[i?'lineTo':'moveTo'](X(e.t),Y(e.v))})}
+  linha();x.lineTo(X(t1),py+ph);x.lineTo(X(t0),py+ph);x.closePath();x.fillStyle=grad;x.fill();
+  linha();x.strokeStyle='#c9a05a';x.lineWidth=2;x.lineJoin='round';x.stroke();
+  ws.forEach(function(e,i){var u=i===ws.length-1;x.beginPath();x.arc(X(e.t),Y(e.v),u?3.5:2,0,7);x.fillStyle=u?'#6a9a6a':'#c9a05a';x.fill()});
+}
+/* Marcas do eixo: início de mês (períodos longos) ou dias igualmente espaçados (até ~75 dias) */
+function dateTicks(t0,t1){
+  var out=[],dias=Math.round((t1-t0)/86400000),d,i;
+  if(dias<=75){
+    var passo=Math.max(1,Math.ceil(dias/4));
+    for(i=0;i<=dias;i+=passo){d=new Date(t0);d.setDate(d.getDate()+i);out.push({t:d.getTime(),l:pad(d.getDate())+'/'+pad(d.getMonth()+1)})}
+    return out;
+  }
+  var a=new Date(t0),meses=Math.ceil(dias/30.4),pm=Math.max(1,Math.ceil(meses/5));
+  for(d=new Date(a.getFullYear(),a.getMonth()+1,1,12);d.getTime()<=t1;d.setMonth(d.getMonth()+pm))
+    out.push({t:d.getTime(),l:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')+'/'+String(d.getFullYear()).slice(2)});
+  return out;
 }
 
 
