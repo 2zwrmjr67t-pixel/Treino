@@ -1,10 +1,40 @@
-/* Mapa anatômico frontal: contornos dos músculos e sulcos, desenhados sobre a pose de repouso (x lateral, y altura, em metros).
-   Vira uma textura pequena, gerada no aparelho: R, G = distância ao contorno (peitoral, deltoide); B = relevo. */
+/* Mapa anatômico: contornos dos músculos e sulcos desenhados sobre a pose de repouso (x lateral, y altura, em metros), de frente e de costas.
+   Vira duas texturas pequenas geradas no aparelho: R = distância ao contorno do alvo, G = idem do apoio, B = relevo, A = coordenada das fibras. */
 import * as THREE from 'three';
-const PEC = [[.004, .604], [.002, .52], [.004, .45], [.035, .427], [.08, .419], [.125, .43], [.165, .463], [.198, .508], [.228, .53], [.25, .548], [.22, .576], [.17, .596], [.12, .608], [.06, .611]];
-const DELT = [[.15, .614], [.18, .66], [.25, .66], [.31, .60], [.345, .52], [.338, .465], [.318, .478], [.285, .51], [.254, .55], [.22, .58], [.18, .6]];
+/* [contorno, fibra]: fibra = ângulo em graus da direção, ou [x, y] do ponto de onde as fibras saem em leque */
+const FRENTE = {
+  pec: [[[.004, .604], [.002, .52], [.004, .45], [.035, .427], [.08, .419], [.125, .43], [.165, .463], [.198, .508], [.228, .53], [.25, .548], [.22, .576], [.17, .596], [.12, .608], [.06, .611]], [.275, .552]],
+  delt: [[[.15, .614], [.18, .67], [.25, .67], [.31, .60], [.345, .52], [.338, .465], [.318, .478], [.285, .51], [.254, .55], [.22, .58], [.18, .6]], [.36, .43]],
+  abs: [[[.003, .415], [.04, .405], [.072, .385], [.08, .32], [.076, .25], [.064, .18], [.045, .11], [.003, .08]], 90],
+  obl: [[[.084, .375], [.118, .37], [.14, .33], [.165, .30], [.18, .2], [.175, .15], [.12, .135], [.075, .16], [.082, .24], [.088, .31]], 125],
+  lat: [[[.150, .425], [.18, .47], [.206, .5], [.23, .5], [.21, .43], [.17, .36], [.13, .33], [.136, .38]], 60],
+  bic: [[[.258, .545], [.295, .535], [.335, .50], [.372, .46], [.392, .425], [.372, .398], [.335, .40], [.295, .425], [.262, .46], [.243, .50]], -48],
+  fore: [[[.362, .41], [.40, .425], [.46, .375], [.52, .30], [.505, .27], [.45, .28], [.39, .315], [.345, .355]], -42],
+  quad: [[[.062, .06], [.10, .10], [.15, .085], [.187, .0], [.225, -.10], [.215, -.2], [.21, -.28], [.185, -.335], [.152, -.292], [.128, -.35], [.103, -.315], [.098, -.2], [.078, -.08]], 88],
+  add: [[[.0, .05], [.05, .055], [.07, -.08], [.091, -.2], [.097, -.29], [.08, -.29], [.04, -.2], [.0, -.1]], 100],
+  gmed: [[[.13, .155], [.17, .19], [.23, .06], [.22, -.03], [.185, .03], [.155, .10]], 70],
+  calf: [[[.10, -.38], [.14, -.41], [.150, -.52], [.166, -.6], [.12, -.6]], 88],
+  trap: [[[.03, .67], [.045, .74], [.08, .70], [.15, .67], [.21, .655], [.15, .637], [.07, .645]], -20]
+};
+const COSTAS = {
+  trap: [[[.002, .80], [.03, .795], [.06, .75], [.08, .70], [.15, .67], [.215, .65], [.2, .615], [.12, .606], [.002, .598]], -28],
+  trapm: [[[.002, .59], [.11, .598], [.185, .608], [.15, .568], [.075, .51], [.03, .42], [.002, .355]], 20],
+  scap: [[[.082, .505], [.15, .558], [.198, .588], [.226, .562], [.205, .528], [.135, .474], [.085, .465]], 28],
+  delt: [[[.205, .655], [.26, .65], [.32, .59], [.355, .51], [.337, .464], [.30, .50], [.25, .548], [.214, .572], [.195, .605]], [.36, .43]],
+  lat: [[[.008, .385], [.04, .45], [.085, .455], [.135, .464], [.19, .51], [.225, .515], [.23, .44], [.17, .36], [.128, .31], [.085, .27], [.045, .225], [.008, .20]], [.26, .56]],
+  erector: [[[.008, .47], [.04, .44], [.052, .32], [.056, .22], [.04, .14], [.008, .11]], 90],
+  glute: [[[.006, .12], [.05, .15], [.11, .135], [.17, .07], [.196, .0], [.18, -.065], [.12, -.09], [.05, -.075], [.006, -.03]], -45],
+  gmed: [[[.065, .17], [.12, .205], [.18, .19], [.235, .06], [.225, -.02], [.205, .015], [.178, .08], [.118, .148]], 70],
+  ham: [[[.05, -.085], [.12, -.098], [.183, -.075], [.23, -.15], [.21, -.27], [.21, -.365], [.185, -.335], [.158, -.30], [.135, -.36], [.10, -.33], [.085, -.2]], 87],
+  calf: [[[.12, -.36], [.16, -.342], [.205, -.36], [.25, -.42], [.25, -.50], [.225, -.56], [.196, -.59], [.165, -.575], [.12, -.52], [.10, -.42]], 88],
+  tri: [[[.236, .545], [.30, .512], [.345, .487], [.392, .43], [.38, .392], [.34, .385], [.29, .42], [.235, .475], [.215, .505]], -48],
+  fore: [[[.362, .41], [.40, .425], [.46, .375], [.52, .30], [.505, .27], [.45, .28], [.39, .315], [.345, .355]], -42],
+  add: [[[.0, -.04], [.045, -.092], [.078, -.2], [.093, -.3], [.06, -.3], [.0, -.12]], 100],
+  obl: [[[.105, .27], [.145, .295], [.18, .29], [.19, .17], [.13, .185], [.1, .215]], 60],
+  quad: [[[.19, -.09], [.24, -.09], [.23, -.2], [.215, -.25], [.2, -.2]], 88]
+};
 /* [profundidade, largura, pontos] */
-const SULCOS = [
+const S_FRENTE = [
   [1, .010, [[0, .6], [0, .45], [0, .3], [0, .15]]],
   [.8, .010, [[.072, .4], [.08, .32], [.076, .25], [.062, .18], [.045, .12]]],
   [.62, .008, [[0, .362], [.03, .366], [.066, .356]]], [.62, .008, [[0, .302], [.035, .304], [.07, .296]]], [.5, .008, [[0, .243], [.035, .243], [.066, .236]]],
@@ -15,18 +45,40 @@ const SULCOS = [
   [.7, .012, [[.335, .47], [.285, .508], [.25, .55]]],
   [.6, .012, [[.15, -.2], [.143, -.27], [.125, -.33], [.12, -.37]]], [.5, .012, [[.18, -.18], [.185, -.28], [.175, -.34]]], [.6, .012, [[.09, -.13], [.1, -.22], [.105, -.31], [.125, -.375]]]
 ];
-export const FAIXA = { x: .42, y0: -.5, y1: .7 };
+const S_COSTAS = [
+  [1, .012, [[0, .68], [0, .5], [0, .35], [0, .2]]],
+  [.6, .010, [[.185, .608], [.15, .568], [.075, .51], [.03, .42]]], [.55, .010, [[.085, .462], [.135, .470], [.205, .525]]],
+  [.45, .012, [[.052, .42], [.056, .30], [.06, .22]]], [.6, .010, [[.3, .5], [.25, .548], [.21, .574], [.19, .61]]],
+  [.5, .010, [[.27, .485], [.31, .455], [.345, .425]]],
+  [.6, .012, [[.135, -.12], [.14, -.22], [.148, -.3]]], [.6, .010, [[.172, -.36], [.175, -.44], [.18, -.54]]], [.5, .012, [[.13, -.5], [.165, -.575], [.196, -.59], [.225, -.56]]]
+];
+export const FAIXA = { x: .56, y0: -.66, y1: .82 };
+const W = 224, H = 592, PASSO = FAIXA.x / W;
 function seg(x, y, a, b) { const ex = b[0] - a[0], ey = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * ex + (y - a[1]) * ey) / (ex * ex + ey * ey || 1))); return Math.hypot(x - a[0] - t * ex, y - a[1] - t * ey); }
 function sdf(x, y, P) { let d = 9, i = false; for (let k = 0; k < P.length; k++) { const a = P[k], b = P[(k + 1) % P.length]; d = Math.min(d, seg(x, y, a, b)); if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) i = !i; } return i ? d : -d; }
 /* contorno suavizado (Chaikin), sem cantos vivos */
-const liso = P => { for (let n = 0; n < 2; n++) P = P.flatMap((a, i) => { const b = P[(i + 1) % P.length]; return a[0] < .005 && b[0] < .005 ? [a, b] : [[a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]]; }); return P; };
-export function mapaFrontal() {
-  const W = 168, H = 480, D = new Uint8Array(W * H * 4), p = liso(PEC), d = liso(DELT), ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-    const x = (i + .5) / W * FAIXA.x, y = FAIXA.y0 + (j + .5) / H * (FAIXA.y1 - FAIXA.y0), o = (j * W + i) * 4;
-    const a = y > .35 ? sdf(x, y, p) : -1, b = y > .35 ? sdf(x, y, d) : -1; let h = .5 + .22 * ss(a / .04) + .12 * ss(b / .04);
-    SULCOS.forEach(([k, w, P]) => { let q = 9; for (let n = 0; n < P.length - 1; n++) q = Math.min(q, seg(x, y, P[n], P[n + 1])); if (q < w * 3) h -= .2 * k * Math.exp(-q * q / w / w); });
-    D[o] = 127.5 + Math.max(-1, Math.min(1, a / .03)) * 127.5; D[o + 1] = 127.5 + Math.max(-1, Math.min(1, b / .03)) * 127.5; D[o + 2] = Math.max(0, Math.min(255, h * 255)); D[o + 3] = 255;
-  }
-  const t = new THREE.DataTexture(D, W, H); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+const liso = P => { for (let n = 0; n < 2; n++) P = P.flatMap((a, i) => { const b = P[(i + 1) % P.length]; return a[0] < .009 && b[0] < .009 ? [a, b] : [[a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]]; }); return P; };
+const ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+/* percorre só os pontos próximos da figura: mantém a geração em poucos milissegundos */
+function perto(P, m, fn) {
+  let a = 9, b = -9, c = 9, d = -9; P.forEach(([x, y]) => { a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); });
+  const i0 = Math.max(0, Math.floor((a - m) / PASSO)), i1 = Math.min(W - 1, Math.ceil((b + m) / PASSO)), j0 = Math.max(0, Math.floor((c - m - FAIXA.y0) / PASSO)), j1 = Math.min(H - 1, Math.ceil((d + m - FAIXA.y0) / PASSO));
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) fn((i + .5) * PASSO, FAIXA.y0 + (j + .5) * PASSO, (j * W + i) * 4);
 }
+function mapa(FIG, SUL, alvo, apoio) {
+  const D = new Float32Array(W * H * 4); for (let o = 0; o < D.length; o += 4) { D[o] = D[o + 1] = -.03; D[o + 2] = 0; }
+  const forca = new Float32Array(W * H).fill(-1);
+  Object.entries(FIG).forEach(([n, [P, fib]]) => {
+    const L = liso(P), p = alvo.includes(n), s = apoio.includes(n), c = Array.isArray(fib) ? null : [-Math.sin(fib * Math.PI / 180), Math.cos(fib * Math.PI / 180)];
+    perto(P, .03, (x, y, o) => {
+      const d = sdf(x, y, L), k = Math.min(.03, Math.max(-.03, d));
+      if (d > 0) D[o + 2] = Math.max(D[o + 2], .24 * ss(d / .04));
+      if (p) D[o] = Math.max(D[o], k); if (s) D[o + 1] = Math.max(D[o + 1], k);
+      if ((p || s) && d > forca[o / 4]) { forca[o / 4] = d; D[o + 3] = c ? x * c[0] + y * c[1] : Math.atan2(y - fib[1], fib[0] - x) * .054; }
+    });
+  });
+  SUL.forEach(([k, w, P]) => perto(P, w * 3, (x, y, o) => { let q = 9; for (let n = 0; n < P.length - 1; n++) q = Math.min(q, seg(x, y, P[n], P[n + 1])); if (q < w * 3) D[o + 2] -= .2 * k * Math.exp(-q * q / w / w); }));
+  const h = new Uint16Array(D.length); for (let i = 0; i < D.length; i++) h[i] = THREE.DataUtils.toHalfFloat(D[i]);
+  const t = new THREE.DataTexture(h, W, H, THREE.RGBAFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
+export const mapas = (alvo, apoio) => ({ f: mapa(FRENTE, S_FRENTE, alvo, apoio), c: mapa(COSTAS, S_COSTAS, alvo, apoio) });

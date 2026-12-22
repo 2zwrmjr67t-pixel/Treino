@@ -35,7 +35,7 @@ function alt(o) {
 /* ---------- peças de equipamento recorrentes ---------- */
 function seat(k, o = {}) {
   const { x0 = -0.17, x1 = 0.4, top = 0.5, w = 0.36, back = true, backLen = 0.62 } = o;
-  const M = k.M;
+  const M = k.M; if (k.assento) return k.assento({ x0, x1, top, w, back, backLen });
   k.box([(x0 + x1) / 2, top - 0.04, 0], [x1 - x0, 0.08, w], M.pad, null, 0.03);
   k.beam([(x0 + x1) / 2, 0.03, 0], [(x0 + x1) / 2, top - 0.08, 0], 0.032);
   k.rails(x0 - 0.12, x1 + 0.12);
@@ -46,7 +46,7 @@ function seat(k, o = {}) {
     k.beam(a, [a.x - 0.04, 0.03, 0], 0.028);
   }
 }
-const handlesSide = (k, x = 0.08, y = 0.5) => [-1, 1].forEach(s => { k.beam([x - 0.02, y - 0.12, 0.25 * s], [x + 0.02, y + 0.02, 0.27 * s], 0.018, k.M.steel); });
+const handlesSide = (k, x = 0.08, y = 0.5) => k.pegadores ? k.pegadores() : [-1, 1].forEach(s => { k.beam([x - 0.02, y - 0.12, 0.25 * s], [x + 0.02, y + 0.02, 0.27 * s], 0.018, k.M.steel); });
 
 export const EX = {
   /* ===================== TERÇA / SEXTA — PERNAS ===================== */
@@ -63,8 +63,8 @@ export const EX = {
     cues: [['costas apoiadas', 'ok'], ['quadril no assento', 'ok'], ['não travar o joelho', 'warn', [2]]],
     eq(k) {
       const { V, R } = k; seat(k); handlesSide(k);
-      k.padAt(() => R.an[0].clone().add(R.an[1]).multiplyScalar(0.5).addScaledVector(R.shinX[0], 0.065).addScaledVector(R.shinY[0], 0.04), () => V(0, 0, 1), 0.36, 0.045);
-      [0, 1].forEach(i => k.link(() => R.an[i].clone().addScaledVector(R.shinX[i], 0.065).addScaledVector(R.shinY[i], 0.04).setZ(0.2 * (i ? -1 : 1)), () => V(0.45, 0.56, i ? -0.26 : 0.26), 0.02));
+      k.padAt(() => R.an[0].clone().add(R.an[1]).multiplyScalar(0.5).addScaledVector(R.shinX[0], R.sf || 0.065).addScaledVector(R.shinY[0], R.sy || 0.04), () => V(0, 0, 1), 0.36, 0.045);
+      [0, 1].forEach(i => k.link(() => R.an[i].clone().addScaledVector(R.shinX[i], R.sf || 0.065).addScaledVector(R.shinY[i], R.sy || 0.04).setZ(0.2 * (i ? -1 : 1)), () => V(0.45, 0.56, i ? -0.26 : 0.26), 0.02));
       [-1, 1].forEach(s => k.beam([0.45, 0.56, 0.26 * s], [0.4, 0.03, 0.26 * s], 0.025));
     }
   },
@@ -83,7 +83,7 @@ export const EX = {
     eq(k) {
       const { V, R } = k; seat(k); handlesSide(k);
       [0, 1].forEach(i => {
-        const pp = () => R.an[i].clone().addScaledVector(R.shinX[i], 0.065).addScaledVector(R.shinY[i], 0.04);
+        const pp = () => R.an[i].clone().addScaledVector(R.shinX[i], R.sf || 0.065).addScaledVector(R.shinY[i], R.sy || 0.04);
         k.padAt(pp, () => V(0, 0, 1), 0.14, 0.045);
         k.link(() => pp().setZ(0.2 * (i ? -1 : 1)), () => V(0.45, 0.56, i ? -0.26 : 0.26), 0.02);
       });
@@ -134,10 +134,10 @@ export const EX = {
       k.boxF(F, 't', [0.17, 0.36, 0], [0.07, 0.34, 0.34]);                          // apoio de peito
       k.beam(k.ptF(F, 't', [0.2, 0.2, 0]), V(0.5, 0.03, 0), 0.03);
       k.beam(V(0.5, 0.03, 0), V(0.5, 1.0, 0), 0.03);
-      [-1, 1].forEach(s => k.beam([0.5, 0.94, 0.22 * s], [0.62, 0.94, 0.22 * s], 0.016, M.steel));
+      if (k.empunha) k.empunha(s => [0.5, 0.96, 0.02 * s]); else [-1, 1].forEach(s => k.beam([0.5, 0.94, 0.22 * s], [0.62, 0.94, 0.22 * s], 0.016, M.steel));
       /* placa de pé: acompanha a sola da perna de trabalho (sola em y = -0.0415 no referencial do pé) */
       const Q = () => R.fq[0];
-      const loc = (x, y, z = 0) => () => V(x, y, z).applyQuaternion(R.fq[0]).add(R.an[0]);
+      const loc = (x, y, z = 0) => () => V(x, y - (R.so || 0), z).applyQuaternion(R.fq[0]).add(R.an[0]);
       k.plateAt(loc(0.06, -0.0555), Q, [0.34, 0.028, 0.2], M.frame);
       [-1, 1].forEach(s => k.plateAt(loc(0.06 + 0.0845 * s, -0.0425), Q, [0.16, 0.003, 0.19], M.steel, 0.001));   // duas metades com ranhuras
       /* braço da máquina (único, no lado externo da placa): placa → pivô (acima e atrás) → carga */
@@ -166,7 +166,7 @@ export const EX = {
       const { V, R, M } = k; seat(k); handlesSide(k);
       k.box([0.32, 0.69, 0], [0.13, 0.07, 0.4], M.pad, null, 0.03);
       [-1, 1].forEach(s => k.beam([0.32, 0.69, 0.22 * s], [0.25, 0.03, 0.26 * s], 0.022));
-      const rp = () => R.an[0].clone().add(R.an[1]).multiplyScalar(0.5).addScaledVector(R.shinX[0], -0.06).addScaledVector(R.shinY[0], 0.05);
+      const rp = () => R.an[0].clone().add(R.an[1]).multiplyScalar(0.5).addScaledVector(R.shinX[0], -(R.st || 0.06)).addScaledVector(R.shinY[0], R.sy || 0.05);
       k.padAt(rp, () => V(0, 0, 1), 0.36, 0.045);
       [-1, 1].forEach(s => k.link(() => rp().setZ(0.2 * s), () => V(0.45, 0.56, 0.26 * s), 0.02));
     }
@@ -215,8 +215,8 @@ export const EX = {
       k.box([0.04, 0.52, 0], [1.16, 0.07, 0.36], M.pad, null, 0.03);
       [-0.4, 0.45].forEach(x => k.beam([x, 0.03, 0], [x, 0.49, 0], 0.03));
       k.rails(-0.6, 0.7);
-      [-1, 1].forEach(s => k.beam([0.56, 0.5, 0.22 * s], [0.56, 0.38, 0.22 * s], 0.018, M.steel));
-      const rp = () => R.an[0].clone().add(R.an[1]).multiplyScalar(0.5).addScaledVector(R.shinX[0], -0.065).addScaledVector(R.shinY[0], 0.05);
+      if (k.empunha) k.empunha(s => [0.45, 0.3, 0.02 * s]); else [-1, 1].forEach(s => k.beam([0.56, 0.5, 0.22 * s], [0.56, 0.38, 0.22 * s], 0.018, M.steel));
+      const rp = () => R.an[0].clone().add(R.an[1]).multiplyScalar(0.5).addScaledVector(R.shinX[0], -(R.st || 0.065)).addScaledVector(R.shinY[0], R.sy || 0.05);
       k.padAt(rp, () => V(0, 0, 1), 0.36, 0.045);
       [-1, 1].forEach(s => k.link(() => rp().setZ(0.2 * s), () => V(-0.5, 0.6, 0.26 * s), 0.02));
       [-1, 1].forEach(s => k.beam([-0.5, 0.6, 0.26 * s], [-0.5, 0.03, 0.26 * s], 0.025));
@@ -237,11 +237,11 @@ export const EX = {
       const { V, R } = k; seat(k); handlesSide(k);
       [0, 1].forEach(i => {
         const s = i ? -1 : 1;
-        const pp = () => R.kn[i].clone().add(V(-0.04, 0, 0.075 * s));
+        const pp = () => R.kn[i].clone().add(V(-0.04, 0, (R.jo || 0.075) * s));
         k.padAt(pp, () => V(0, 1, 0), 0.16, 0.04);
         k.link(pp, () => V(0.12, 0.42, 0.06 * s), 0.02);
-        k.padAt(() => R.an[i].clone().add(V(0.02, -0.06, 0)), () => V(1, 0, 0), 0.2, 0.018);
-        k.link(() => R.an[i].clone().add(V(-0.08, -0.06, 0)), () => V(0.12, 0.42, 0.06 * s), 0.016);
+        k.padAt(() => R.an[i].clone().add(V(0.02, -0.06 - (R.so || 0), 0)), () => V(1, 0, 0), 0.2, 0.018);
+        k.link(() => R.an[i].clone().add(V(-0.08, -0.06 - (R.so || 0), 0)), () => V(0.12, 0.42, 0.06 * s), 0.016);
       });
     }
   },
@@ -260,11 +260,11 @@ export const EX = {
       const { V, R } = k; seat(k); handlesSide(k);
       [0, 1].forEach(i => {
         const s = i ? -1 : 1;
-        const pp = () => R.kn[i].clone().add(V(-0.04, 0, 0.075 * s));
+        const pp = () => R.kn[i].clone().add(V(-0.04, 0, (R.jo || 0.075) * s));
         k.padAt(pp, () => V(0, 1, 0), 0.16, 0.04);
         k.link(pp, () => V(0.12, 0.42, 0.06 * s), 0.02);
-        k.padAt(() => R.an[i].clone().add(V(0.02, -0.06, 0)), () => V(1, 0, 0), 0.2, 0.018);
-        k.link(() => R.an[i].clone().add(V(-0.08, -0.06, 0)), () => V(0.12, 0.42, 0.06 * s), 0.016);
+        k.padAt(() => R.an[i].clone().add(V(0.02, -0.06 - (R.so || 0), 0)), () => V(1, 0, 0), 0.2, 0.018);
+        k.link(() => R.an[i].clone().add(V(-0.08, -0.06 - (R.so || 0), 0)), () => V(0.12, 0.42, 0.06 * s), 0.016);
       });
     }
   },
@@ -283,10 +283,10 @@ export const EX = {
       const { V, R } = k; seat(k); handlesSide(k);
       [0, 1].forEach(i => {
         const s = i ? -1 : 1;
-        const pp = () => R.kn[i].clone().add(V(-0.04, 0, -0.075 * s));
+        const pp = () => R.kn[i].clone().add(V(-0.04, 0, -(R.jo || 0.075) * s));
         k.padAt(pp, () => V(0, 1, 0), 0.16, 0.04);
         k.link(pp, () => V(0.12, 0.42, 0.04 * s), 0.02);
-        k.padAt(() => R.an[i].clone().add(V(0.02, -0.06, 0)), () => V(1, 0, 0), 0.2, 0.018);
+        k.padAt(() => R.an[i].clone().add(V(0.02, -0.06 - (R.so || 0), 0)), () => V(1, 0, 0), 0.2, 0.018);
       });
     }
   },

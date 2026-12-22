@@ -1148,9 +1148,9 @@ function dateTicks(t0,t1){
 }
 
 
-/* Demos 3D de execução (demo3d.html?ex=…, carregado só quando aberto) */
+/* Demos 3D de execução (demo3d-v2.html?ex=…, carregado só quando aberto; o motor antigo segue em demo3d.html) */
 function open3D(k){var o=document.getElementById('d3ov');if(!o){o=document.createElement('div');o.id='d3ov';o.innerHTML='<button onclick="close3D()" aria-label="Fechar">✕</button><iframe title="Execução 3D"></iframe>';document.body.appendChild(o)}
-  o.querySelector('iframe').src=C.raiz+'demo3d.html?ex='+k+'&v=1794909509';o.style.display='block'}
+  o.querySelector('iframe').src=C.raiz+'demo3d-v2.html?ex='+k+'&v=1797951314';o.style.display='block'}
 function close3D(){var o=document.getElementById('d3ov');if(o){o.style.display='none';o.querySelector('iframe').src='about:blank'}}
 
 /* ============================================================

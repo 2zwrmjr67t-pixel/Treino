@@ -22,6 +22,7 @@ h1{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-weight:500;font-siz
 #sub{font-size:12px;color:var(--mt);margin-top:4px}
 #legend{font-size:12px;margin-top:7px;display:flex;gap:14px;flex-wrap:wrap}
 #legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+#legend nav{flex-basis:100%;display:flex;gap:6px;pointer-events:auto}#legend nav a{color:var(--tx);text-decoration:none;font-size:12px;padding:8px 12px;border:1px solid var(--ln);border-radius:9px;background:var(--sf)}#legend nav a.on{background:#e9dfd0;color:#241c19}
 .p{background:var(--tc)}.s{background:var(--oc)}
 #back{position:fixed;right:14px;top:max(12px,env(safe-area-inset-top));display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font-size:17px}
 #painel{position:fixed;left:0;right:0;bottom:0;padding:9px 16px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(24,19,17,.86) 26%)}
@@ -29,7 +30,7 @@ h1{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-weight:500;font-siz
 button{font-family:inherit;color:var(--tx);cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:2px solid var(--ol);outline-offset:2px}
 #fases{display:flex;gap:6px}
-.ph{flex:1 1 0;min-width:0;background:none;border:0;padding:8px 0 6px;text-align:left;color:var(--mt)}
+.ph{flex:1 0 auto;min-width:0;background:none;border:0;padding:8px 0 6px;text-align:left;color:var(--mt)}
 .ph span{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
 .ph.on{color:var(--tx)}
 .ph i{display:block;height:3px;background:var(--ln);border-radius:2px;overflow:hidden}
@@ -74,6 +75,6 @@ button:focus-visible{outline:2px solid var(--ol);outline-offset:2px}
   </div>
   <div><button class="lk" id="mais" aria-expanded="false">Detalhes ▴</button></div>
 </div>
-<script type="module" src="./demo3d-v2.js?v=1"></script>
+<script type="module" src="./demo3d-v2.js?v=2"></script>
 </body>
 </html>

@@ -57,17 +57,25 @@ export class Rig {
     this.set('spine_01', qp.clone().slerp(qt, 0.34)); this.set('spine_02', qp.clone().slerp(qt, 0.7)); this.set('spine_03', qt);
     const lat = V(1, 0, 0), nk = a => qt.clone().multiply(Q().setFromAxisAngle(lat, (P.neck + a) * D2R));
     this.set('neck_01', nk(o.pescoco || 0)); this.set('head', nk(o.cabeca || 0));
-    this.grip = [];
+    this.grip = []; this.axis = this.axis || [V(), V()]; this.fore = this.fore || [V(), V()]; this.polo = this.polo || [V(), V()];
     this.sides.forEach((S, i) => {
       const n = S.n, m = i ? 1 : -1; // m: sinal de x no repouso
-      const el = (P.shE || 0) * 14 + (o.clavEl || 0), rt = (P.shR || 0) * 12 + (o.clavRt || 0);
+      let el = (P.shE || 0) * 14 + (o.clavEl || 0); const rt = (P.shR || 0) * 12 + (o.clavRt || 0);
+      if (o.clavAuto) { // braço acima da linha do ombro: a escápula acompanha
+        const s0 = V(o.clavAuto[0], o.clavAuto[1], -m * o.clavAuto[2]).applyQuaternion(frameQ(P.up, P.fwd).multiply(tilt)).add(P.root), d = V().subVectors(P.hand[i], s0).normalize(), c = d.dot(V(0, 1, 0).applyQuaternion(frameQ(P.up, P.fwd).multiply(tilt)));
+        el += Math.max(0, c + 0.1) * 24;
+      }
       this.set(n('clavicle'), qt.clone().multiply(Q().setFromEuler(new THREE.Euler(0, m * rt * D2R, m * el * D2R))));
       this.root.updateMatrixWorld(true);
-      const sh = this.pos(n('upperarm')), G = P.hand[i], A = P.axis[i]; // A: eixo da pegada apontando para o lado do polegar
+      const sh = this.pos(n('upperarm')), G = P.hand[i], pal = P.palma && P.palma[i]; let A = typeof P.axis[i] === 'function' ? V(0, 0, i ? 1 : -1) : P.axis[i]; // A: eixo da pegada apontando para o lado do polegar
       // mão: eixo da pegada cruza a palma; punho levemente estendido, alinhado ao antebraço
       let wr = G.clone(), hq, a;
-      for (let it = 0; it < 4; it++) {
+      if (pal) { // mão aberta: G é o punho; d = direção dos dedos, n = dorso da mão
+        const n0 = pal.n.clone().addScaledVector(pal.d, -pal.n.dot(pal.d)).normalize(), k0 = V().crossVectors(pal.d, n0).multiplyScalar(-1);
+        hq = mapQ(S.h, S.dor, pal.d, n0); A = k0;
+      } else for (let it = 0; it < 6; it++) {
         a = ik(sh, wr, S.ua, S.fa, P.ep[i]);
+        if (typeof P.axis[i] === 'function') A = P.axis[i](V().subVectors(a.E, a.M).normalize());
         const f = V().subVectors(a.E, a.M).normalize(), h = f.clone().addScaledVector(A, -f.dot(A)).normalize();
         const dor = V().crossVectors(A, h).multiplyScalar(S.c), e = (o.wrist == null ? 18 : o.wrist) * D2R;
         h.multiplyScalar(Math.cos(e)).addScaledVector(dor, Math.sin(e)).normalize();
@@ -76,6 +84,7 @@ export class Rig {
         wr = G.clone().addScaledVector(h, -(o.gripH || 0.088)).addScaledVector(d2, (o.gripD || 0.036));
       }
       a = ik(sh, wr, S.ua, S.fa, P.ep[i]);
+      this.axis[i].copy(A); this.fore[i].subVectors(a.E, a.M).normalize();
       const du = V().subVectors(a.M, sh).normalize(), df = V().subVectors(a.E, a.M).normalize(), nn = V().crossVectors(du, df).normalize();
       this.set(n('upperarm'), mapQ(S.dua, S.nel, du, nn));
       const fq = this.set(n('lowerarm'), mapQ(S.dfa, S.nel, df, nn));
@@ -85,16 +94,24 @@ export class Rig {
       this.set(n('lowerarm_tw'), fq.clone().multiply(Q().setFromAxisAngle(S.dfa, tw * 0.92)));
       this.twist = this.twist || []; this.twist[i] = tw / D2R;
       this.set(n('hand'), hq);
-      this.fist(S, hq, o, G);
+      if (pal) this.aberta(S, hq); else this.fist(S, hq, o, G);
       // perna
       const fp = P.foot[i]; this.root.updateMatrixWorld(true);
       const l = ik(this.pos(n('thigh')), fp, S.th, S.sh, P.kp[i]);
       const dt = V().subVectors(l.M, this.pos(n('thigh'))).normalize(), ds = V().subVectors(l.E, l.M).normalize(), kn = V().crossVectors(dt, ds).normalize();
       this.set(n('thigh'), mapQ(S.dth, V(1, 0, 0), dt, kn)); this.set(n('calf'), mapQ(S.dsh, V(1, 0, 0), ds, kn));
-      const yaw = P.toe ? P.toe[i] : V(1, 0, 0); this.set(n('foot'), frameQ(V(0, 1, 0), yaw).multiply(REST));
-      this.set(n('ball'), this.wq[n('foot')]);
+      const yaw = P.toe ? P.toe[i] : V(1, 0, 0); let pe = frameQ(V(0, 1, 0), yaw);
+      const po = V().crossVectors(kn, ds); this.polo[i].copy(po).multiplyScalar(po.dot(P.kp[i]) < 0 ? -1 : 1); // frente da canela
+      if (P.solto && P.solto[i] > 0) pe = pe.slerp(frameQ(ds.clone().negate(), this.polo[i]).multiply(Q().setFromAxisAngle(V(0, 0, 1), -P.ank[i] * D2R)), P.solto[i]);
+      this.set(n('foot'), pe.multiply(REST));
+      this.set(n('ball'), P.ponta && P.ponta[i] ? frameQ(V(0, 1, 0), yaw).multiply(REST).slerp(this.wq[n('foot')], 1 - P.ponta[i]) : this.wq[n('foot')]);
     });
     this.root.updateMatrixWorld(true);
+  }
+  /* mão aberta e relaxada */
+  aberta(S, hq) {
+    ['index', 'middle', 'ring', 'pinky'].forEach(f => [1, 2, 3].forEach(q => this.set(S.n(f + '_0' + q), hq)));
+    const pol = hq.clone().multiply(Q().setFromAxisAngle(S.h, -S.c * 38 * D2R)); [1, 2, 3].forEach(q => this.set(S.n('thumb_0' + q), pol));
   }
   /* fecha a mão em torno de um cilindro (centro G, eixo S.k): cada falange dobra até encostar, sem atravessar */
   fist(S, hq, o, G) {
