@@ -2017,10 +2017,91 @@
       ],
       "recebido": "2026-12-22T15:31",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxz7hjmf3m4d9i",
+      "d": "2026-12-22",
+      "ts": "2026-12-22T18:18",
+      "texto": "Pós almoço eu comi um pedaço ali cara de panetone da Vânia de doce de leite com 100 g",
+      "recebido": "2026-12-22T21:18",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxz7hpah1wob2q",
+      "d": "2026-12-22",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-22T21:18",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxz7i0nc9nj40f",
+      "d": "2026-12-22",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-22T21:19",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "mxz7ihv97x8h25",
+      "ref": "mxz7i0nc9nj40f",
+      "d": "2026-12-22",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "recebido": "2026-12-22T21:19",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "mxz7iihsxqewo5",
+      "ref": "mxz7hpah1wob2q",
+      "d": "2026-12-22",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "recebido": "2026-12-22T21:19",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxz7ik6f3n62vc",
+      "d": "2026-12-22",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
+      "k": 361,
+      "p": 9,
+      "c": 67,
+      "f": 5,
+      "recebido": "2026-12-22T21:19",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxz7ikyf9jnxpd",
+      "d": "2026-12-22",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
+      "k": 361,
+      "p": 9,
+      "c": 67,
+      "f": 5,
+      "recebido": "2026-12-22T21:19",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797953508
+  "ultimoRelay": 1797974368
 }
