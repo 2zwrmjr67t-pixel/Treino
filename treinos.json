@@ -1966,10 +1966,19 @@
       "texto": "Ainda pelo café da manhã eu comi ali uma colher de chá de doce de leite com um pedacinho bem pequeno de bolo de milho",
       "recebido": "2026-12-22T11:02",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxyuk106usw1bz",
+      "d": "2026-12-22",
+      "ts": "2026-12-22T12:16",
+      "texto": "Almoço foram 170 de carne 330 de aipim cozido e 100 g de ovo",
+      "recebido": "2026-12-22T15:16",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797937357
+  "ultimoRelay": 1797952601
 }
