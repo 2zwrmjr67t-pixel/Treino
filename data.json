@@ -5205,6 +5205,14 @@
           "c": 67,
           "f": 5,
           "src": "mxz7ikyf9jnxpd"
+        },
+        {
+          "n": "Panetone com doce de leite da Vânia (100 g) [est.]",
+          "k": 383,
+          "p": 8,
+          "c": 54,
+          "f": 15,
+          "src": "mxz7hjmf3m4d9i"
         }
       ]
     }
@@ -5874,10 +5882,10 @@
       "f": 73
     },
     "2026-12-22": {
-      "k": 2804,
-      "p": 152,
-      "c": 385,
-      "f": 67
+      "k": 3187,
+      "p": 160,
+      "c": 439,
+      "f": 82
     }
   },
   "avaliacoesProf": [
@@ -6932,6 +6940,12 @@
       "d": "2026-12-22",
       "slot": "lt",
       "k": 361
+    },
+    "mxz7hjmf3m4d9i": {
+      "d": "2026-12-22",
+      "slot": "lt",
+      "k": 383,
+      "obs": "pós-almoço (tarde) → lt; 'cara de panetone' = algo tipo panetone, estimado como panetone com recheio de doce de leite"
     }
   }
 }
