@@ -1,0 +1,18 @@
+{
+  "name": "treino-demos",
+  "private": true,
+  "description": "Build das demos 3D. O app em si não tem build.",
+  "scripts": {
+    "build": "esbuild src/demo3d.src.js --bundle --minify --format=esm --outfile=demo3d.js",
+    "build:v2": "esbuild src/demo3d-v2.src.js --bundle --minify --format=esm --outfile=demo3d-v2.js",
+    "modelo": "node src/v2/modelo/pack.mjs corpo.json corpo-v2.glb"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0",
+    "three": "0.188.0"
+  }
+}

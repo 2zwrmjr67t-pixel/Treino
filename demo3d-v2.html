@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c1614">
+<title>Execução 3D</title>
+<link id="glb" rel="preload" as="fetch" type="model/gltf-binary" crossorigin href="./corpo-v2.glb?v=1">
+<style>
+:root{--tx:#efe7db;--mt:#a89c8f;--ln:rgba(239,231,219,.14);--sf:rgba(28,22,20,.82);--tc:#c9523b;--ol:#a9b07a;--oc:#a8603f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(120% 70% at 50% 42%,#54443b 0,#352a26 46%,#1c1614 100%)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .5s}
+.pronto #c{opacity:1}
+#aviso{position:fixed;left:30px;right:30px;top:46%;text-align:center;font-size:13px;color:var(--mt)}
+.pronto #aviso{display:none}
+.top{position:fixed;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 64px 26px 18px;pointer-events:none;background:linear-gradient(rgba(28,22,20,.88) 30%,rgba(28,22,20,.55) 72%,transparent)}
+#eyebrow{font-size:11px;color:var(--mt);margin:0 0 3px}
+h1{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-weight:500;font-size:22px;line-height:1.12;margin:0;letter-spacing:-.005em}
+#sub{font-size:12px;color:var(--mt);margin-top:4px}
+#legend{font-size:12px;margin-top:7px;display:flex;gap:14px;flex-wrap:wrap}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.p{background:var(--tc)}.s{background:var(--oc)}
+#back{position:fixed;right:14px;top:max(12px,env(safe-area-inset-top));display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font-size:17px}
+#painel{position:fixed;left:0;right:0;bottom:0;padding:9px 16px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(24,19,17,.86) 26%)}
+#painel>div{max-width:560px;margin:0 auto}
+button{font-family:inherit;color:var(--tx);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--ol);outline-offset:2px}
+#fases{display:flex;gap:6px}
+.ph{flex:1 1 0;min-width:0;background:none;border:0;padding:8px 0 6px;text-align:left;color:var(--mt)}
+.ph span{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.ph.on{color:var(--tx)}
+.ph i{display:block;height:3px;background:var(--ln);border-radius:2px;overflow:hidden}
+.ph b{display:block;height:100%;width:0;background:var(--tc)}
+#cap{font-size:13px;line-height:1.42;margin:6px 0 12px;min-height:37px}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button{height:38px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;font-size:12px;padding:0 10px}
+.vs{display:flex;flex:1}
+.vs button{flex:1;border-radius:0;margin-left:-1px;padding:0 4px}
+.vs button:first-child{border-radius:10px 0 0 10px;margin:0}.vs button:last-child{border-radius:0 10px 10px 0}
+.ctl button.on{background:#e9dfd0;color:#241c19;border-color:#e9dfd0}
+#play,#slow,#esconde{min-width:40px}
+#extra{display:none;padding-top:10px;font-size:12.5px;line-height:1.5}
+.aberto #extra{display:block}
+#cues{margin:0 0 9px;padding:0 0 0 16px}
+.m{display:flex;align-items:center;gap:9px;color:var(--mt);margin-bottom:9px}
+.m i{flex:1;height:4px;background:var(--ln);border-radius:2px;overflow:hidden}.m b{display:block;height:100%;width:0;background:var(--tc)}
+.lk{background:none;border:0;padding:8px 0;font-size:12px;color:var(--mt)}
+#spine{border:1px solid var(--ln);border-radius:9px;background:var(--sf);font-size:12px;height:36px;padding:0 11px}#spine.on{border-color:var(--ol);color:var(--ol)}
+.ft{font-size:11px;color:var(--mt);margin:9px 0 0}
+.limpo #cap,.limpo #extra,.limpo #mais,.limpo #fases{display:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Animação 3D do exercício. Arraste para girar, use a pinça para aproximar."></canvas>
+<div id="aviso">Carregando…</div>
+<div class="top"><p id="eyebrow"></p><h1 id="title"></h1><div id="sub"></div><div id="legend"></div></div>
+<button id="back" aria-label="Voltar">←</button>
+<div id="painel">
+  <div id="fases"></div>
+  <div id="cap" aria-live="off"></div>
+  <div class="ctl">
+    <button id="play">❚❚</button><button id="slow" aria-label="Velocidade">1×</button>
+    <div class="vs" role="group" aria-label="Vista"><button data-v="tq">3/4</button><button data-v="fr">Frente</button><button data-v="lat">Lado</button><button data-v="pos">Trás</button></div>
+    <button id="esconde" aria-label="Recolher painel">▾</button>
+  </div>
+  <div id="extra">
+    <ul id="cues"></ul>
+    <div class="m">Contração<i><b id="meter"></b></i></div>
+    <button id="spine" aria-pressed="false">Linha da coluna</button>
+    <p class="ft">Esquema ilustrativo do movimento: não substitui a orientação de um profissional. Corpo: malha base MakeHuman (CC0).</p>
+  </div>
+  <div><button class="lk" id="mais" aria-expanded="false">Detalhes ▴</button></div>
+</div>
+<script type="module" src="./demo3d-v2.js?v=1"></script>
+</body>
+</html>
