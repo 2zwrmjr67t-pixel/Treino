@@ -2617,6 +2617,14 @@
           "c": 4,
           "f": 0,
           "src": "mxyjlk63eacnq0"
+        },
+        {
+          "n": "Iogurte Nestlé com raspa de limão (90 g)",
+          "k": 86,
+          "p": 3,
+          "c": 14,
+          "f": 2,
+          "src": "mxyleujd3l7o8k"
         }
       ]
     }
@@ -3434,6 +3442,11 @@
       "slot": "cafe",
       "k": 269,
       "obs": "Psyllium: dose pequena não quantificada, estimada em 5 g."
+    },
+    "mxyleujd3l7o8k": {
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "k": 86
     }
   },
   "totais": {
@@ -3594,10 +3607,10 @@
       "f": 40
     },
     "2026-12-22": {
-      "k": 269,
-      "p": 25,
-      "c": 40,
-      "f": 2
+      "k": 355,
+      "p": 28,
+      "c": 54,
+      "f": 4
     }
   }
 }

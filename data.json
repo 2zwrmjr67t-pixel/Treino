@@ -5145,6 +5145,22 @@
           "c": 12,
           "f": 7,
           "src": "mxyir2fzpj2jb5"
+        },
+        {
+          "n": "Doce de leite (1 colher de chá, ~7 g) [est.]",
+          "k": 29,
+          "p": 1,
+          "c": 4,
+          "f": 1,
+          "src": "mxylhb7cgjg2lo"
+        },
+        {
+          "n": "Bolo de milho (pedaço bem pequeno, ~25 g) [est.]",
+          "k": 88,
+          "p": 1,
+          "c": 14,
+          "f": 3,
+          "src": "mxylhb7cgjg2lo"
         }
       ]
     }
@@ -5814,10 +5830,10 @@
       "f": 73
     },
     "2026-12-22": {
-      "k": 1005,
-      "p": 73,
-      "c": 133,
-      "f": 17
+      "k": 1122,
+      "p": 75,
+      "c": 151,
+      "f": 21
     }
   },
   "avaliacoesProf": [
@@ -6825,6 +6841,12 @@
       "d": "2026-12-22",
       "slot": null,
       "k": 0
+    },
+    "mxylhb7cgjg2lo": {
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "k": 117,
+      "obs": "Quantidades estimadas a partir de 'colher de chá' e 'pedacinho bem pequeno'."
     }
   }
 }
