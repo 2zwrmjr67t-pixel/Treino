@@ -2570,6 +2570,34 @@
           "f": 1,
           "src": "mxxjihuxm2k742"
         }
+      ],
+      "lt": [
+        {
+          "n": "Café preto (1 xícara, ~50 ml) [est.]",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxyih3dpfnni9q"
+        },
+        {
+          "n": "Bolo de maçã integral (1 fatia pequena, ~50 g) [est.]",
+          "k": 157,
+          "p": 3,
+          "c": 25,
+          "f": 5,
+          "src": "mxyih3dpfnni9q"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Sushi de salmão (20 peças) [est.]",
+          "k": 369,
+          "p": 20,
+          "c": 52,
+          "f": 9,
+          "src": "mxyihvi1vzmk4a"
+        }
       ]
     }
   },
@@ -3362,6 +3390,16 @@
       "d": "2026-12-21",
       "slot": "almoco",
       "k": 474
+    },
+    "mxyih3dpfnni9q": {
+      "d": "2026-12-21",
+      "slot": "lt",
+      "k": 159
+    },
+    "mxyihvi1vzmk4a": {
+      "d": "2026-12-21",
+      "slot": "janta",
+      "k": 369
     }
   },
   "totais": {
@@ -3516,10 +3554,10 @@
       "f": 89
     },
     "2026-12-21": {
-      "k": 886,
-      "p": 66,
-      "c": 97,
-      "f": 26
+      "k": 1414,
+      "p": 89,
+      "c": 174,
+      "f": 40
     }
   }
 }
