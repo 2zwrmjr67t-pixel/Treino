@@ -5162,6 +5162,32 @@
           "f": 3,
           "src": "mxylhb7cgjg2lo"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Carne bovina (170 g)",
+          "k": 401,
+          "p": 44,
+          "c": 0,
+          "f": 25,
+          "src": "mxyuk106usw1bz"
+        },
+        {
+          "n": "Aipim cozido (330 g)",
+          "k": 413,
+          "p": 2,
+          "c": 99,
+          "f": 1,
+          "src": "mxyuk106usw1bz"
+        },
+        {
+          "n": "Ovo (100 g)",
+          "k": 146,
+          "p": 13,
+          "c": 1,
+          "f": 10,
+          "src": "mxyuk106usw1bz"
+        }
       ]
     }
   },
@@ -5830,10 +5856,10 @@
       "f": 73
     },
     "2026-12-22": {
-      "k": 1122,
-      "p": 75,
-      "c": 151,
-      "f": 21
+      "k": 2082,
+      "p": 134,
+      "c": 251,
+      "f": 57
     }
   },
   "avaliacoesProf": [
@@ -6847,6 +6873,12 @@
       "slot": "cafe",
       "k": 117,
       "obs": "Quantidades estimadas a partir de 'colher de chá' e 'pedacinho bem pequeno'."
+    },
+    "mxyuk106usw1bz": {
+      "d": "2026-12-22",
+      "slot": "almoco",
+      "k": 960,
+      "obs": "tipo de carne não especificado; estimada como bovina"
     }
   }
 }
