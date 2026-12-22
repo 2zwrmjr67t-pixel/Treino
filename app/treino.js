@@ -159,7 +159,7 @@
   window.renderRunBars=function(){
     MUSC.forEach(function(d,i){
       var b=el('runbtn_'+i),t=el('runtmr_'+i),f=el('finbtn_'+i);if(!b||b.dataset.env==='1')return;var r=runDe(i);
-      b.textContent=r?'Continuar treino':'▶ Iniciar treino de '+d.n.toLowerCase();b.classList.toggle('run',!!r);
+      b.textContent=r?'Continuar treino':'▶ Iniciar treino';b.classList.toggle('run',!!r);
       f.style.display=r?'':'none';
       t.textContent=!r?'':Date.now()-r.ult>3*3600000?'⚠ aberto desde '+new Date(r.ini).toLocaleString('pt-BR',{weekday:'short',hour:'2-digit',minute:'2-digit'}):Math.floor((Date.now()-r.ini)/60000)+' min';
       t.style.display=r?'':'none';t.parentNode.classList.toggle('av',!!r&&Date.now()-r.ult>3*3600000);

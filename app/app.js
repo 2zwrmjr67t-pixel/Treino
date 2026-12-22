@@ -4,15 +4,14 @@ var LS={getItem:function(k){return localStorage.getItem(C.lsPrefix+k)},setItem:f
 document.body.insertAdjacentHTML('afterbegin',`
 
 <div class="hdr">
-  <div class="hdr-eyebrow">Programa de treino</div>
   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
     <div style="min-width:0">
       <div class="hdr-title" id="hTitle">${C.titulo}</div>
       <div class="hdr-sub" id="hSub">Musculação · Nutrição · Cardio · Performance</div>
     </div>
-    <button id="syncBtn" onclick="syncNow()" aria-label="Sincronizar" style="flex:none;width:32px;height:32px;border-radius:9px;background:var(--s1);border:1px solid var(--br);color:var(--mt);font-size:15px;line-height:1;margin-top:1px">↻</button>
+    <button id="syncBtn" onclick="syncNow()" aria-label="Sincronizar" class="sync">↻</button>
   </div>
-  <div class="hdr-sub" id="syncStatus" style="margin-top:5px;font-size:10px"></div>
+  <div class="hdr-sub" id="syncStatus" style="margin-top:5px"></div>
 </div>
 
 <div class="scrollwrap">
@@ -112,9 +111,9 @@ document.body.insertAdjacentHTML('afterbegin',`
 
   <div id="measPanelPeso">
     <div class="stat">
-      <div class="s"><div class="v" id="wMed">—</div><div class="t">Média 7 dias kg</div><div class="dv" id="wMedN"></div></div>
-      <div class="s"><div class="v" id="wNow">—</div><div class="t">Último peso kg</div><div class="dv" id="wDelta"></div></div>
-      <div class="s"><div class="v" id="waNow">—</div><div class="t">Cintura cm</div><div class="dv" id="waDelta"></div></div>
+      <div class="s"><div class="v" id="wMed">—</div><div class="t">Média 7 dias</div><div class="dv" id="wMedN"></div></div>
+      <div class="s"><div class="v" id="wNow">—</div><div class="t">Último peso</div><div class="dv" id="wDelta"></div></div>
+      <div class="s"><div class="v" id="waNow">—</div><div class="t">Cintura</div><div class="dv" id="waDelta"></div></div>
     </div>
     <div class="card">
       <div class="lbl">Tendência de peso</div>
@@ -171,10 +170,10 @@ document.body.insertAdjacentHTML('afterbegin',`
 </div>
 
 <nav class="bn">
-  <button class="on" data-tab="dash" onclick="go('dash')"><span class="ic">◔</span>Dashboard</button>
-  <button data-tab="diet" onclick="go('diet')"><span class="ic">▤</span>Dieta</button>
-  <button data-tab="train" onclick="go('train')"><span class="ic">▦</span>Treino</button>
-  <button data-tab="meas" onclick="go('meas')"><span class="ic">↧</span>Medidas</button>
+  <button class="on" data-tab="dash" onclick="go('dash')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Dashboard</button>
+  <button data-tab="diet" onclick="go('diet')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 3v18M18 21v-7M18 14c-2 0-2.5-2-2.5-5S16.500 3 18 3z"/></svg>Dieta</button>
+  <button data-tab="train" onclick="go('train')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500v5M6.500 6.500v11M17.500 6.500v11M21 9.500v5M6.500 12h11"/></svg>Treino</button>
+  <button data-tab="meas" onclick="go('meas')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8.500" rx="1.500"/><path d="M6.500 8v3.500M10.500 8v5M14.500 8v3.500M18.500 8v5"/></svg>Medidas</button>
 </nav>
 
 `);
@@ -216,16 +215,19 @@ function dietDay(k){DB.diet=DB.diet||{};DB.diet[k]=DB.diet[k]||{};return DB.diet
 
 /* Fonte de verdade remota (data.json no repo). Roda antes do init.
    Se falhar (offline, deploy fora do ar), segue com o que já está no LS. */
+/* rede ruim não pode prender o app: desiste em 15 s */
+function pegar(u){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
+  return fetch(u,{cache:'no-store',signal:c.signal}).then(function(r){return r.ok?r.json():null}).finally(function(){clearTimeout(t)})}
 async function loadRemoteData(){
   try{
-    var res=await fetch('data.json',{cache:'no-store'});
-    if(!res.ok)return false;
-    var remote=await res.json();
+    var par=[pegar('data.json'),pegar('treinos.json').catch(function(){return null})];
+    var remote=await par[0],receb=await par[1];
+    if(!remote)return false;
     if(remote.diet)DB.diet=remote.diet;
     if(remote.dobras)DB.dobras=remote.dobras;
     if(remote.avaliacoesProf)DB.avaliacoesProf=remote.avaliacoesProf;
     if(remote.treinos)DB.treinos=remote.treinos;
-    try{var r2=await fetch('treinos.json',{cache:'no-store'});if(r2.ok)DB.recebidos=await r2.json()}catch(e){}
+    if(receb)DB.recebidos=receb;
     DB.processados=remote.processados||{};
     aplicarRecebidos();
     if(remote.planoRevisoes)DB.planoRevisoes=remote.planoRevisoes;
@@ -246,16 +248,25 @@ async function loadRemoteData(){
 }
 
 /* Botão Sincronizar — re-busca data.json e re-renderiza as abas com dados, sem reload */
+function redesenhar(){
+  renderDash();renderDiet();renderMeas();renderDobras();renderCardioChecks();
+  processarFila().then(renderEnvios);
+  if(document.getElementById('s-meas').classList.contains('on'))drawChart();
+}
+var foraDoAr=false;
+function semRede(){
+  foraDoAr=true;var st=document.getElementById('syncStatus');
+  st.textContent='Sem rede · mostrando o que está salvo neste celular';st.style.color='var(--ac)';
+}
+window.addEventListener('online',function(){if(foraDoAr)syncNow()});
 async function syncNow(){
   var btn=document.getElementById('syncBtn');var st=document.getElementById('syncStatus');
   btn.disabled=true;btn.style.opacity='.5';
   var ok=await loadRemoteData();
-  renderDash();renderDiet();renderMeas();renderDobras();renderCardioChecks();
-  processarFila().then(renderEnvios);
-  if(document.getElementById('s-meas').classList.contains('on'))drawChart();
+  redesenhar();
   var now=new Date();var hm=pad(now.getHours())+':'+pad(now.getMinutes());
-  if(ok){st.textContent='Sincronizado às '+hm;st.style.color='var(--mt)'}
-  else{st.textContent='Falha ao sincronizar (offline?) · '+hm;st.style.color='var(--rd)'}
+  if(ok){foraDoAr=false;st.textContent='Sincronizado às '+hm;st.style.color='var(--mt)'}
+  else semRede();
   btn.disabled=false;btn.style.opacity='1';
 }
 
@@ -269,6 +280,8 @@ var TM={p:['ep','◆ principal'],c:['ec2','⚠ coluna'],f:['ef','⚡ perf']};
 
 /* carga por exercício, marcações e modo treino: treino.js */
 
+/* aba curta: "Superiores A · Costas" → "Superiores A"; o nome inteiro está logo abaixo */
+function nomeAba(n){return n.split(' · ')[0].replace(/\s*\(.*\)/,'')}
 function buildMusc(){
   var tabs=document.getElementById('dtabs');var panels=document.getElementById('dpanels');
   MUSC.forEach(function(d,i){
@@ -276,7 +289,7 @@ function buildMusc(){
     tb.className='day-tab'+(i===0?' on':'');
     tb.style.borderBottomColor=i===0?d.c:'transparent';
     tb.style.color=i===0?'var(--tx)':'var(--mt)';
-    tb.innerHTML='<span class="dtd">'+d.l+'</span><span class="dtn">'+d.n+'</span>';
+    tb.innerHTML='<span class="dtd">'+d.l+'</span><span class="dtn">'+nomeAba(d.n)+'</span>';
     tb.addEventListener('click',function(){
       document.querySelectorAll('#dtabs .day-tab').forEach(function(t){t.classList.remove('on');t.style.borderBottomColor='transparent';t.style.color='var(--mt)'});
       document.querySelectorAll('#dpanels .panel').forEach(function(p){p.classList.remove('on')});
@@ -328,7 +341,7 @@ function buildCard(){
     tb.className='day-tab'+(i===0?' on':'');
     tb.style.borderBottomColor=i===0?d.c:'transparent';
     tb.style.color=i===0?'var(--tx)':'var(--mt)';
-    tb.innerHTML='<span class="dtd">'+d.l+'</span><span class="dtn">'+d.n+'</span>';
+    tb.innerHTML='<span class="dtd">'+d.l+'</span><span class="dtn">'+nomeAba(d.n)+'</span>';
     tb.addEventListener('click',function(){
       document.querySelectorAll('#ctabs .day-tab').forEach(function(t){t.classList.remove('on');t.style.borderBottomColor='transparent';t.style.color='var(--mt)'});
       document.querySelectorAll('#cpanels .panel').forEach(function(p){p.classList.remove('on')});
@@ -741,7 +754,7 @@ function renderDiet(){
     items.forEach(function(x,i){
       var mv=(x.p||x.c||x.f)?'<span class="mv2">'+x.p+'/'+x.c+'/'+x.f+'</span>':'';
       var fv=fk[favK(x.n)];
-      body+='<div class="mitem"><button class="est'+(fv?' on':'')+'" aria-label="'+(fv?'Tirar dos favoritos':'Fixar nos favoritos')+'" onclick="favItem(\''+s[0]+'\','+i+')">'+(fv?'★':'☆')+'</button><span class="nm">'+esc(x.n)+'</span>'+mv+'<span class="kv">'+x.k+' kcal</span><button class="del" onclick="delMeal(\''+s[0]+'\','+i+')">×</button></div>';
+      body+='<div class="mitem"><button class="fst'+(fv?' on':'')+'" aria-label="'+(fv?'Tirar dos favoritos':'Fixar nos favoritos')+'" onclick="favItem(\''+s[0]+'\','+i+')">'+(fv?'★':'☆')+'</button><span class="nm">'+esc(x.n)+'</span>'+mv+'<span class="kv">'+x.k+' kcal</span><button class="del" onclick="delMeal(\''+s[0]+'\','+i+')">×</button></div>';
     });
     g.innerHTML=body;groups.appendChild(g);
   });
@@ -1030,10 +1043,10 @@ function healthSorted(field){
 }
 function renderMeas(){
   var ws=healthSorted('peso');var was=healthSorted('cintura');
-  document.getElementById('wNow').textContent=ws.length?num1(ws[ws.length-1].v):'—';
-  document.getElementById('waNow').textContent=was.length?was[was.length-1].v.toFixed(0):'—';
+  document.getElementById('wNow').innerHTML=ws.length?num1(ws[ws.length-1].v)+'<small> kg</small>':'—';
+  document.getElementById('waNow').innerHTML=was.length?was[was.length-1].v.toFixed(0)+'<small> cm</small>':'—';
   var md=resumoPeso(new Date())||{};
-  document.getElementById('wMed').textContent=md.atual?num1(md.atual.v):'—';
+  document.getElementById('wMed').innerHTML=md.atual?num1(md.atual.v)+'<small> kg</small>':'—';
   document.getElementById('wMedN').className='dv flat';
   document.getElementById('wMedN').textContent=md.atual?nPes(md.atual.n):'sem pesagem';
   deltaEl('wDelta',ws,' kg');deltaEl('waDelta',was,' cm');
@@ -1072,8 +1085,8 @@ function renderCirc(){
 function deltaEl(id,arr,unit){
   var el=document.getElementById(id);if(arr.length<2){el.textContent='';return}
   var d=arr[arr.length-1].v-arr[0].v;
-  el.className='dv '+(Math.abs(d)<0.05?'flat':(d>0?'up':'down'));
-  el.textContent=sinalNum(d)+unit;
+  el.className='dv flat';  /* neutro: subir ou descer só é bom ou ruim conforme o plano */
+  el.textContent=sinalNum(d)+' desde '+arr[0].d.slice(5,7)+'/'+arr[0].d.slice(2,4);
 }
 function setMeasTab(t){
   document.getElementById('measTabPeso').classList.toggle('on',t==='peso');
@@ -1123,7 +1136,7 @@ function renderProf(){
     var f=function(n){return String(n).replace('.',',')};
     var det=[];if(x.peso!=null)det.push(f(x.peso)+' kg');if(x.mlg!=null)det.push('MLG '+f(x.mlg)+' kg');if(x.mg!=null)det.push('gordura '+f(x.mg)+' kg');
     return '<div class="h" style="flex-direction:column;align-items:flex-start;gap:2px'+(x.caseira?';opacity:.7':'')+'"><div style="display:flex;justify-content:space-between;width:100%"><span>'+dt+'</span><b>'+f(x.bf)+'%'+(x.caseira?'*':'')+'</b></div>'
-      +'<div style="font-size:10.5px;color:var(--mt)">'+(det.length?det.join(' · ')+' · ':'')+x.fonte+'</div></div>';
+      +'<div style="font-size:11px;color:var(--mt)">'+(det.length?det.join(' · ')+' · ':'')+x.fonte+'</div></div>';
   }).join('');
 }
 function renderDobras(){
@@ -1131,19 +1144,19 @@ function renderDobras(){
   var m=DB.dobras||[];
   if(!m.length){document.getElementById('dbNow').textContent='—';document.getElementById('dbDelta').textContent='';document.getElementById('dbBf').textContent='—';document.getElementById('dbBfDelta').textContent='';document.getElementById('dobrasCompare').innerHTML='';document.getElementById('dobrasHist').innerHTML='<div class="empty2">Nenhum teste registrado ainda.</div>';return}
   var last=m[m.length-1];
-  document.getElementById('dbNow').textContent=sumDobra(last).toFixed(1);
+  document.getElementById('dbNow').textContent=num1(sumDobra(last));
   var bfLast=pctBF(last);
   document.getElementById('dbBf').textContent=bfLast!=null?bfLast.toFixed(1).replace('.',',')+'%':'—';
   if(m.length>=2){
     var d=sumDobra(last)-sumDobra(m[0]);
     var dv=document.getElementById('dbDelta');
-    dv.className='dv '+(Math.abs(d)<0.5?'flat':(d>0?'up':'down'));
-    dv.textContent=(d>0?'+':'')+d.toFixed(1)+' mm desde o 1º registro';
+    dv.className='dv flat';
+    dv.textContent=sinalNum(d)+' mm desde o 1º registro';
     var bfFirst=pctBF(m[0]);var dbfEl=document.getElementById('dbBfDelta');
     if(bfLast!=null&&bfFirst!=null){
       var dbf=bfLast-bfFirst;
-      dbfEl.className='dv '+(Math.abs(dbf)<0.1?'flat':(dbf>0?'up':'down'));
-      dbfEl.textContent=(dbf>0?'+':'')+dbf.toFixed(1).replace('.',',')+'% desde o 1º registro';
+      dbfEl.className='dv flat';
+      dbfEl.textContent=sinalNum(dbf)+'% desde o 1º registro';
     } else dbfEl.textContent='';
   } else {document.getElementById('dbDelta').textContent='';document.getElementById('dbBfDelta').textContent=''}
 
@@ -1162,7 +1175,7 @@ function renderDobras(){
       else{
         var dd=cv-pv;
         var sign=dd>0?'+':'';var color=Math.abs(dd)<0.5?'var(--mt)':(dd>0?'var(--rd)':'var(--gn)');
-        line+=cv+'mm <span style="color:'+color+'">('+sign+dd.toFixed(1)+'mm)</span>';
+        line+=String(cv).replace('.',',')+' mm <span style="color:'+color+'">('+sinalNum(dd)+' mm)</span>';
       }
       rows+=line+'<br>';
     });
@@ -1178,8 +1191,8 @@ function renderDobras(){
     var detail=DOBRA_FIELDS.map(function(f,idx){return x[f[1]]!=null?(idx+1)+' '+x[f[1]]:null}).filter(Boolean).join(' · ');
     var row=document.createElement('div');row.className='h';row.style.flexDirection='column';row.style.alignItems='flex-start';row.style.gap='2px';
     row.innerHTML='<div style="display:flex;justify-content:space-between;width:100%"><span>'+dt+'</span><b>'+(bf!=null?bf.toFixed(1).replace('.',',')+'%':'—')+'</b></div>'
-      +'<div style="font-size:10.5px;color:var(--mt)">soma '+sumDobra(x).toFixed(1)+' mm'+(detail?' · '+detail:'')+'</div>'
-      +((x.nv||x.confiavel===false)?'<div style="font-size:10.5px;color:var(--rd)">não confiável'+(x.obs?' — '+x.obs:'')+'</div>':'');
+      +'<div style="font-size:11px;color:var(--mt)">soma '+num1(sumDobra(x))+' mm'+(detail?' · '+detail:'')+'</div>'
+      +((x.nv||x.confiavel===false)?'<div style="font-size:11px;color:var(--rd)">não confiável'+(x.obs?' — '+x.obs:'')+'</div>':'');
     h.appendChild(row);
   });
 }
@@ -1188,7 +1201,7 @@ function drawChart(){
   var dpr=window.devicePixelRatio||1;var W=cv.clientWidth,H=120;
   cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
   var ws=healthSorted('peso').map(function(e){return{t:dParse(e.d).getTime(),v:e.v,m:mediaPeso(e.d).v}});
-  if(ws.length<2){x.fillStyle='#6b6760';x.font='12px -apple-system';x.textAlign='center';x.fillText('Registre 2+ pesos para ver a tendência',W/2,H/2);return}
+  if(ws.length<2){x.fillStyle='#a39c91';x.font='12px -apple-system';x.textAlign='center';x.fillText('Registre 2+ pesos para ver a tendência',W/2,H/2);return}
   var pts=ws.map(function(e){return e.v}),t0=ws[0].t,t1=ws[ws.length-1].t;
   var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts);var pad=Math.max((mx-mn)*0.25,0.4);mn-=pad;mx+=pad;
   var px=8,py=12,pw=W-16,ph=H-34;
@@ -1199,7 +1212,7 @@ function drawChart(){
   dateTicks(t0,t1).forEach(function(k){
     var kx=X(k.t),w=x.measureText(k.l).width/2;
     x.strokeStyle='rgba(255,255,255,.07)';x.beginPath();x.moveTo(kx,py);x.lineTo(kx,py+ph+4);x.stroke();
-    x.fillStyle='#8a847a';x.textAlign='center';x.fillText(k.l,Math.min(W-w-1,Math.max(w+1,kx)),H-6);
+    x.fillStyle='#a39c91';x.textAlign='center';x.fillText(k.l,Math.min(W-w-1,Math.max(w+1,kx)),H-6);
   });
   x.strokeStyle='rgba(255,255,255,.14)';x.beginPath();x.moveTo(px,py+ph);x.lineTo(px+pw,py+ph);x.stroke();
   var grad=x.createLinearGradient(0,py,0,py+ph);grad.addColorStop(0,'rgba(201,160,90,.3)');grad.addColorStop(1,'rgba(201,160,90,0)');
@@ -1232,7 +1245,8 @@ function close3D(){var o=document.getElementById('d3ov');if(o){o.style.display='
    INIT
 ============================================================ */
 async function initApp(){
-  await loadRemoteData();
+  /* com sinal fraco, abre em até 2,5 s com o que está salvo e atualiza quando os dados chegarem */
+  var carga=loadRemoteData(),ok=await Promise.race([carga,new Promise(function(f){setTimeout(function(){f('lento')},2500)})]);
   buildMusc();
   buildCard();
   renderRunBars();
@@ -1244,6 +1258,19 @@ async function initApp(){
   renderDobras();
   renderDash();
   processarFila().then(renderEnvios);
+  if(ok==='lento')carga.then(function(x){if(x)redesenhar();else semRede()});
+  else if(!ok)semRede();
+  guardarApp();
+}
+/* guarda o app e as demos 3D no celular para abrir sem rede (sw.js) */
+function guardarApp(){
+  if(!('serviceWorker' in navigator))return;
+  navigator.serviceWorker.register(C.raiz+'sw.js',{updateViaCache:'none'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){
+    var l=[location.href.split(/[?#]/)[0]],abs=function(u){return new URL(u,location.href).href};
+    document.querySelectorAll('script[src],link[href]').forEach(function(e){l.push(e.src||e.href)});
+    ['demo3d-v2.html','demo3d-v2.js?v=2','corpo-v2.glb?v=1'].forEach(function(u){l.push(abs(C.raiz+u))});
+    setTimeout(function(){r.active.postMessage({t:'guardar',urls:l})},4000);  /* depois que a tela já está pronta */
+  }).catch(function(){});
 }
 /* espera fix.js e treino.js; se a página em cache ainda não cita treino.js, busca aqui */
 window.addEventListener('load',function(){
