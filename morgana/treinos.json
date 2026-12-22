@@ -1428,10 +1428,28 @@
       "texto": "Almoço 80g arroz 100g de carne, 40g de pepino japonês com chia\nUma fatia pequena (10g) de pão de milho com doce de leite",
       "recebido": "2026-12-21T17:19",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxyih3dpfnni9q",
+      "d": "2026-12-22",
+      "ts": "2026-12-22T06:38",
+      "texto": "Café da tarde de ontem: café preto e uma fatia pequena de bole integral de bolo de maçã",
+      "recebido": "2026-12-22T09:38",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxyihvi1vzmk4a",
+      "d": "2026-12-22",
+      "ts": "2026-12-22T06:39",
+      "texto": "Janta de ontem, sushi certa de 20 peças com salmão",
+      "recebido": "2026-12-22T09:39",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797873586
+  "ultimoRelay": 1797932344
 }
