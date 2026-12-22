@@ -5191,19 +5191,19 @@
       ],
       "lt": [
         {
-          "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
-          "k": 361,
-          "p": 9,
-          "c": 67,
-          "f": 5,
+          "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, whey ½ scoop)",
+          "k": 421,
+          "p": 21,
+          "c": 69,
+          "f": 6,
           "src": "mxz7ik6f3n62vc"
         },
         {
-          "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, sem whey)",
-          "k": 361,
-          "p": 9,
-          "c": 67,
-          "f": 5,
+          "n": "Shake (água de coco 200 g, banana, aveia 2 scoops, whey ½ scoop)",
+          "k": 421,
+          "p": 21,
+          "c": 69,
+          "f": 6,
           "src": "mxz7ikyf9jnxpd"
         },
         {
@@ -5213,6 +5213,24 @@
           "c": 54,
           "f": 15,
           "src": "mxz7hjmf3m4d9i"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Carne moída (200 g) [est.]",
+          "k": 478,
+          "p": 52,
+          "c": 0,
+          "f": 30,
+          "src": "corr-2026-12-22-janta"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "corr-2026-12-22-janta"
         }
       ]
     }
@@ -5882,10 +5900,10 @@
       "f": 73
     },
     "2026-12-22": {
-      "k": 3187,
-      "p": 160,
-      "c": 439,
-      "f": 82
+      "k": 4067,
+      "p": 243,
+      "c": 505,
+      "f": 114
     }
   },
   "avaliacoesProf": [
