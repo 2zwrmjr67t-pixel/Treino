@@ -2667,6 +2667,32 @@
           "c": 29,
           "f": 15,
           "src": "mxyvfo4w5enthd"
+        },
+        {
+          "n": "Café preto (1 xícara, ~50 ml) [est.]",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mxz5pzhgaqtte6"
+        },
+        {
+          "n": "Panetone de doce de leite Havanna (1 fatia, ~65 g) [est.]",
+          "k": 263,
+          "p": 5,
+          "c": 36,
+          "f": 11,
+          "src": "mxz5pzhgaqtte6"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Maçã verde (1 un. média, ~150 g) [est.]",
+          "k": 78,
+          "p": 0,
+          "c": 21,
+          "f": 0,
+          "src": "mxz5qccnsqnrx4"
         }
       ]
     }
@@ -3501,6 +3527,16 @@
       "slot": "almoco",
       "k": 325,
       "obs": "Tipo do chocolate Lindt não informado; estimado como ao leite. Rodela de salamito estimada em ~8 g."
+    },
+    "mxz5pzhgaqtte6": {
+      "d": "2026-12-22",
+      "slot": "almoco",
+      "k": 265
+    },
+    "mxz5qccnsqnrx4": {
+      "d": "2026-12-22",
+      "slot": "lt",
+      "k": 78
     }
   },
   "totais": {
@@ -3661,10 +3697,10 @@
       "f": 40
     },
     "2026-12-22": {
-      "k": 1112,
-      "p": 68,
-      "c": 123,
-      "f": 40
+      "k": 1455,
+      "p": 73,
+      "c": 180,
+      "f": 51
     }
   }
 }
