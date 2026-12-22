@@ -1483,10 +1483,19 @@
       ],
       "recebido": "2026-12-22T10:08",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxyjlk63eacnq0",
+      "d": "2026-12-22",
+      "ts": "2026-12-22T07:09",
+      "texto": "Café da manhã hoje: 200 ml de água de coco, 1 dose de whey, uma dose pequena de psyllium e uma banana",
+      "recebido": "2026-12-22T10:10",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797934086
+  "ultimoRelay": 1797934215
 }
