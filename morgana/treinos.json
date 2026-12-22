@@ -1446,10 +1446,47 @@
       "texto": "Janta de ontem, sushi certa de 20 peças com salmão",
       "recebido": "2026-12-22T09:39",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxyjj6s8iqn6ah",
+      "d": "2026-12-22",
+      "dia": "Superiores A · Costas",
+      "ini": "06:39",
+      "dur": 29.0,
+      "ex": [
+        [
+          "Puxada frontal pegada aberta",
+          20.0,
+          1
+        ],
+        [
+          "Remada baixa no cabo, pegada neutra",
+          35.0,
+          1
+        ],
+        [
+          "Desenvolvimento com halteres sentada",
+          20.0,
+          1
+        ],
+        [
+          "Elevação lateral no cabo",
+          2.5,
+          1
+        ],
+        [
+          "Face pull com corda",
+          12.5,
+          1
+        ]
+      ],
+      "recebido": "2026-12-22T10:08",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797932344
+  "ultimoRelay": 1797934086
 }
