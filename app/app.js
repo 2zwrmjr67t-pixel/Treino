@@ -318,12 +318,12 @@ function buildMusc(){
     pnl.innerHTML='<span class="bdg" style="background:'+d.c+'22;color:'+d.c+'">'+d.n+'</span>'
       +'<div class="ptl">'+d.n+'</div><div class="pfoc">'+d.foc+'</div>'+tl+runb+ex
       +'<div class="ibox"><b>Nota:</b> '+d.info+'</div>'
-      +'<div class="ftr"><div class="ftrtl">Diretrizes</div>'
+      +(C.id==='morgana'?'':'<div class="ftr"><div class="ftrtl">Diretrizes</div>' /* diretrizes do João; não valem para a Morgana */
       +'Aquecimento: 3–4 min + 1 série leve (50%) no composto principal.<br>'
       +'Progressão: sobe a carga ao completar todas as reps com técnica limpa por 2 sessões seguidas. Mantenha 1–2 reps na reserva enquanto o quadro estiver em avaliação.<br>'
       +'Cervical: pescoço neutro e sem pressão acima da cabeça enquanto a cervical estiver ativa.<br>'
       +'Lombar: posição neutra sempre; sem flexão lombar carregada até esclarecer o D11-D12.<br>'
-      +'Todos os movimentos são bilaterais ou em máquina, com tronco apoiado.</div>';
+      +'Todos os movimentos são bilaterais ou em máquina, com tronco apoiado.</div>');
     panels.appendChild(pnl);
   });
 }
