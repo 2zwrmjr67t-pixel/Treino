@@ -1975,10 +1975,52 @@
       "texto": "Almoço foram 170 de carne 330 de aipim cozido e 100 g de ovo",
       "recebido": "2026-12-22T15:16",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "mxyv3hvsivamag",
+      "d": "2026-12-22",
+      "dia": "Peito",
+      "ini": "12:31",
+      "dur": 0.0,
+      "ex": [
+        [
+          "Supino inclinado articulado (anilhas)",
+          40.0,
+          0
+        ],
+        [
+          "Supino reto articulado deitado (anilhas)",
+          40.0,
+          0
+        ],
+        [
+          "Crossover cabo alto",
+          15.0,
+          0
+        ],
+        [
+          "Tríceps corda no cabo",
+          25.0,
+          0
+        ],
+        [
+          "Pulldown de braços estendidos com corda",
+          40.0,
+          0
+        ],
+        [
+          "Tríceps pushdown barra V",
+          null,
+          0
+        ]
+      ],
+      "recebido": "2026-12-22T15:31",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797952601
+  "ultimoRelay": 1797953508
 }
