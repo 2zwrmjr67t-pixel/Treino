@@ -1510,10 +1510,19 @@
       "texto": "Almoço hoje: 130g de aipim, 60g ovo, 90g de carne bife",
       "recebido": "2026-12-22T15:35",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxyvfo4w5enthd",
+      "d": "2026-12-22",
+      "ts": "2026-12-22T12:41",
+      "texto": "Almoço hoje: duas rodelas de salamito e dois bombons cada com 25g da lindt",
+      "recebido": "2026-12-22T15:41",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797953735
+  "ultimoRelay": 1797954076
 }
