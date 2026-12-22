@@ -262,22 +262,7 @@ var TARGET=C.TARGET;
 var MUSC=C.MUSC;
 var TM={p:['ep','◆ principal'],c:['ec2','⚠ coluna'],f:['ef','⚡ perf']};
 
-function getKey(dayIdx,exIdx){return'pg_d'+dayIdx+'_e'+exIdx}
-function salvarCarga(dayIdx,exIdx){
-  var inp=document.getElementById('inp_'+dayIdx+'_'+exIdx);
-  var lbl=document.getElementById('lbl_'+dayIdx+'_'+exIdx);
-  var val=parseFloat(inp.value);
-  if(!val||val<=0)return;
-  LS.setItem(getKey(dayIdx,exIdx),val);
-  lbl.innerHTML='Atual: <b>'+val+' kg</b>';
-  inp.value='';inp.placeholder='kg';
-}
-function toggleCheck(dayIdx,exIdx){
-  var btn=document.getElementById('chk_'+dayIdx+'_'+exIdx);
-  var card=document.getElementById('card_'+dayIdx+'_'+exIdx);
-  var on=btn.classList.toggle('on');
-  if(on){card.classList.add('done')}else{card.classList.remove('done')}
-}
+/* carga por exercício, marcações e modo treino: treino.js */
 
 function buildMusc(){
   var tabs=document.getElementById('dtabs');var panels=document.getElementById('dpanels');
@@ -299,8 +284,6 @@ function buildMusc(){
     var ex='';
     d.ex.forEach(function(e,ei){
       var tgs='';if(e.tg.length){tgs='<div class="etgs">';e.tg.forEach(function(t){var m=TM[t];tgs+='<span class="etg '+m[0]+'">'+m[1]+'</span>'});tgs+='</div>'}
-      var saved=LS.getItem(getKey(i,ei));
-      var lblHtml=saved?'Atual: <b>'+saved+' kg</b>':'<span style="font-style:italic;color:var(--mt)">Sem registro</span>';
       ex+='<div class="ec" id="card_'+i+'_'+ei+'"><div class="ea" style="background:'+d.c+'"></div>'
         +'<div class="ec-top"><div class="ec-body">'
         +'<div class="en">Exercício '+(ei+1)+' / '+d.ex.length+'</div>'
@@ -308,10 +291,10 @@ function buildMusc(){
         +'<div class="ests"><div class="est"><span class="esl">Séries</span><span class="esv">'+e.s+'</span></div>'
         +'<div class="est"><span class="esl">Reps</span><span class="esv sm">'+e.r+'</span></div>'
         +'<div class="est"><span class="esl">Descanso</span><span class="esv">'+e.d+'</span></div></div>'
-        +'<div class="enote">'+e.nt+'</div>'+(e.dm?'<button class="demo-btn" onclick="open3D(\''+e.dm+'\')">◆ Ver execução em 3D</button>':'')+'</div>'
+        +'<div class="enote">'+e.nt+'</div>'+'<button class="demo-btn" onclick="Modo.abrir('+i+','+ei+')">Registrar séries</button> '+(e.dm?'<button class="demo-btn" onclick="open3D(\''+e.dm+'\')">◆ Ver execução em 3D</button>':'')+'</div>'
         +'<button class="chk-btn" id="chk_'+i+'_'+ei+'" onclick="toggleCheck('+i+','+ei+')" aria-label="Concluído"><svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg></button></div>'
-        +'<div class="reg"><div class="reg-last" id="lbl_'+i+'_'+ei+'">'+lblHtml+'</div>'
-        +'<div class="reg-right"><input class="reg-inp" type="number" id="inp_'+i+'_'+ei+'" placeholder="kg" min="0" max="300" step="1" inputmode="decimal"/>'
+        +'<div class="reg"><div class="reg-last" id="lbl_'+i+'_'+ei+'"></div>'
+        +'<div class="reg-right"><input class="reg-inp" type="text" id="inp_'+i+'_'+ei+'" placeholder="kg" inputmode="decimal"/>'
         +'<span class="reg-unit">kg</span><button class="reg-btn" onclick="salvarCarga('+i+','+ei+')">Salvar</button></div></div></div>';
     });
     var runb='<div class="sendbar"><button class="gobtn" id="runbtn_'+i+'" onclick="iniciarOuConcluir('+i+')"></button><span class="tmr" id="runtmr_'+i+'"></span></div><div class="sendst"></div>';
@@ -494,30 +477,6 @@ function recebidosIds(){var m={};((DB.recebidos||{}).registros||[]).forEach(func
 function stTxt(st){if(st&&st.k!=null)return 'calculado · '+Math.round(st.k).toLocaleString('pt-BR')+' kcal';return st==='gravado'?'✓ gravado':st==='enviado'?'enviado · aguardando GitHub':'sem conexão · vai reenviar'}
 /* --- Treino --- */
 var TREINO_RUN=null;try{TREINO_RUN=JSON.parse(LS.getItem('pgRun')||'null')}catch(e){}
-function iniciarOuConcluir(i){
-  var b=document.getElementById('runbtn_'+i);
-  if(!TREINO_RUN||TREINO_RUN.i!==i){
-    TREINO_RUN={i:i,ini:Date.now()};LS.setItem('pgRun',JSON.stringify(TREINO_RUN));renderRunBars();return;
-  }
-  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para confirmar';setTimeout(function(){b.dataset.c='';renderRunBars()},3500);return}
-  var d=MUSC[i],ex=d.ex.map(function(e,ei){
-    var c=LS.getItem(getKey(i,ei)),on=document.getElementById('chk_'+i+'_'+ei).classList.contains('on');
-    return[e.n.slice(0,40),c?parseFloat(c):null,on?1:0]});
-  var ini=new Date(TREINO_RUN.ini),dur=Math.round((Date.now()-TREINO_RUN.ini)/60000);
-  var p={v:1,t:'treino',id:uid(),d:keyOf(new Date()),dia:d.n,ini:pad(ini.getHours())+':'+pad(ini.getMinutes()),dur:dur,ex:ex};
-  TREINO_RUN=null;LS.removeItem('pgRun');
-  d.ex.forEach(function(e,ei){var c=document.getElementById('chk_'+i+'_'+ei);c.classList.remove('on');document.getElementById('card_'+i+'_'+ei).classList.remove('done')});
-  enviar(p).then(function(){renderRunBars();renderDash()});
-}
-function renderRunBars(){
-  MUSC.forEach(function(d,i){
-    var b=document.getElementById('runbtn_'+i),t=document.getElementById('runtmr_'+i);if(!b)return;
-    var run=TREINO_RUN&&TREINO_RUN.i===i;b.dataset.c='';
-    b.textContent=run?'Concluir e enviar treino':'▶ Iniciar treino de '+d.n.toLowerCase();
-    b.classList.toggle('run',!!run);
-    t.textContent=run?Math.floor((Date.now()-TREINO_RUN.ini)/60000)+' min':'';
-  });
-}
 setInterval(function(){if(TREINO_RUN)renderRunBars()},30000);
 /* --- Cardio --- */
 function concluirCardio(i){
@@ -602,21 +561,6 @@ function renderEnvios(){
       b.onclick=function(){b.disabled=true;b.textContent='tentando…';processarFila(true).then(renderEnvios,renderEnvios)};
       e.appendChild(document.createTextNode(' '));e.appendChild(b)}
   });
-}
-/* registros recebidos -> treinos do Dashboard e cargas */
-function aplicarRecebidos(){
-  DB.treinos=DB.treinos||{};
-  ((DB.recebidos||{}).registros||[]).forEach(function(r){
-    if(r.ignorar)return;
-    var t=DB.treinos[r.d]=DB.treinos[r.d]||{};
-    if(r.t==='treino'){t.musc=t.musc||r.dia;
-      var di=-1;MUSC.forEach(function(m,ix){if(m.n===r.dia)di=ix});
-      if(di>=0)(r.ex||[]).forEach(function(e,ei){if(e[1]!=null&&MUSC[di].ex[ei]&&MUSC[di].ex[ei].n.slice(0,40)===e[0])LS.setItem(getKey(di,ei),e[1])});}
-    if(r.t==='cardio')t.cardio=t.cardio||r.sess;
-  });
-  mesclarRefeicoes();
-  renderHrrHist();
-  cardioBadge();
 }
 /* Refeições lançadas no app: aparecem na Dieta mesmo antes do fechamento da noite.
    Remoções ainda não consolidadas tiram só o item apontado (ref + dia + refeição + nome);
@@ -1170,4 +1114,8 @@ async function initApp(){
   renderDash();
   processarFila().then(renderEnvios);
 }
-initApp();
+/* espera fix.js e treino.js; se a página em cache ainda não cita treino.js, busca aqui */
+window.addEventListener('load',function(){
+  if(window.Modo)return initApp();
+  var x=document.createElement('script');x.src=C.raiz+'app/treino.js?v=1';x.onload=initApp;document.body.appendChild(x);
+});

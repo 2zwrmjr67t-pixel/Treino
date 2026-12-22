@@ -18,6 +18,7 @@ SLOTS = ("cafe", "lm", "almoco", "lt", "janta", "ceia")
 SOBREPOSICAO = 600  # s: a listagem do KV pode atrasar; relê os últimos 10 min (id deduplica)
 OUT = os.environ.get("OUT_FILE", "treinos.json")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+EXID = re.compile(r"^[a-z0-9_-]{1,24}$")
 TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
 
 
@@ -46,9 +47,17 @@ def clean(p):
         ex = []
         for e in (p.get("ex") or [])[:15]:
             if isinstance(e, list) and len(e) >= 3:
-                ex.append([clip(e[0], 40), num(e[1], 0, 500), 1 if e[2] else 0])
+                item = [clip(e[0], 40), num(e[1], 0, 500), 1 if e[2] else 0]
+                # app novo: [nome, kg, feito, id, [[kg, reps], …]]; o formato antigo (3 campos) continua válido
+                if len(e) >= 4 and isinstance(e[3], str) and EXID.match(e[3]):
+                    item.append(e[3])
+                    series = [[num(q[0], 0, 500), num(q[1], 0, 200)] for q in (e[4] if len(e) >= 5 and isinstance(e[4], list) else [])[:10]
+                              if isinstance(q, list) and len(q) >= 2]
+                    if series:
+                        item.append([[k, int(r) if r is not None else None] for k, r in series])
+                ex.append(item)
         return {"t": "treino", "id": cid, "d": p["d"], "dia": clip(p.get("dia"), 30),
-                "ini": clip(p.get("ini"), 5), "dur": num(p.get("dur"), 0, 300), "ex": ex}
+                "ini": clip(p.get("ini"), 5), "dur": num(p.get("dur"), 1, 240), "ex": ex}  # fora de 1–240 min = sem duração
     if t == "cardio":
         if not DATE.match(str(p.get("d", ""))):
             return None
