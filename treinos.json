@@ -1871,10 +1871,49 @@
       "texto": "Almoço foram 200 g de carne gado, 220g de arroz e 60g de purê de mandioquinha",
       "recebido": "2026-12-21T23:50",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxyiqyfl36xztn",
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-22T09:46",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxyir1kern8a3t",
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-22T09:46",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxyir2fzpj2jb5",
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-22T09:46",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797897040
+  "ultimoRelay": 1797932773
 }

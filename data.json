@@ -5119,6 +5119,34 @@
           "src": "mxxxh700vi8axc"
         }
       ]
+    },
+    "2026-12-22": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "mxyiqyfl36xztn"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxyir1kern8a3t"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxyir2fzpj2jb5"
+        }
+      ]
     }
   },
   "dobras": [
@@ -5784,6 +5812,12 @@
       "p": 195,
       "c": 415,
       "f": 73
+    },
+    "2026-12-22": {
+      "k": 1005,
+      "p": 73,
+      "c": 133,
+      "f": 17
     }
   },
   "avaliacoesProf": [
@@ -6768,6 +6802,21 @@
       "slot": "almoco",
       "k": 835,
       "obs": "Almoço retroativo do dia 21/12 (ditado às 20:50). Carne com corte/preparo não informado: estimada como bovina cozida/assada. Purê estimado com manteiga/leite."
+    },
+    "mxyiqyfl36xztn": {
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "k": 364
+    },
+    "mxyir1kern8a3t": {
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mxyir2fzpj2jb5": {
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "k": 160
     }
   }
 }
