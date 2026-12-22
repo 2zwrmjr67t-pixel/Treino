@@ -2599,6 +2599,26 @@
           "src": "mxyihvi1vzmk4a"
         }
       ]
+    },
+    "2026-12-22": {
+      "cafe": [
+        {
+          "n": "Shake: água de coco (200 ml) + whey (1 scoop) + banana (1 un.)",
+          "k": 254,
+          "p": 25,
+          "c": 36,
+          "f": 2,
+          "src": "mxyjlk63eacnq0"
+        },
+        {
+          "n": "Psyllium (1 dose pequena, ~5 g) [est.]",
+          "k": 15,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "mxyjlk63eacnq0"
+        }
+      ]
     }
   },
   "health": {
@@ -3408,6 +3428,12 @@
       "d": "2026-12-22",
       "slot": null,
       "k": 0
+    },
+    "mxyjlk63eacnq0": {
+      "d": "2026-12-22",
+      "slot": "cafe",
+      "k": 269,
+      "obs": "Psyllium: dose pequena não quantificada, estimada em 5 g."
     }
   },
   "totais": {
@@ -3566,6 +3592,12 @@
       "p": 89,
       "c": 174,
       "f": 40
+    },
+    "2026-12-22": {
+      "k": 269,
+      "p": 25,
+      "c": 40,
+      "f": 2
     }
   }
 }
