@@ -22,14 +22,16 @@
   };
   /* medidas ainda não gravadas no GitHub continuam aparecendo depois de sincronizar */
   var _renderMeas=window.renderMeas;
-  window.renderMeas=function(){
+  function pendentes(){
     var ok=recebidosIds();DB.health=DB.health||{};
     fila().forEach(function(x){
       if(x.p.t!=='medida'||ok[x.p.id])return;
       var h=DB.health[x.p.d]=DB.health[x.p.d]||{};
       if(x.p.peso!=null)h.peso=x.p.peso;if(x.p.cintura!=null)h.cintura=x.p.cintura;
     });
-    _renderMeas();
-  };
+  }
+  window.renderMeas=function(){pendentes();_renderMeas()};
+  var _renderDash=window.renderDash;
+  window.renderDash=function(){pendentes();_renderDash()};
 
 })();
