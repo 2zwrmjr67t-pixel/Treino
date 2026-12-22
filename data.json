@@ -5074,6 +5074,50 @@
           "f": 5,
           "src": "mxxxgn9838xozw"
         }
+      ],
+      "janta": [
+        {
+          "n": "Sorvete (3 colheradas, ~60 g) [est.]",
+          "k": 130,
+          "p": 2,
+          "c": 15,
+          "f": 7,
+          "src": "mxxxe0gyun0jp5"
+        },
+        {
+          "n": "Sushi combinado (metade, 16 peças de 32) [est.]",
+          "k": 360,
+          "p": 18,
+          "c": 56,
+          "f": 7,
+          "src": "mxxxe0gyun0jp5"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Carne bovina (200 g)",
+          "k": 470,
+          "p": 52,
+          "c": 0,
+          "f": 28,
+          "src": "mxxxh700vi8axc"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "mxxxh700vi8axc"
+        },
+        {
+          "n": "Purê de mandioquinha (60 g)",
+          "k": 83,
+          "p": 1,
+          "c": 13,
+          "f": 3,
+          "src": "mxxxh700vi8axc"
+        }
       ]
     }
   },
@@ -5736,10 +5780,10 @@
       "f": 141
     },
     "2026-12-21": {
-      "k": 1847,
-      "p": 115,
-      "c": 269,
-      "f": 28
+      "k": 3172,
+      "p": 195,
+      "c": 415,
+      "f": 73
     }
   },
   "avaliacoesProf": [
@@ -6712,6 +6756,18 @@
       "d": "2026-12-21",
       "slot": "cafe",
       "k": 0
+    },
+    "mxxxe0gyun0jp5": {
+      "d": "2026-12-21",
+      "slot": "janta",
+      "k": 490,
+      "obs": "Sorvete: '2 a 4 colheradas' — estimado 3. Sushi: combinado de 32 peças dividido ao meio, considerada a metade (16 peças). Trecho 'a mais salmão era mais limpo' ambíguo; não alterou a estimativa. Slot pelo horário do ditado (janta)."
+    },
+    "mxxxh700vi8axc": {
+      "d": "2026-12-21",
+      "slot": "almoco",
+      "k": 835,
+      "obs": "Almoço retroativo do dia 21/12 (ditado às 20:50). Carne com corte/preparo não informado: estimada como bovina cozida/assada. Purê estimado com manteiga/leite."
     }
   }
 }
