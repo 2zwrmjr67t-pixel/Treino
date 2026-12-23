@@ -1546,10 +1546,28 @@
       "texto": "Janta hoje; 140g de polenta e 120 g de carne moída patinho",
       "recebido": "2026-12-23T01:38",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my0e7w8416fbsl",
+      "d": "2026-12-23",
+      "ts": "2026-12-23T14:14",
+      "texto": "Café da manhã: uma fatia de pão, uma fatia de queijo e uma fatia de presunto e um café preto",
+      "recebido": "2026-12-23T17:14",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my0e8tm9ktw13t",
+      "d": "2026-12-23",
+      "ts": "2026-12-23T14:15",
+      "texto": "Almoço: 100g de arroz, 120 de patinho/ carne moída e 90g de sorbet de maracujá",
+      "recebido": "2026-12-23T17:15",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797989903
+  "ultimoRelay": 1798046135
 }
