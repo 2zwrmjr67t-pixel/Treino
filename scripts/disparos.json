@@ -29,8 +29,8 @@
    "tentativas": 6
   },
   "2026-12-23": {
-   "ok": 1,
-   "tentativas": 1
+   "ok": 2,
+   "tentativas": 2
   }
  },
  "ids": {
@@ -304,6 +304,10 @@
   },
   "mxzgrk3ncg3qhr": {
    "em": "2026-12-23T08:31",
+   "n": 1
+  },
+  "mxzyee0vh1rus6": {
+   "em": "2026-12-23T10:06",
    "n": 1
   }
  }
