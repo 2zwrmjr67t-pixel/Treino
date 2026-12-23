@@ -5252,6 +5252,24 @@
           "f": 7,
           "src": "mxzyejcnscsd6v"
         }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "my0q84uamwzen2"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "my0q8coz4imamo"
+        }
       ]
     }
   },
@@ -5926,10 +5944,10 @@
       "f": 115
     },
     "2026-12-23": {
-      "k": 641,
-      "p": 44,
-      "c": 81,
-      "f": 13
+      "k": 1603,
+      "p": 110,
+      "c": 219,
+      "f": 25
     }
   },
   "avaliacoesProf": [
@@ -7011,6 +7029,36 @@
       "slot": "janta",
       "k": 161,
       "obs": "Macros da polenta estimados (cozida, sem manteiga/queijo informados)"
+    },
+    "my0q7wdvvniluw": {
+      "d": "2026-12-23",
+      "slot": "janta",
+      "k": 481
+    },
+    "my0q7xgh3swgsu": {
+      "d": "2026-12-23",
+      "slot": "janta",
+      "k": 481
+    },
+    "my0q7zj806i83i": {
+      "d": "2026-12-23",
+      "slot": "janta",
+      "k": 0
+    },
+    "my0q7zvog9xr3d": {
+      "d": "2026-12-23",
+      "slot": "janta",
+      "k": 0
+    },
+    "my0q84uamwzen2": {
+      "d": "2026-12-23",
+      "slot": "lt",
+      "k": 481
+    },
+    "my0q8coz4imamo": {
+      "d": "2026-12-23",
+      "slot": "lt",
+      "k": 481
     }
   }
 }

@@ -2143,10 +2143,91 @@
       "f": 7,
       "recebido": "2026-12-23T09:52",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my0q7wdvvniluw",
+      "d": "2026-12-23",
+      "slot": "janta",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-23T22:50",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my0q7xgh3swgsu",
+      "d": "2026-12-23",
+      "slot": "janta",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-23T22:50",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "my0q7zj806i83i",
+      "ref": "my0q7wdvvniluw",
+      "d": "2026-12-23",
+      "slot": "janta",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "recebido": "2026-12-23T22:50",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "my0q7zvog9xr3d",
+      "ref": "my0q7xgh3swgsu",
+      "d": "2026-12-23",
+      "slot": "janta",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "recebido": "2026-12-23T22:50",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my0q84uamwzen2",
+      "d": "2026-12-23",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-23T22:51",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my0q8coz4imamo",
+      "d": "2026-12-23",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-23T22:51",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my0q98eb1x8gdx",
+      "d": "2026-12-23",
+      "ts": "2026-12-23T19:51",
+      "texto": "Almoço foram 220 g de carne moída com 220 g de arroz a janta meu caro vai ser um assado vou ter que estimar em torno de umas 300 g de carne assada entre uma costela magra e um contra filé além de um pão dos greco",
+      "recebido": "2026-12-23T22:51",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798019529
+  "ultimoRelay": 1798066310
 }
