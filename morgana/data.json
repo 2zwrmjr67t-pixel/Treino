@@ -2713,6 +2713,68 @@
           "src": "mxzgrk3ncg3qhr"
         }
       ]
+    },
+    "2026-12-23": {
+      "cafe": [
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 13,
+          "f": 1,
+          "src": "my0e7w8416fbsl"
+        },
+        {
+          "n": "Queijo (1 fatia, ~20 g) [est.]",
+          "k": 65,
+          "p": 5,
+          "c": 0,
+          "f": 5,
+          "src": "my0e7w8416fbsl"
+        },
+        {
+          "n": "Presunto (1 fatia, ~10 g) [est.]",
+          "k": 20,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "my0e7w8416fbsl"
+        },
+        {
+          "n": "Café preto (1 xícara) [est.]",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "my0e7w8416fbsl"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "my0e8tm9ktw13t"
+        },
+        {
+          "n": "Patinho / carne moída (120 g) [est.]",
+          "k": 200,
+          "p": 36,
+          "c": 0,
+          "f": 6,
+          "src": "my0e8tm9ktw13t"
+        },
+        {
+          "n": "Sorbet de maracujá (90 g) [est.]",
+          "k": 110,
+          "p": 0,
+          "c": 27,
+          "f": 0,
+          "src": "my0e8tm9ktw13t"
+        }
+      ]
     }
   },
   "health": {
@@ -3561,6 +3623,16 @@
       "slot": "janta",
       "k": 250,
       "obs": "ditado sem indicação de preparo; valores estimados (polenta cozida, patinho moído cru)"
+    },
+    "my0e7w8416fbsl": {
+      "d": "2026-12-23",
+      "slot": "cafe",
+      "k": 152
+    },
+    "my0e8tm9ktw13t": {
+      "d": "2026-12-23",
+      "slot": "almoco",
+      "k": 438
     }
   },
   "totais": {
@@ -3725,6 +3797,12 @@
       "p": 100,
       "c": 202,
       "f": 57
+    },
+    "2026-12-23": {
+      "k": 590,
+      "p": 49,
+      "c": 68,
+      "f": 13
     }
   }
 }
