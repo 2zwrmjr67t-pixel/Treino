@@ -2774,6 +2774,34 @@
           "f": 0,
           "src": "my0e8tm9ktw13t"
         }
+      ],
+      "lt": [
+        {
+          "n": "Iogurte Nestlé com calda de fruta vermelha (120 g) [est.]",
+          "k": 135,
+          "p": 4,
+          "c": 23,
+          "f": 3,
+          "src": "my0q9zk1gww91h"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Pão dos Greco (80 g)",
+          "k": 210,
+          "p": 6,
+          "c": 42,
+          "f": 2,
+          "src": "my0qbe1xtb36nt"
+        },
+        {
+          "n": "Carne bovina (180 g) [est.]",
+          "k": 358,
+          "p": 49,
+          "c": 0,
+          "f": 18,
+          "src": "my0qbe1xtb36nt"
+        }
       ]
     }
   },
@@ -3633,6 +3661,18 @@
       "d": "2026-12-23",
       "slot": "almoco",
       "k": 438
+    },
+    "my0q9zk1gww91h": {
+      "d": "2026-12-23",
+      "slot": "lt",
+      "k": 135,
+      "obs": "quantidade não informada: estimado 1 pote de 120 g"
+    },
+    "my0qbe1xtb36nt": {
+      "d": "2026-12-23",
+      "slot": "janta",
+      "k": 568,
+      "obs": "tipo de carne não informado: estimado como carne bovina"
     }
   },
   "totais": {
@@ -3799,10 +3839,10 @@
       "f": 57
     },
     "2026-12-23": {
-      "k": 590,
-      "p": 49,
-      "c": 68,
-      "f": 13
+      "k": 1293,
+      "p": 108,
+      "c": 133,
+      "f": 36
     }
   }
 }
