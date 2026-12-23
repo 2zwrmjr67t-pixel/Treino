@@ -5223,14 +5223,26 @@
           "c": 0,
           "f": 30,
           "src": "corr-2026-12-22-janta"
+        }
+      ]
+    },
+    "2026-12-23": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "mxzyehkqb7eibv"
         },
         {
-          "n": "Arroz branco cozido (220 g)",
-          "k": 282,
-          "p": 7,
-          "c": 62,
-          "f": 0,
-          "src": "corr-2026-12-22-janta"
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "mxzyejcnscsd6v"
         }
       ]
     }
@@ -5900,10 +5912,16 @@
       "f": 73
     },
     "2026-12-22": {
-      "k": 4067,
-      "p": 243,
-      "c": 505,
+      "k": 3785,
+      "p": 236,
+      "c": 443,
       "f": 114
+    },
+    "2026-12-23": {
+      "k": 641,
+      "p": 44,
+      "c": 81,
+      "f": 13
     }
   },
   "avaliacoesProf": [
@@ -6964,6 +6982,21 @@
       "slot": "lt",
       "k": 383,
       "obs": "pós-almoço (tarde) → lt; 'cara de panetone' = algo tipo panetone, estimado como panetone com recheio de doce de leite"
+    },
+    "mxzye1ctxy0sph": {
+      "d": "2026-12-22",
+      "slot": "janta",
+      "k": 0
+    },
+    "mxzyehkqb7eibv": {
+      "d": "2026-12-23",
+      "slot": "cafe",
+      "k": 481
+    },
+    "mxzyejcnscsd6v": {
+      "d": "2026-12-23",
+      "slot": "cafe",
+      "k": 160
     }
   }
 }

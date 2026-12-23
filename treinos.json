@@ -2098,10 +2098,55 @@
       "f": 5,
       "recebido": "2026-12-22T21:19",
       "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "mxzye1ctxy0sph",
+      "ref": "corr-2026-12-22-janta",
+      "d": "2026-12-22",
+      "slot": "janta",
+      "n": "Arroz branco cozido (220 g)",
+      "recebido": "2026-12-23T09:51",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxzyee0vh1rus6",
+      "d": "2026-12-23",
+      "ts": "2026-12-23T06:52",
+      "texto": "Na janta de ontem foram 230g de polenta mole",
+      "recebido": "2026-12-23T09:52",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxzyehkqb7eibv",
+      "d": "2026-12-23",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-23T09:52",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "mxzyejcnscsd6v",
+      "d": "2026-12-23",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-23T09:52",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797974368
+  "ultimoRelay": 1798019529
 }
