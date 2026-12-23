@@ -1537,10 +1537,19 @@
       "texto": "Lanche da tarde hoje: uma maçã verde",
       "recebido": "2026-12-22T20:29",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mxzgrk3ncg3qhr",
+      "d": "2026-12-22",
+      "ts": "2026-12-22T22:38",
+      "texto": "Janta hoje; 140g de polenta e 120 g de carne moída patinho",
+      "recebido": "2026-12-23T01:38",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1797971370
+  "ultimoRelay": 1797989903
 }
