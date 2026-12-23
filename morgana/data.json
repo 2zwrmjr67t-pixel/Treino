@@ -2694,6 +2694,24 @@
           "f": 0,
           "src": "mxz5qccnsqnrx4"
         }
+      ],
+      "janta": [
+        {
+          "n": "Polenta cozida (140 g) [est.]",
+          "k": 105,
+          "p": 2,
+          "c": 22,
+          "f": 1,
+          "src": "mxzgrk3ncg3qhr"
+        },
+        {
+          "n": "Carne moída de patinho (120 g) [est.]",
+          "k": 145,
+          "p": 25,
+          "c": 0,
+          "f": 5,
+          "src": "mxzgrk3ncg3qhr"
+        }
       ]
     }
   },
@@ -3537,6 +3555,12 @@
       "d": "2026-12-22",
       "slot": "lt",
       "k": 78
+    },
+    "mxzgrk3ncg3qhr": {
+      "d": "2026-12-22",
+      "slot": "janta",
+      "k": 250,
+      "obs": "ditado sem indicação de preparo; valores estimados (polenta cozida, patinho moído cru)"
     }
   },
   "totais": {
@@ -3697,10 +3721,10 @@
       "f": 40
     },
     "2026-12-22": {
-      "k": 1455,
-      "p": 73,
-      "c": 180,
-      "f": 51
+      "k": 1705,
+      "p": 100,
+      "c": 202,
+      "f": 57
     }
   }
 }
