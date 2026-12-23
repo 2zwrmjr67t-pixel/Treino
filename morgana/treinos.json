@@ -1564,10 +1564,28 @@
       "texto": "Almoço: 100g de arroz, 120 de patinho/ carne moída e 90g de sorbet de maracujá",
       "recebido": "2026-12-23T17:15",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my0q9zk1gww91h",
+      "d": "2026-12-23",
+      "ts": "2026-12-23T19:52",
+      "texto": "Lanche da tarde: iogurte com calda de fruta vermelha Nestlé",
+      "recebido": "2026-12-23T22:52",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my0qbe1xtb36nt",
+      "d": "2026-12-23",
+      "ts": "2026-12-23T19:53",
+      "texto": "Janta: pão dos greco 80g, 180g de carne",
+      "recebido": "2026-12-23T22:53",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798046135
+  "ultimoRelay": 1798066411
 }
