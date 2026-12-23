@@ -5223,6 +5223,14 @@
           "c": 0,
           "f": 30,
           "src": "corr-2026-12-22-janta"
+        },
+        {
+          "n": "Polenta mole (230 g)",
+          "k": 161,
+          "p": 4,
+          "c": 34,
+          "f": 1,
+          "src": "mxzyee0vh1rus6"
         }
       ]
     },
@@ -5912,10 +5920,10 @@
       "f": 73
     },
     "2026-12-22": {
-      "k": 3785,
-      "p": 236,
-      "c": 443,
-      "f": 114
+      "k": 3946,
+      "p": 240,
+      "c": 477,
+      "f": 115
     },
     "2026-12-23": {
       "k": 641,
@@ -6997,6 +7005,12 @@
       "d": "2026-12-23",
       "slot": "cafe",
       "k": 160
+    },
+    "mxzyee0vh1rus6": {
+      "d": "2026-12-22",
+      "slot": "janta",
+      "k": 161,
+      "obs": "Macros da polenta estimados (cozida, sem manteiga/queijo informados)"
     }
   }
 }
