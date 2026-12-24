@@ -2842,6 +2842,10 @@
     "2026-12-19": {
       "peso": 61.9,
       "fonte": "app"
+    },
+    "2026-12-24": {
+      "peso": 62.6,
+      "fonte": "app"
     }
   },
   "dobras": [
@@ -3673,6 +3677,11 @@
       "slot": "janta",
       "k": 568,
       "obs": "tipo de carne não informado: estimado como carne bovina"
+    },
+    "my1c819wt5mnkc": {
+      "d": "2026-12-24",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {

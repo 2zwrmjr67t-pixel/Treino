@@ -1582,10 +1582,19 @@
       "texto": "Janta: pão dos greco 80g, 180g de carne",
       "recebido": "2026-12-23T22:53",
       "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "my1c819wt5mnkc",
+      "d": "2026-12-24",
+      "peso": 62.6,
+      "cintura": null,
+      "recebido": "2026-12-24T09:06",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798066411
+  "ultimoRelay": 1798103206
 }
