@@ -2803,6 +2803,80 @@
           "src": "my0qbe1xtb36nt"
         }
       ]
+    },
+    "2026-12-24": {
+      "cafe": [
+        {
+          "n": "Shake: água de coco 200 ml + whey (1 scoop) + banana + psyllium (5 g)",
+          "k": 269,
+          "p": 25,
+          "c": 40,
+          "f": 2,
+          "src": "my21v8ndh61eg4"
+        }
+      ],
+      "lm": [
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "my21wqt1q667on"
+        },
+        {
+          "n": "Queijo (1 fatia, ~20 g) [est.]",
+          "k": 65,
+          "p": 4,
+          "c": 1,
+          "f": 5,
+          "src": "my21wqt1q667on"
+        },
+        {
+          "n": "Presunto (1 fatia, ~10 g) [est.]",
+          "k": 20,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "my21wqt1q667on"
+        },
+        {
+          "n": "Café preto (1 xícara) [est.]",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "my21wqt1q667on"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (130 g)",
+          "k": 215,
+          "p": 40,
+          "c": 0,
+          "f": 5,
+          "src": "my21xdn0jbmyxw"
+        },
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "my21xdn0jbmyxw"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Ovo cozido (2 unidades)",
+          "k": 144,
+          "p": 12,
+          "c": 0,
+          "f": 10,
+          "src": "my21xnmmb9qn39"
+        }
+      ]
     }
   },
   "health": {
@@ -3690,6 +3764,26 @@
       "d": "2026-12-24",
       "slot": null,
       "k": 0
+    },
+    "my21v8ndh61eg4": {
+      "d": "2026-12-24",
+      "slot": "cafe",
+      "k": 269
+    },
+    "my21wqt1q667on": {
+      "d": "2026-12-24",
+      "slot": "lm",
+      "k": 152
+    },
+    "my21xdn0jbmyxw": {
+      "d": "2026-12-24",
+      "slot": "almoco",
+      "k": 343
+    },
+    "my21xnmmb9qn39": {
+      "d": "2026-12-24",
+      "slot": "lt",
+      "k": 144
     }
   },
   "totais": {
@@ -3860,6 +3954,12 @@
       "p": 108,
       "c": 133,
       "f": 36
+    },
+    "2026-12-24": {
+      "k": 908,
+      "p": 89,
+      "c": 81,
+      "f": 24
     }
   }
 }
