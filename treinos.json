@@ -2415,10 +2415,32 @@
       "texto": "Adicione no almoço 190 g de filé sobrecoxa",
       "recebido": "2026-12-24T21:51",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my23jxppokuxho",
+      "d": "2026-12-24",
+      "ts": "2026-12-24T18:51",
+      "texto": "Adicione também uma ameixa vermelha e uma fatia ali de panetone da Havana",
+      "recebido": "2026-12-24T21:51",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my23k14xb28kko",
+      "d": "2026-12-24",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-24T21:52",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798149093
+  "ultimoRelay": 1798149120
 }
