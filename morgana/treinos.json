@@ -1699,10 +1699,46 @@
       ],
       "recebido": "2026-12-24T10:27",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my21v8ndh61eg4",
+      "d": "2026-12-24",
+      "ts": "2026-12-24T18:04",
+      "texto": "Café da manhã: 200 ml de água de coco, uma dose de whey, banana e uma dose de psyllium",
+      "recebido": "2026-12-24T21:04",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my21wqt1q667on",
+      "d": "2026-12-24",
+      "ts": "2026-12-24T18:05",
+      "texto": "Lanche da manhã: 1 fatia de pão, uma fatia de queijo e uma fatia de presunto e um café preto.",
+      "recebido": "2026-12-24T21:05",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my21xdn0jbmyxw",
+      "d": "2026-12-24",
+      "ts": "2026-12-24T18:06",
+      "texto": "Almoço: 130g de frango e 100g de arroz",
+      "recebido": "2026-12-24T21:06",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my21xnmmb9qn39",
+      "d": "2026-12-24",
+      "ts": "2026-12-24T18:06",
+      "texto": "Lanche da tarde: 2 ovos",
+      "recebido": "2026-12-24T21:06",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798108067
+  "ultimoRelay": 1798146391
 }
