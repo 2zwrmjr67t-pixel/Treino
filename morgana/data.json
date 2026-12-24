@@ -2953,6 +2953,9 @@
     },
     "2026-12-22": {
       "musc": "Superiores A · Costas"
+    },
+    "2026-12-24": {
+      "musc": "Inferiores B"
     }
   },
   "exames": [],
@@ -3679,6 +3682,11 @@
       "obs": "tipo de carne não informado: estimado como carne bovina"
     },
     "my1c819wt5mnkc": {
+      "d": "2026-12-24",
+      "slot": null,
+      "k": 0
+    },
+    "my1f45ukuu7dmg": {
       "d": "2026-12-24",
       "slot": null,
       "k": 0

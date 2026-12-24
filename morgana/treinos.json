@@ -1591,10 +1591,118 @@
       "cintura": null,
       "recebido": "2026-12-24T09:06",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my1f45ukuu7dmg",
+      "d": "2026-12-24",
+      "dia": "Inferiores B",
+      "ini": "06:57",
+      "dur": 31.0,
+      "ex": [
+        [
+          "Agachamento no smith ou leg press",
+          70.0,
+          1,
+          "agach",
+          [
+            [
+              70.0,
+              8
+            ],
+            [
+              70.0,
+              8
+            ],
+            [
+              70.0,
+              8
+            ],
+            [
+              70.0,
+              8
+            ]
+          ]
+        ],
+        [
+          "Afundo búlgaro com halteres",
+          10.0,
+          1,
+          "bulg",
+          [
+            [
+              10.0,
+              10
+            ],
+            [
+              10.0,
+              10
+            ],
+            [
+              10.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Cadeira extensora",
+          35.0,
+          1,
+          "ext",
+          [
+            [
+              35.0,
+              12
+            ],
+            [
+              35.0,
+              12
+            ],
+            [
+              35.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Panturrilha",
+          27.5,
+          1,
+          "pant",
+          [
+            [
+              27.5,
+              15
+            ],
+            [
+              27.5,
+              15
+            ]
+          ]
+        ],
+        [
+          "Prancha lateral",
+          0.1,
+          1,
+          "plank",
+          [
+            [
+              null,
+              30
+            ],
+            [
+              null,
+              30
+            ]
+          ]
+        ]
+      ],
+      "recebido": "2026-12-24T10:27",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798103206
+  "ultimoRelay": 1798108067
 }
