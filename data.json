@@ -5307,6 +5307,44 @@
           "src": "my0q98eb1x8gdx"
         }
       ]
+    },
+    "2026-12-24": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "my23j2njyd3b3m"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "my23j36js6gygh"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "my23j3uksk6064"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "my23j8a0vlq75s"
+        }
+      ]
     }
   },
   "dobras": [
@@ -5984,6 +6022,12 @@
       "p": 259,
       "c": 323,
       "f": 102
+    },
+    "2026-12-24": {
+      "k": 1287,
+      "p": 80,
+      "c": 195,
+      "f": 17
     }
   },
   "avaliacoesProf": [
@@ -7109,6 +7153,26 @@
       "d": "2026-12-24",
       "slot": null,
       "k": 0
+    },
+    "my23j2njyd3b3m": {
+      "d": "2026-12-24",
+      "slot": "cafe",
+      "k": 364
+    },
+    "my23j36js6gygh": {
+      "d": "2026-12-24",
+      "slot": "cafe",
+      "k": 481
+    },
+    "my23j3uksk6064": {
+      "d": "2026-12-24",
+      "slot": "cafe",
+      "k": 160
+    },
+    "my23j8a0vlq75s": {
+      "d": "2026-12-24",
+      "slot": "almoco",
+      "k": 282
     }
   }
 }
