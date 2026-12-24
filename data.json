@@ -5343,6 +5343,30 @@
           "c": 62,
           "f": 0,
           "src": "my23j8a0vlq75s"
+        },
+        {
+          "n": "Filé de sobrecoxa de frango grelhado (190 g) [est.]",
+          "k": 308,
+          "p": 59,
+          "c": 0,
+          "f": 8,
+          "src": "my23jk27hpkmyf"
+        },
+        {
+          "n": "Ameixa vermelha (1 un., ~66 g) [est.]",
+          "k": 32,
+          "p": 1,
+          "c": 8,
+          "f": 0,
+          "src": "my23jxppokuxho"
+        },
+        {
+          "n": "Panetone Havana (1 fatia, ~70 g) [est.]",
+          "k": 265,
+          "p": 6,
+          "c": 36,
+          "f": 11,
+          "src": "my23jxppokuxho"
         }
       ],
       "lt": [
@@ -6034,10 +6058,10 @@
       "f": 102
     },
     "2026-12-24": {
-      "k": 1768,
-      "p": 113,
-      "c": 264,
-      "f": 23
+      "k": 2373,
+      "p": 179,
+      "c": 308,
+      "f": 42
     }
   },
   "avaliacoesProf": [
@@ -7188,6 +7212,17 @@
       "d": "2026-12-24",
       "slot": "lt",
       "k": 481
+    },
+    "my23jk27hpkmyf": {
+      "d": "2026-12-24",
+      "slot": "almoco",
+      "k": 308
+    },
+    "my23jxppokuxho": {
+      "d": "2026-12-24",
+      "slot": "almoco",
+      "k": 297,
+      "obs": "slot inferido do almoço (ditado 'também' após 'no almoço')"
     }
   }
 }
