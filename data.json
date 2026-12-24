@@ -6172,6 +6172,9 @@
     },
     "2026-12-22": {
       "musc": "Pernas"
+    },
+    "2026-12-24": {
+      "musc": "Ombros"
     }
   },
   "exames": [
@@ -7101,6 +7104,11 @@
       "slot": null,
       "k": 1713,
       "obs": "janta descrita como planejada ('vou ter que estimar'): conferir se a porção foi essa"
+    },
+    "my1f0hcsumkhtj": {
+      "d": "2026-12-24",
+      "slot": null,
+      "k": 0
     }
   }
 }
