@@ -1735,10 +1735,28 @@
       "texto": "Lanche da tarde: 2 ovos",
       "recebido": "2026-12-24T21:06",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my2t2ox3byb7pn",
+      "d": "2026-12-25",
+      "ts": "2026-12-25T06:46",
+      "texto": "Janta de ontem: 120g de salmão assado no forno e 110g de risoto de alho poro",
+      "recebido": "2026-12-25T09:46",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my2t3ck50n7f59",
+      "d": "2026-12-25",
+      "ts": "2026-12-25T06:46",
+      "texto": "Janta ontem: 80g de torta de limão e 50g de pudim",
+      "recebido": "2026-12-25T09:46",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798146391
+  "ultimoRelay": 1798192007
 }
