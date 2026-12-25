@@ -2964,6 +2964,24 @@
           "f": 0,
           "src": "my3bv2eq65dik0"
         }
+      ],
+      "lt": [
+        {
+          "n": "Pipoca salgada (100 g) [est.]",
+          "k": 392,
+          "p": 12,
+          "c": 77,
+          "f": 4,
+          "src": "my3ghm6zoydc6n"
+        },
+        {
+          "n": "Pipoca doce (120 g) [est.]",
+          "k": 480,
+          "p": 6,
+          "c": 96,
+          "f": 8,
+          "src": "my3ghm6zoydc6n"
+        }
       ]
     }
   },
@@ -3893,6 +3911,11 @@
       "slot": "almoco",
       "k": 657,
       "obs": "'carne em tricô' sem tipo/corte informado: estimada como carne bovina; pão sem tipo informado: estimado como pão comum"
+    },
+    "my3ghm6zoydc6n": {
+      "d": "2026-12-25",
+      "slot": "lt",
+      "k": 872
     }
   },
   "totais": {
@@ -4071,10 +4094,10 @@
       "f": 57
     },
     "2026-12-25": {
-      "k": 936,
-      "p": 73,
-      "c": 85,
-      "f": 34
+      "k": 1808,
+      "p": 91,
+      "c": 258,
+      "f": 46
     }
   }
 }
