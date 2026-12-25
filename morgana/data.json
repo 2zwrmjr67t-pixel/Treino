@@ -2938,6 +2938,32 @@
           "f": 1,
           "src": "my2va23r3s0v3d"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Carne bovina (200 g) [est.]",
+          "k": 414,
+          "p": 54,
+          "c": 0,
+          "f": 22,
+          "src": "my3bv2eq65dik0"
+        },
+        {
+          "n": "Pão (80 g) [est.]",
+          "k": 235,
+          "p": 6,
+          "c": 46,
+          "f": 3,
+          "src": "my3bv2eq65dik0"
+        },
+        {
+          "n": "Batata-doce cozida (10 g) [est.]",
+          "k": 8,
+          "p": 0,
+          "c": 2,
+          "f": 0,
+          "src": "my3bv2eq65dik0"
+        }
       ]
     }
   },
@@ -3861,6 +3887,12 @@
       "d": "2026-12-25",
       "slot": "cafe",
       "k": 279
+    },
+    "my3bv2eq65dik0": {
+      "d": "2026-12-25",
+      "slot": "almoco",
+      "k": 657,
+      "obs": "'carne em tricô' sem tipo/corte informado: estimada como carne bovina; pão sem tipo informado: estimado como pão comum"
     }
   },
   "totais": {
@@ -4039,10 +4071,10 @@
       "f": 57
     },
     "2026-12-25": {
-      "k": 279,
-      "p": 13,
-      "c": 37,
-      "f": 9
+      "k": 936,
+      "p": 73,
+      "c": 85,
+      "f": 34
     }
   }
 }
