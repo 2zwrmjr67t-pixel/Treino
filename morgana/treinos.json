@@ -1762,10 +1762,19 @@
       "texto": "Café da manhã: cacetinho: 64g\nQueijo 19g\nPresunto 24g",
       "recebido": "2026-12-25T10:47",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my3bv2eq65dik0",
+      "d": "2026-12-25",
+      "ts": "2026-12-25T15:32",
+      "texto": "Almoço eu comi em torno de umas 200 g de carne em tricô e mais umas uma 80 g de pão e umas 10 g de batata-doce",
+      "recebido": "2026-12-25T18:32",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798195679
+  "ultimoRelay": 1798223534
 }
