@@ -2437,10 +2437,19 @@
       "f": 6,
       "recebido": "2026-12-24T21:52",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my2vakl7tcc1fg",
+      "d": "2026-12-25",
+      "ts": "2026-12-25T07:48",
+      "texto": "Na janta de ontem foi em torno de 200 g de salmão com umas 200 g de risoto de alho-poró",
+      "recebido": "2026-12-25T10:48",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798149120
+  "ultimoRelay": 1798195704
 }

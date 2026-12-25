@@ -1753,10 +1753,19 @@
       "texto": "Janta ontem: 80g de torta de limão e 50g de pudim",
       "recebido": "2026-12-25T09:46",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my2va23r3s0v3d",
+      "d": "2026-12-25",
+      "ts": "2026-12-25T07:47",
+      "texto": "Café da manhã: cacetinho: 64g\nQueijo 19g\nPresunto 24g",
+      "recebido": "2026-12-25T10:47",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798192007
+  "ultimoRelay": 1798195679
 }
