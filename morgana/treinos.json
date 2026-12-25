@@ -1771,10 +1771,19 @@
       "texto": "Almoço eu comi em torno de umas 200 g de carne em tricô e mais umas uma 80 g de pão e umas 10 g de batata-doce",
       "recebido": "2026-12-25T18:32",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my3ghm6zoydc6n",
+      "d": "2026-12-25",
+      "ts": "2026-12-25T17:41",
+      "texto": "Lanche da tarde: pipoca salgada 100g e pipoca doce 120g",
+      "recebido": "2026-12-25T20:41",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798223534
+  "ultimoRelay": 1798231304
 }
