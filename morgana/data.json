@@ -2983,6 +2983,70 @@
           "src": "my3ghm6zoydc6n"
         }
       ]
+    },
+    "2026-12-26": {
+      "cafe": [
+        {
+          "n": "Shake: água de coco (200 ml) + whey (1 scoop) + banana + psyllium (5 g) [est.]",
+          "k": 269,
+          "p": 25,
+          "c": 40,
+          "f": 2,
+          "src": "my4u0qrxcz0wpv"
+        },
+        {
+          "n": "Ovos mexidos (2 unidades)",
+          "k": 144,
+          "p": 12,
+          "c": 0,
+          "f": 10,
+          "src": "my4u0qrxcz0wpv"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "my4u1iczbjztkr"
+        },
+        {
+          "n": "Batata palha (40 g)",
+          "k": 218,
+          "p": 2,
+          "c": 21,
+          "f": 14,
+          "src": "my4u1iczbjztkr"
+        },
+        {
+          "n": "Lasanha de frango (120 g)",
+          "k": 162,
+          "p": 11,
+          "c": 16,
+          "f": 6,
+          "src": "my4u1iczbjztkr"
+        },
+        {
+          "n": "Pudim (80 g)",
+          "k": 144,
+          "p": 3,
+          "c": 24,
+          "f": 4,
+          "src": "my4u1u17pvt6mr"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Kiwi (1 unidade)",
+          "k": 44,
+          "p": 1,
+          "c": 10,
+          "f": 0,
+          "src": "my4u298zvofqrt"
+        }
+      ]
     }
   },
   "health": {
@@ -3939,6 +4003,28 @@
       "slot": null,
       "k": 0,
       "obs": "duplicado: Pipoca salgada (100 g) e Pipoca doce (120 g) já lançadas em 2026-12-25 lt; ditado informa preparo sem óleo"
+    },
+    "my4u0qrxcz0wpv": {
+      "d": "2026-12-26",
+      "slot": "cafe",
+      "k": 413
+    },
+    "my4u1iczbjztkr": {
+      "d": "2026-12-26",
+      "slot": "almoco",
+      "k": 508,
+      "obs": "batata palha e lasanha: valores estimados (sem referência no CLAUDE.md)"
+    },
+    "my4u1u17pvt6mr": {
+      "d": "2026-12-26",
+      "slot": "almoco",
+      "k": 144,
+      "obs": "pudim: valor estimado"
+    },
+    "my4u298zvofqrt": {
+      "d": "2026-12-26",
+      "slot": "lt",
+      "k": 44
     }
   },
   "totais": {
@@ -4121,6 +4207,12 @@
       "p": 91,
       "c": 258,
       "f": 46
+    },
+    "2026-12-26": {
+      "k": 1109,
+      "p": 57,
+      "c": 139,
+      "f": 36
     }
   }
 }
