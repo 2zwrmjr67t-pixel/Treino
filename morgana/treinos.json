@@ -1780,10 +1780,19 @@
       "texto": "Lanche da tarde: pipoca salgada 100g e pipoca doce 120g",
       "recebido": "2026-12-25T20:41",
       "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "my49xpv9uvy3py",
+      "d": "2026-12-26",
+      "peso": 62.15,
+      "cintura": null,
+      "recebido": "2026-12-26T10:26",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798231304
+  "ultimoRelay": 1798280764
 }
