@@ -5487,6 +5487,34 @@
           "src": "corr-1225"
         }
       ]
+    },
+    "2026-12-26": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "my4dcn4iskep9i"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "my4dctzckfwisb"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "my4dcu5rpdo56t"
+        }
+      ]
     }
   },
   "dobras": [
@@ -6176,6 +6204,12 @@
       "p": 210,
       "c": 186,
       "f": 108
+    },
+    "2026-12-26": {
+      "k": 1005,
+      "p": 73,
+      "c": 133,
+      "f": 17
     }
   },
   "avaliacoesProf": [
@@ -7351,6 +7385,21 @@
       "d": "2026-12-26",
       "slot": null,
       "k": 0
+    },
+    "my4dcn4iskep9i": {
+      "d": "2026-12-26",
+      "slot": "cafe",
+      "k": 364
+    },
+    "my4dctzckfwisb": {
+      "d": "2026-12-26",
+      "slot": "cafe",
+      "k": 160
+    },
+    "my4dcu5rpdo56t": {
+      "d": "2026-12-26",
+      "slot": "cafe",
+      "k": 481
     }
   }
 }
