@@ -1901,10 +1901,19 @@
       ],
       "recebido": "2026-12-26T11:35",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my4dl6rikm298m",
+      "d": "2026-12-26",
+      "ts": "2026-12-26T09:08",
+      "texto": "Lanche da tarde de ontem: ambas as pipocas foram feitas sem óleo",
+      "recebido": "2026-12-26T12:08",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798284909
+  "ultimoRelay": 1798286898
 }
