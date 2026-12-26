@@ -3140,6 +3140,9 @@
     },
     "2026-12-24": {
       "musc": "Inferiores B"
+    },
+    "2026-12-26": {
+      "musc": "Superiores B · Costas"
     }
   },
   "exames": [],
@@ -3922,6 +3925,11 @@
       "k": 872
     },
     "my49xpv9uvy3py": {
+      "d": "2026-12-26",
+      "slot": null,
+      "k": 0
+    },
+    "my4cej90zg1qrd": {
       "d": "2026-12-26",
       "slot": null,
       "k": 0

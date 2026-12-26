@@ -1789,10 +1789,122 @@
       "cintura": null,
       "recebido": "2026-12-26T10:26",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my4cej90zg1qrd",
+      "d": "2026-12-26",
+      "dia": "Superiores B · Costas",
+      "ini": "08:02",
+      "dur": 33.0,
+      "ex": [
+        [
+          "Remada unilateral com halter",
+          14.0,
+          1,
+          "remuni",
+          [
+            [
+              12.0,
+              10
+            ],
+            [
+              14.0,
+              10
+            ],
+            [
+              14.0,
+              10
+            ],
+            [
+              14.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Puxada pegada neutra fechada",
+          40.0,
+          1,
+          "pulln",
+          [
+            [
+              35.0,
+              10
+            ],
+            [
+              40.0,
+              10
+            ],
+            [
+              40.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Supino inclinado com halteres",
+          12.0,
+          1,
+          "supih",
+          [
+            [
+              12.0,
+              10
+            ],
+            [
+              12.0,
+              10
+            ],
+            [
+              12.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Elevação lateral com halteres",
+          6.0,
+          1,
+          "lath",
+          [
+            [
+              4.0,
+              12
+            ],
+            [
+              5.0,
+              12
+            ],
+            [
+              6.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Crucifixo inverso curvado com halteres",
+          8.0,
+          1,
+          "crucinv",
+          [
+            [
+              8.0,
+              15
+            ],
+            [
+              8.0,
+              15
+            ]
+          ]
+        ]
+      ],
+      "recebido": "2026-12-26T11:35",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798280764
+  "ultimoRelay": 1798284909
 }
