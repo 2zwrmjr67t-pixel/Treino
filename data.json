@@ -5397,6 +5397,96 @@
           "src": "my2vakl7tcc1fg"
         }
       ]
+    },
+    "2026-12-25": {
+      "cafe": [
+        {
+          "n": "Torrada (pão de forma 1 fatia) + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "corr-1225"
+        },
+        {
+          "n": "Manteiga (raspinha, ~5 g) [est.]",
+          "k": 36,
+          "p": 0,
+          "c": 0,
+          "f": 4,
+          "src": "corr-1225"
+        },
+        {
+          "n": "Café com leite (150 ml) [est.]",
+          "k": 92,
+          "p": 5,
+          "c": 7,
+          "f": 5,
+          "src": "corr-1225"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Carne bovina assada (300 g) [est.]",
+          "k": 744,
+          "p": 78,
+          "c": 0,
+          "f": 48,
+          "src": "corr-1225"
+        },
+        {
+          "n": "Ciabatta pequena (~50 g) [est.]",
+          "k": 129,
+          "p": 5,
+          "c": 25,
+          "f": 1,
+          "src": "corr-1225"
+        },
+        {
+          "n": "Queijo provolone (70 g) [est.]",
+          "k": 247,
+          "p": 18,
+          "c": 1,
+          "f": 19,
+          "src": "corr-1225"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "corr-1225"
+        },
+        {
+          "n": "Ameixa vermelha (2 un., ~132 g) [est.]",
+          "k": 64,
+          "p": 2,
+          "c": 16,
+          "f": 0,
+          "src": "corr-1225"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Coraçãozinho de frango (200 g) [est.]",
+          "k": 370,
+          "p": 52,
+          "c": 0,
+          "f": 18,
+          "src": "corr-1225"
+        },
+        {
+          "n": "Arroz branco cozido (200 g)",
+          "k": 256,
+          "p": 6,
+          "c": 56,
+          "f": 0,
+          "src": "corr-1225"
+        }
+      ]
     }
   },
   "dobras": [
@@ -6080,6 +6170,12 @@
       "p": 230,
       "c": 358,
       "f": 76
+    },
+    "2026-12-25": {
+      "k": 2579,
+      "p": 210,
+      "c": 186,
+      "f": 108
     }
   },
   "avaliacoesProf": [
