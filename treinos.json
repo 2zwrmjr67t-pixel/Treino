@@ -2446,10 +2446,130 @@
       "texto": "Na janta de ontem foi em torno de 200 g de salmão com umas 200 g de risoto de alho-poró",
       "recebido": "2026-12-25T10:48",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my4coujbfjvhoi",
+      "d": "2026-12-26",
+      "dia": "Costas",
+      "ini": "08:00",
+      "dur": 42.0,
+      "ex": [
+        [
+          "Puxada articulada pegada aberta (anilhas",
+          120.0,
+          1,
+          "pulldown",
+          [
+            [
+              80.0,
+              12
+            ],
+            [
+              100.0,
+              8
+            ],
+            [
+              120.0,
+              8
+            ],
+            [
+              100.0,
+              8
+            ]
+          ]
+        ],
+        [
+          "Remada articulada com apoio peitoral (an",
+          80.0,
+          1,
+          "row",
+          [
+            [
+              80.0,
+              10
+            ],
+            [
+              80.0,
+              10
+            ],
+            [
+              80.0,
+              10
+            ],
+            [
+              80.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Remada polia baixa pegada neutra",
+          70.0,
+          1,
+          "rowlow",
+          [
+            [
+              60.0,
+              12
+            ],
+            [
+              70.0,
+              12
+            ],
+            [
+              70.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Rosca direta barra EZ",
+          34.0,
+          1,
+          "rosca",
+          [
+            [
+              34.0,
+              10
+            ],
+            [
+              34.0,
+              10
+            ],
+            [
+              34.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Rosca martelo simultânea",
+          24.0,
+          1,
+          "martelo",
+          [
+            [
+              24.0,
+              12
+            ],
+            [
+              24.0,
+              12
+            ],
+            [
+              24.0,
+              12
+            ]
+          ]
+        ]
+      ],
+      "recebido": "2026-12-26T11:43",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798195704
+  "ultimoRelay": 1798285393
 }

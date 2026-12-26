@@ -6271,6 +6271,9 @@
     },
     "2026-12-24": {
       "musc": "Ombros"
+    },
+    "2026-12-26": {
+      "musc": "Costas"
     }
   },
   "exames": [
@@ -7247,6 +7250,11 @@
       "slot": "janta",
       "k": 712,
       "obs": "Ditado 'janta de ontem' (24/12) lançado no slot janta; sem duplicidade em lancado."
+    },
+    "my4coujbfjvhoi": {
+      "d": "2026-12-26",
+      "slot": null,
+      "k": 0
     }
   }
 }
