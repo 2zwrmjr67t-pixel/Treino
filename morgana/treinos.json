@@ -1910,10 +1910,46 @@
       "texto": "Lanche da tarde de ontem: ambas as pipocas foram feitas sem óleo",
       "recebido": "2026-12-26T12:08",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my4u0qrxcz0wpv",
+      "d": "2026-12-26",
+      "ts": "2026-12-26T16:48",
+      "texto": "Café da manhã: 200 ml de água de coco, 1 dose de whey, 1 dose de psyllium e uma banana\n\n2 ovos mexidos",
+      "recebido": "2026-12-26T19:48",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my4u1iczbjztkr",
+      "d": "2026-12-26",
+      "ts": "2026-12-26T16:48",
+      "texto": "Almoço: 100g de arroz, 40g de batata palha, 120g de lasanha de frango",
+      "recebido": "2026-12-26T19:48",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my4u1u17pvt6mr",
+      "d": "2026-12-26",
+      "ts": "2026-12-26T16:49",
+      "texto": "Almoço: 80g de pudim",
+      "recebido": "2026-12-26T19:49",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my4u298zvofqrt",
+      "d": "2026-12-26",
+      "ts": "2026-12-26T16:49",
+      "texto": "1 kiwi",
+      "recebido": "2026-12-26T19:49",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798286898
+  "ultimoRelay": 1798314568
 }
