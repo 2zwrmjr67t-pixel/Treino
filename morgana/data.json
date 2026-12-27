@@ -3118,6 +3118,24 @@
           "f": 1,
           "src": "my6el9mt82owcj"
         }
+      ],
+      "janta": [
+        {
+          "n": "Pão de cachorro-quente (50 g) [est.]",
+          "k": 150,
+          "p": 4,
+          "c": 29,
+          "f": 2,
+          "src": "my6hnvl97e4lgj"
+        },
+        {
+          "n": "Salsicha de cachorro-quente (170 g)",
+          "k": 440,
+          "p": 19,
+          "c": 3,
+          "f": 39,
+          "src": "my6hnvl97e4lgj"
+        }
       ]
     }
   },
@@ -4115,6 +4133,11 @@
       "slot": "lt",
       "k": 116,
       "obs": "Quantidade de pipoca não informada: estimada em 30 g."
+    },
+    "my6hnvl97e4lgj": {
+      "d": "2026-12-27",
+      "slot": "janta",
+      "k": 590
     }
   },
   "totais": {
@@ -4305,10 +4328,10 @@
       "f": 36
     },
     "2026-12-27": {
-      "k": 1084,
-      "p": 85,
-      "c": 88,
-      "f": 43
+      "k": 1674,
+      "p": 108,
+      "c": 120,
+      "f": 84
     }
   }
 }
