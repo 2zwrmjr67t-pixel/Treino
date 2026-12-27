@@ -2605,10 +2605,68 @@
       "f": 6,
       "recebido": "2026-12-26T12:01",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my5zfwo8xv2o4l",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T12:07",
+      "texto": "Almoço ontem foram umas 300 g de lasanha de frango com umas 200 de arroz",
+      "recebido": "2026-12-27T15:07",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my5zgajbzumfpt",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T12:08",
+      "texto": "A janta de ontem foram metade de uma pizza média de calabresa",
+      "recebido": "2026-12-27T15:08",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my5zgdvb6mdhx8",
+      "d": "2026-12-26",
+      "slot": "janta",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-27T15:08",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my5zh1oq20akjb",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T12:08",
+      "texto": "Umas 100 g de pudim de sorvete de sobremesa ontem do almoço e à tarde eu tomei uma 300 ml de açaí com uma banana e paçoquinha pequena",
+      "recebido": "2026-12-27T15:08",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my5zhksxlmqu4q",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T12:09",
+      "texto": "Hoje pela manhã eu comi uma um pão pequeno de se abata uma fatia de presunto uma de queijo além de metade de um se abata uma colher de doce de leite",
+      "recebido": "2026-12-27T15:09",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my5zhx7sci4hw3",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T12:09",
+      "texto": "Almoço serão 200 g de entranha assada na Parrilha com 220 de arroz",
+      "recebido": "2026-12-27T15:09",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798286511
+  "ultimoRelay": 1798384163
 }

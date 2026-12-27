@@ -5514,6 +5514,16 @@
           "f": 6,
           "src": "my4dcu5rpdo56t"
         }
+      ],
+      "janta": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "my5zgdvb6mdhx8"
+        }
       ]
     }
   },
@@ -6206,10 +6216,10 @@
       "f": 108
     },
     "2026-12-26": {
-      "k": 1005,
-      "p": 73,
-      "c": 133,
-      "f": 17
+      "k": 1486,
+      "p": 106,
+      "c": 202,
+      "f": 23
     }
   },
   "avaliacoesProf": [
@@ -7399,6 +7409,11 @@
     "my4dcu5rpdo56t": {
       "d": "2026-12-26",
       "slot": "cafe",
+      "k": 481
+    },
+    "my5zgdvb6mdhx8": {
+      "d": "2026-12-26",
+      "slot": "janta",
       "k": 481
     }
   }
