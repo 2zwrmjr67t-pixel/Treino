@@ -5646,6 +5646,50 @@
           "f": 0,
           "src": "my5zhx7sci4hw3"
         }
+      ],
+      "janta": [
+        {
+          "n": "Cachorro-quente: 2 pães ciabatta (120 g) [est.]",
+          "k": 325,
+          "p": 11,
+          "c": 58,
+          "f": 2,
+          "src": "correcao-2026-12-27"
+        },
+        {
+          "n": "Salsicha (5 unidades, 250 g) [est.]",
+          "k": 625,
+          "p": 27,
+          "c": 5,
+          "f": 55,
+          "src": "correcao-2026-12-27"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Manga (250 g) [est.]",
+          "k": 150,
+          "p": 1,
+          "c": 37,
+          "f": 1,
+          "src": "correcao-2026-12-27"
+        },
+        {
+          "n": "Belvita (1 pacote, 50 g) [est.]",
+          "k": 240,
+          "p": 4,
+          "c": 38,
+          "f": 8,
+          "src": "correcao-2026-12-27"
+        },
+        {
+          "n": "Doce de leite (1 colher de sobremesa) [est.]",
+          "k": 57,
+          "p": 1,
+          "c": 11,
+          "f": 1,
+          "src": "correcao-2026-12-27"
+        }
       ]
     }
   },
@@ -6344,10 +6388,10 @@
       "f": 109
     },
     "2026-12-27": {
-      "k": 1114,
-      "p": 75,
-      "c": 118,
-      "f": 38
+      "k": 2511,
+      "p": 119,
+      "c": 267,
+      "f": 105
     }
   },
   "avaliacoesProf": [
