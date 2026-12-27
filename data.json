@@ -5689,6 +5689,14 @@
           "c": 11,
           "f": 1,
           "src": "correcao-2026-12-27"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "my6gzhex9ig8af"
         }
       ]
     }
@@ -6388,10 +6396,10 @@
       "f": 109
     },
     "2026-12-27": {
-      "k": 2511,
-      "p": 119,
-      "c": 267,
-      "f": 105
+      "k": 2992,
+      "p": 152,
+      "c": 336,
+      "f": 111
     }
   },
   "avaliacoesProf": [
@@ -7617,6 +7625,11 @@
       "slot": "almoco",
       "k": 736,
       "obs": "'Almoço serão' lido como almoço de hoje (27/12), já consumido."
+    },
+    "my6gzhex9ig8af": {
+      "d": "2026-12-27",
+      "slot": "lt",
+      "k": 481
     }
   }
 }

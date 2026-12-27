@@ -2663,10 +2663,23 @@
       "texto": "Almoço serão 200 g de entranha assada na Parrilha com 220 de arroz",
       "recebido": "2026-12-27T15:09",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my6gzhex9ig8af",
+      "d": "2026-12-27",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-27T23:19",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798384163
+  "ultimoRelay": 1798413541
 }
