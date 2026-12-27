@@ -5523,6 +5523,128 @@
           "c": 69,
           "f": 6,
           "src": "my5zgdvb6mdhx8"
+        },
+        {
+          "n": "Pizza de calabresa, média (metade, ~4 fatias) [est.]",
+          "k": 926,
+          "p": 38,
+          "c": 108,
+          "f": 38,
+          "src": "my5zgajbzumfpt"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Lasanha de frango (300 g)",
+          "k": 426,
+          "p": 24,
+          "c": 42,
+          "f": 18,
+          "src": "my5zfwo8xv2o4l"
+        },
+        {
+          "n": "Arroz branco cozido (200 g)",
+          "k": 248,
+          "p": 6,
+          "c": 56,
+          "f": 0,
+          "src": "my5zfwo8xv2o4l"
+        },
+        {
+          "n": "Pudim de sorvete de sobremesa (100 g) [est.]",
+          "k": 207,
+          "p": 3,
+          "c": 24,
+          "f": 11,
+          "src": "my5zh1oq20akjb"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Açaí (300 ml) [est.]",
+          "k": 351,
+          "p": 4,
+          "c": 50,
+          "f": 15,
+          "src": "my5zh1oq20akjb"
+        },
+        {
+          "n": "Banana (1 unidade)",
+          "k": 90,
+          "p": 1,
+          "c": 23,
+          "f": 0,
+          "src": "my5zh1oq20akjb"
+        },
+        {
+          "n": "Paçoquinha pequena [est.]",
+          "k": 80,
+          "p": 2,
+          "c": 9,
+          "f": 4,
+          "src": "my5zh1oq20akjb"
+        }
+      ]
+    },
+    "2026-12-27": {
+      "cafe": [
+        {
+          "n": "Pão pequeno (cacetinho 50 g) [est.]",
+          "k": 150,
+          "p": 4,
+          "c": 29,
+          "f": 2,
+          "src": "my5zhksxlmqu4q"
+        },
+        {
+          "n": "Presunto (1 fatia) [est.]",
+          "k": 25,
+          "p": 4,
+          "c": 0,
+          "f": 1,
+          "src": "my5zhksxlmqu4q"
+        },
+        {
+          "n": "Queijo (1 fatia) [est.]",
+          "k": 69,
+          "p": 5,
+          "c": 1,
+          "f": 5,
+          "src": "my5zhksxlmqu4q"
+        },
+        {
+          "n": "Pão pequeno, metade (25 g) [est.]",
+          "k": 77,
+          "p": 2,
+          "c": 15,
+          "f": 1,
+          "src": "my5zhksxlmqu4q"
+        },
+        {
+          "n": "Doce de leite (1 colher de sobremesa) [est.]",
+          "k": 57,
+          "p": 1,
+          "c": 11,
+          "f": 1,
+          "src": "my5zhksxlmqu4q"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Entranha assada na parrilha (200 g)",
+          "k": 460,
+          "p": 52,
+          "c": 0,
+          "f": 28,
+          "src": "my5zhx7sci4hw3"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 276,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "my5zhx7sci4hw3"
         }
       ]
     }
@@ -6216,10 +6338,16 @@
       "f": 108
     },
     "2026-12-26": {
-      "k": 1486,
-      "p": 106,
-      "c": 202,
-      "f": 23
+      "k": 3814,
+      "p": 184,
+      "c": 514,
+      "f": 109
+    },
+    "2026-12-27": {
+      "k": 1114,
+      "p": 75,
+      "c": 118,
+      "f": 38
     }
   },
   "avaliacoesProf": [
@@ -7415,6 +7543,36 @@
       "d": "2026-12-26",
       "slot": "janta",
       "k": 481
+    },
+    "my5zfwo8xv2o4l": {
+      "d": "2026-12-26",
+      "slot": "almoco",
+      "k": 674,
+      "obs": "Ditado de 27/12 12h07; 'ontem' = 26/12."
+    },
+    "my5zgajbzumfpt": {
+      "d": "2026-12-26",
+      "slot": "janta",
+      "k": 926,
+      "obs": "Pizza média inteira estimada em ~8 fatias; metade = 4 fatias."
+    },
+    "my5zh1oq20akjb": {
+      "d": "2026-12-26",
+      "slot": null,
+      "k": 728,
+      "obs": "'à tarde' assumido como tarde de ontem (26/12), pois o ditado está na mesma frase de 'ontem'."
+    },
+    "my5zhksxlmqu4q": {
+      "d": "2026-12-27",
+      "slot": "cafe",
+      "k": 378,
+      "obs": "'se abata' não identificado: estimado como pão pequeno (cacetinho 50 g)."
+    },
+    "my5zhx7sci4hw3": {
+      "d": "2026-12-27",
+      "slot": "almoco",
+      "k": 736,
+      "obs": "'Almoço serão' lido como almoço de hoje (27/12), já consumido."
     }
   }
 }
