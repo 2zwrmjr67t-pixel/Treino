@@ -3047,6 +3047,78 @@
           "src": "my4u298zvofqrt"
         }
       ]
+    },
+    "2026-12-27": {
+      "cafe": [
+        {
+          "n": "Pão ciabata (35 g) [est.]",
+          "k": 95,
+          "p": 3,
+          "c": 18,
+          "f": 1,
+          "src": "my6eiwm2768zu0"
+        },
+        {
+          "n": "Queijo (1 fatia, 20 g) [est.]",
+          "k": 70,
+          "p": 5,
+          "c": 1,
+          "f": 5,
+          "src": "my6eiwm2768zu0"
+        },
+        {
+          "n": "Salame (1 fatia, 10 g) [est.]",
+          "k": 45,
+          "p": 2,
+          "c": 0,
+          "f": 4,
+          "src": "my6eiwm2768zu0"
+        },
+        {
+          "n": "Ciabata com doce de leite (30 g pão + 15 g doce de leite) [est.]",
+          "k": 126,
+          "p": 4,
+          "c": 23,
+          "f": 2,
+          "src": "my6eiwm2768zu0"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Entrecôte/entranha grelhada (220 g) [est.]",
+          "k": 444,
+          "p": 57,
+          "c": 0,
+          "f": 24,
+          "src": "my6ekk17p6aial"
+        },
+        {
+          "n": "Arroz branco cozido (80 g)",
+          "k": 102,
+          "p": 2,
+          "c": 22,
+          "f": 0,
+          "src": "my6ekk17p6aial"
+        },
+        {
+          "n": "Queijo parmesão (20 g) [est.]",
+          "k": 86,
+          "p": 8,
+          "c": 1,
+          "f": 6,
+          "src": "my6ekk17p6aial"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Pipoca sem óleo, salgada (30 g) [est.]",
+          "k": 116,
+          "p": 4,
+          "c": 23,
+          "f": 1,
+          "src": "my6el9mt82owcj"
+        }
+      ]
     }
   },
   "health": {
@@ -4025,6 +4097,24 @@
       "d": "2026-12-26",
       "slot": "lt",
       "k": 44
+    },
+    "my6eiwm2768zu0": {
+      "d": "2026-12-27",
+      "slot": "cafe",
+      "k": 336,
+      "obs": "Quantidades de pão e doce de leite não informadas: estimadas. 'Pão ciabata de ~35 g' lançado como um item; 'pedaço de ciabata com doce de leite' como segundo item."
+    },
+    "my6ekk17p6aial": {
+      "d": "2026-12-27",
+      "slot": "almoco",
+      "k": 632,
+      "obs": "Entranha assumida grelhada e pesada cozida; preparo não informado."
+    },
+    "my6el9mt82owcj": {
+      "d": "2026-12-27",
+      "slot": "lt",
+      "k": 116,
+      "obs": "Quantidade de pipoca não informada: estimada em 30 g."
     }
   },
   "totais": {
@@ -4213,6 +4303,12 @@
       "p": 57,
       "c": 139,
       "f": 36
+    },
+    "2026-12-27": {
+      "k": 1084,
+      "p": 85,
+      "c": 88,
+      "f": 43
     }
   }
 }
