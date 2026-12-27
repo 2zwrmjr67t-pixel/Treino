@@ -1946,10 +1946,37 @@
       "texto": "1 kiwi",
       "recebido": "2026-12-26T19:49",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my6eiwm2768zu0",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T19:10",
+      "texto": "Café da manhã foi um pão ciabata de mais ou menos 35g com uma fatia de queijo e salame e um pedaço de ciabata com doce de leite",
+      "recebido": "2026-12-27T22:10",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my6ekk17p6aial",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T19:11",
+      "texto": "Almoço 220g entranã e 80g de arroz 20g de queijo parmesão",
+      "recebido": "2026-12-27T22:11",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my6el9mt82owcj",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T19:11",
+      "texto": "Lanche da tarde: pipoca sem óleo salada",
+      "recebido": "2026-12-27T22:11",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798314568
+  "ultimoRelay": 1798409513
 }
