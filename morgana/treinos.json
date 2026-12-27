@@ -1973,10 +1973,19 @@
       "texto": "Lanche da tarde: pipoca sem óleo salada",
       "recebido": "2026-12-27T22:11",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my6hnvl97e4lgj",
+      "d": "2026-12-27",
+      "ts": "2026-12-27T20:37",
+      "texto": "Janta: cachorro quente 170g de salsicha",
+      "recebido": "2026-12-27T23:37",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798409513
+  "ultimoRelay": 1798414675
 }
