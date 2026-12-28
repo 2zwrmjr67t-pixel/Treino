@@ -2823,10 +2823,32 @@
       "obs": null,
       "recebido": "2026-12-28T15:36",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7ukdkrjwesxw",
+      "d": "2026-12-28",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-28T22:26",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my7ul0hkgtz2ry",
+      "d": "2026-12-28",
+      "ts": "2026-12-28T19:27",
+      "texto": "Uma 70 g de cuca caseira de doce de leite é que eu faço está no repositório pobre Maria outro conto também comi à tarde um rapidez com presunto e queijo",
+      "recebido": "2026-12-28T22:27",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798472210
+  "ultimoRelay": 1798496841
 }
