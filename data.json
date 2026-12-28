@@ -6652,7 +6652,8 @@
       "musc": "Costas"
     },
     "2026-12-28": {
-      "musc": "Peito"
+      "musc": "Peito",
+      "cardio": "Base Zona 2"
     }
   },
   "exames": [
@@ -7725,6 +7726,11 @@
       "slot": "almoco",
       "k": 550,
       "obs": "carne moída estimada como cozida, gordura média (~15%)"
+    },
+    "my7fx2yapoozxj": {
+      "d": "2026-12-28",
+      "slot": null,
+      "k": 0
     }
   }
 }

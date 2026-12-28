@@ -2812,10 +2812,21 @@
       "texto": "220 g de carne moída de almoço",
       "recebido": "2026-12-28T15:10",
       "via": "reserva"
+    },
+    {
+      "t": "cardio",
+      "id": "my7fx2yapoozxj",
+      "d": "2026-12-28",
+      "sess": "Base Zona 2",
+      "pico": null,
+      "fc1": null,
+      "obs": null,
+      "recebido": "2026-12-28T15:36",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798470602
+  "ultimoRelay": 1798472210
 }
