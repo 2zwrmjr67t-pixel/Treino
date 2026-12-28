@@ -1982,10 +1982,118 @@
       "texto": "Janta: cachorro quente 170g de salsicha",
       "recebido": "2026-12-27T23:37",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my74miv02clb7y",
+      "d": "2026-12-28",
+      "dia": "Inferiores A",
+      "ini": "06:55",
+      "dur": 25.0,
+      "ex": [
+        [
+          "Hip thrust (barra ou máquina)",
+          30.0,
+          1,
+          "ht",
+          [
+            [
+              30.0,
+              8
+            ],
+            [
+              30.0,
+              8
+            ],
+            [
+              30.0,
+              8
+            ],
+            [
+              30.0,
+              8
+            ]
+          ]
+        ],
+        [
+          "Stiff com halteres",
+          12.0,
+          1,
+          "stiff",
+          [
+            [
+              12.0,
+              10
+            ],
+            [
+              12.0,
+              10
+            ],
+            [
+              12.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Cadeira flexora",
+          35.0,
+          1,
+          "flexs",
+          [
+            [
+              35.0,
+              12
+            ],
+            [
+              35.0,
+              12
+            ],
+            [
+              35.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Abdução de quadril na máquina",
+          55.0,
+          1,
+          "abd",
+          [
+            [
+              55.0,
+              15
+            ],
+            [
+              55.0,
+              15
+            ]
+          ]
+        ],
+        [
+          "Prancha alta com toque no ombro",
+          null,
+          1,
+          "ptoque",
+          [
+            [
+              null,
+              6
+            ],
+            [
+              null,
+              6
+            ]
+          ]
+        ]
+      ],
+      "recebido": "2026-12-28T10:20",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798414675
+  "ultimoRelay": 1798453243
 }
