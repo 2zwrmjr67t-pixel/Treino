@@ -5735,6 +5735,14 @@
           "c": 62,
           "f": 0,
           "src": "my7exzsuoa074t"
+        },
+        {
+          "n": "Carne moída (220 g)",
+          "k": 550,
+          "p": 56,
+          "c": 0,
+          "f": 36,
+          "src": "my7eymcvu3c8ol"
         }
       ]
     }
@@ -6444,10 +6452,10 @@
       "f": 111
     },
     "2026-12-28": {
-      "k": 1281,
-      "p": 80,
+      "k": 1831,
+      "p": 136,
       "c": 195,
-      "f": 17
+      "f": 53
     }
   },
   "avaliacoesProf": [
@@ -7711,6 +7719,12 @@
       "d": "2026-12-28",
       "slot": "almoco",
       "k": 276
+    },
+    "my7eymcvu3c8ol": {
+      "d": "2026-12-28",
+      "slot": "almoco",
+      "k": 550,
+      "obs": "carne moída estimada como cozida, gordura média (~15%)"
     }
   }
 }
