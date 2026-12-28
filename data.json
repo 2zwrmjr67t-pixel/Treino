@@ -5753,6 +5753,24 @@
           "c": 69,
           "f": 6,
           "src": "my7ukdkrjwesxw"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 + queijo 1 [est.]",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "my7ul0hkgtz2ry"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Cuca caseira de doce de leite (70 g) [est.]",
+          "k": 240,
+          "p": 4,
+          "c": 38,
+          "f": 8,
+          "src": "my7ul0hkgtz2ry"
         }
       ]
     }
@@ -6462,10 +6480,10 @@
       "f": 111
     },
     "2026-12-28": {
-      "k": 2312,
-      "p": 169,
-      "c": 264,
-      "f": 59
+      "k": 2712,
+      "p": 184,
+      "c": 314,
+      "f": 74
     }
   },
   "avaliacoesProf": [
@@ -7746,6 +7764,12 @@
       "d": "2026-12-28",
       "slot": "lt",
       "k": 481
+    },
+    "my7ul0hkgtz2ry": {
+      "d": "2026-12-28",
+      "slot": null,
+      "k": 400,
+      "obs": "Sem pista de hora para a cuca: usada hora do ts (janta). Sanduíche 'à tarde' = lt. Trecho ilegível 'pobre Maria' não lançado; 'outro conto' lido como nova porção."
     }
   }
 }
