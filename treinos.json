@@ -2751,10 +2751,71 @@
       ],
       "recebido": "2026-12-28T10:07",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7exulsqyhirf",
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-28T15:09",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7exv5pnvg651",
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-28T15:09",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7exvho1l2t26",
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-28T15:09",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7exzsuoa074t",
+      "d": "2026-12-28",
+      "slot": "almoco",
+      "n": "Arroz branco cozido (220 g)",
+      "k": 276,
+      "p": 7,
+      "c": 62,
+      "f": 0,
+      "recebido": "2026-12-28T15:09",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my7eymcvu3c8ol",
+      "d": "2026-12-28",
+      "ts": "2026-12-28T12:10",
+      "texto": "220 g de carne moída de almoço",
+      "recebido": "2026-12-28T15:10",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798452448
+  "ultimoRelay": 1798470602
 }
