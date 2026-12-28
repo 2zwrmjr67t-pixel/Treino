@@ -2676,10 +2676,19 @@
       "f": 6,
       "recebido": "2026-12-27T23:19",
       "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "my72ffvnf04miv",
+      "d": "2026-12-28",
+      "peso": 78.35,
+      "cintura": null,
+      "recebido": "2026-12-28T09:19",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798413541
+  "ultimoRelay": 1798449553
 }
