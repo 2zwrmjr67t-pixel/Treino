@@ -1,4 +1,5 @@
 Cópia versionada do prompt da rotina "Revisão semanal — João e Morgana" (segunda, 10h).
+**Desde 29/12/2026 está pausada.** O Prumo só roda quando o João autoriza (rotina "Prumo — posso rodar?"). Fica aqui como reserva manual.
 Colar na rotina somente o bloco abaixo. Mudar a rotina exige autorização do João.
 
 ---

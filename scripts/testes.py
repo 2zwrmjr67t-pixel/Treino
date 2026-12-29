@@ -147,7 +147,8 @@ class Aplicar(unittest.TestCase):
 
     def test_morgana_recusada(self):
         self.assertTrue(self.aplica([{"d": "2026-12-28", "k": "sono", "nota": "mal"}], "morgana"))
-        self.assertEqual(self.aplica(None, "morgana"), [])
+        self.assertTrue(self.aplica(None, "morgana"))  # vazio e sem obs não passa em silêncio
+        self.assertEqual(aplicar.aplicar({"morgana": [{"id": "x1", "itens": [], "obs": "sem comida"}]})[0], [])
 
     def sono(self, *linhas):
         with open("s.csv", "w") as f:
