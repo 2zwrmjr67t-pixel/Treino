@@ -34,9 +34,10 @@
   function analise(r,T,a){
     if(!a)return '<section class="ag so" id="b-analise"><div><p class="rot">Resumo de '+PESSOAS[quem].nome+'</p><h2>'+esc(frase(r,T))+'</h2></div><p class="pe">'+(r.curso?'Semana em andamento: as médias vão até ontem. A análise do agente sai na segunda, às 10h.':'A leitura do agente desta semana não saiu. Esta frase vem direto dos registros.')+'</p></section>';
     var rec=a.recomendacao||{};
-    return '<section class="ag" id="b-analise"><div><p class="rot">Análise de '+PESSOAS[quem].nome+'</p><h2>'+esc(a.conclusao)+'</h2><div class="par"><div><h3>O que foi bem</h3><ul>'+(a.foi_bem||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><h3>Onde falhou</h3><ul>'
-      +(a.falhou||[]).map(function(x){return '<li>'+esc(x.o_que)+(x.numero!=null?'<small>'+esc(x.numero)+(x.meta!=null?', meta: '+esc(x.meta):'')+'</small>':'')+'</li>'}).join('')+'</ul></div></div></div>'
+    return '<section class="ag" id="b-analise"><div><p class="rot">Agente</p><h2>'+esc(a.conclusao)+'</h2>'+(a.resumo?'<div class="rs">'+a.resumo.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>':'')+'</div>'
       +'<aside><p class="rot">Para a próxima semana</p><p class="acao">'+esc(rec.acao||'Não mudar nada.')+'</p>'+(rec.motivo?'<p>'+esc(rec.motivo)+'</p>':'')+(rec.prazo?'<p><small>Prazo: '+esc(rec.prazo)+'</small></p>':'')+(rec.quando_parar?'<p><small>Quando parar: '+esc(rec.quando_parar)+'</small></p>':'')+'</aside>'
+      +'<div class="par"><div><h3>O que foi bem</h3><ul>'+(a.foi_bem||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><h3>Onde falhou</h3><ul>'
+      +(a.falhou||[]).map(function(x){return '<li>'+esc(x.o_que)+(x.numero!=null?'<small>'+esc(x.numero)+(x.meta!=null?', meta: '+esc(x.meta):'')+'</small>':'')+'</li>'}).join('')+'</ul></div></div>'
       +(a.confianca||a.status_anterior?'<p class="pe">'+[a.status_anterior&&'Semana anterior: '+esc(a.status_anterior),a.confianca&&'Confiança '+esc(a.confianca)+'.'].filter(Boolean).join(' ')+'</p>':'')+'</section>';
   }
 

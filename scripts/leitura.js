@@ -62,7 +62,7 @@ function numeros(seg){
 }
 /* ---------- gravar ---------- */
 const PROIBIDO=/sintoma|\bdor(es)?\b|ci[aá]tic|lombar|cervical|h[eé]rnia|azia|refluxo|\bg[aá]s(es)?\b|incha|estufa|reten[cç]|ciclo|menstru|tpm\b|gravid|exame|sangue|m[eé]dic|rem[eé]di|medicament|horm[oô]n|testosterona|durateston|hemogenin|anabol|cardiolog|libido|pr[oó]tese|ansied|depress|ronc|apneia|card[ií]ac|press[aã]o arterial/i;
-const CAMPOS=['conclusao','foi_bem','falhou','recomendacao','status_anterior','confianca','temas'];
+const CAMPOS=['conclusao','resumo','foi_bem','falhou','recomendacao','status_anterior','confianca','temas'];
 const DEQUAL=/^(dias_embutido|embutido_manha|hortalica|dias_hortalica|fibra)$/;
 function gravar(arq,subst){
   const e=[],ent=JSON.parse(fs.readFileSync(arq,'utf8'));
@@ -87,6 +87,8 @@ function gravar(arq,subst){
     };
     Object.keys(a).forEach(k=>{if(!CAMPOS.includes(k))e.push(`${q}: campo desconhecido ${k}`)});
     const b={conclusao:tx('conclusao',a.conclusao,140)};
+    /* a abertura do painel: o agente resume, em prosa, o que vem abaixo */
+    if(!Array.isArray(a.resumo)||a.resumo.length<2||a.resumo.length>3)e.push(q+'.resumo: lista de 2 ou 3 parágrafos');else b.resumo=a.resumo.map((x,i)=>tx('resumo['+i+']',x,420));
     if(!Array.isArray(a.foi_bem)||a.foi_bem.length>3)e.push(q+'.foi_bem: lista de 0 a 3');else b.foi_bem=a.foi_bem.map((x,i)=>tx('foi_bem['+i+']',x,160));
     if(!Array.isArray(a.falhou)||a.falhou.length>4)e.push(q+'.falhou: lista de 0 a 4');else b.falhou=a.falhou.map((x,i)=>{
       const f={o_que:tx(`falhou[${i}].o_que`,x&&x.o_que,120)};if(!x||!ch[x.chave])e.push(`${q}.falhou[${i}]: chave inexistente (${x&&x.chave})`);else{f.numero=ch[x.chave][0];if(ch[x.chave][1])f.meta=ch[x.chave][1]}return f});

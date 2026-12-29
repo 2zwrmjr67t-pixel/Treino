@@ -47,7 +47,12 @@
       if(x[2]&&idReg(x)===id)o.push({d:r.d,dia:r.dia,kg:x[1]!=null&&x[1]>=0.5?x[1]:null,s:x[4]||null,res:r.res?r.res[id]:undefined})})});
     return o;
   }
-  function ultima(id,dia){var h=historico(id),m=h.filter(function(x){return x.dia===dia});return m[m.length-1]||h[h.length-1]||null}
+  /* o mesmo exercício pode estar em dois treinos (panturrilha: Pernas e Ombros). Vale a última vez neste treino que tenha carga
+     ou séries; sem isso, a de outro treino. Registro antigo só com "feito" não esconde a carga conhecida. */
+  function ultima(id,dia){
+    var h=historico(id),m=h.filter(function(x){return x.dia===dia}),util=function(x){return x.kg!=null||x.s},f=function(l){return l[l.length-1]};
+    return f(m.filter(util))||f(h.filter(util))||f(m)||f(h)||null;
+  }
   function txtSeries(x,seg){
     var u=seg?' s':'';
     if(!x.s||!x.s.length)return x.kg!=null?br(x.kg)+' kg':'feito';
@@ -101,7 +106,7 @@
     var r=TREINO_RUN,d=MUSC[i];r.x=r.x||{};
     d.ex.forEach(function(e,ei){
       var id=exId(e);if(r.x[id])return;var a=alvo(e),u=ultima(id,d.n),kg=a.seg?null:cargaDe(i,ei),s=[];
-      for(var j=0;j<a.ns;j++)s.push([kg,(u&&u.s&&u.s[j]&&u.s[j][1])||a.lo,0]);
+      for(var j=0;j<a.ns;j++)s.push([kg,(u&&u.dia===d.n&&u.s&&u.s[j]&&u.s[j][1])||a.lo,0]);
       r.x[id]={ok:0,s:s};
     });
   }
@@ -211,7 +216,7 @@
       +'<div class="tm-p">'+d.ex.map(function(q,k){var z=r.x[exId(q)];return '<button class="'+(k===ei?'on ':'')+(completo(z)?'ok':feito(z)?'meio':'')+'" onclick="Modo.ir('+k+')" aria-label="Exercício '+(k+1)+': '+q.n+'"><i></i></button>'}).join('')+'</div>'
       +'<div class="tm-b"><div class="tm-e">Exercício '+(ei+1)+' de '+d.ex.length+(e.tg.indexOf('p')>=0?' · <b>principal</b>':'')+'</div><h2>'+e.n+'</h2>'
       +'<div class="tm-al">'+e.s+' × '+e.r+(a.seg||/lado/.test(e.r)?'':' reps')+(a.desc?' · descanso '+a.desc+' s':'')+'</div>'
-      +'<div class="tm-u"><span>Da última vez'+(u?' · '+dm(u.d)+(u.dia!==d.n?' ('+u.dia+')':''):'')+'</span><b>'+(u?txtSeries(u,a.seg):'primeiro registro')+'</b>'+(u&&!u.s?'<small>sem detalhe das séries</small>':'')+'</div>';
+      +'<div class="tm-u"><span>Da última vez'+(u?' · '+dm(u.d)+(u.dia!==d.n?', no treino de '+u.dia:''):'')+'</span><b>'+(u?txtSeries(u,a.seg):'primeiro registro')+'</b>'+(u&&!u.s?'<small>sem detalhe das séries</small>':'')+'</div>';
     var sc=sinalCarga(e,d.n);if(sc)h+='<div class="tm-sc '+sc.c+'"><b>'+sc.t+'</b>'+sc.d+'</div>';
     h+='<div class="tm-g'+(a.seg?' seg':'')+'"><div class="tm-gh"><span></span>'+(a.seg?'':'<span>kg</span>')+'<span>'+(a.seg?'segundos':'reps')+(/lado/.test(e.r)?'/lado':'')+'</span><span></span></div>';
     var prox=x.s.findIndex(function(q){return !q[2]});
@@ -229,7 +234,7 @@
   }
   function htmlHist(id,dia,seg){
     var h=historico(id);if(!h.length)return '<div class="tm-nota">Ainda sem registro deste exercício.</div>';
-    var m=h.filter(function(x){return x.dia===dia}),g=m.length>1?m:h,cg=g.some(function(x){return x.kg!=null});
+    var m=h.filter(function(x){return x.dia===dia&&(x.kg!=null||x.s)}),g=m.length>1?m:h,cg=g.some(function(x){return x.kg!=null});
     var P=g.map(function(x){return{x:x,v:cg?x.kg:x.s?Math.max.apply(null,x.s.map(function(q){return q[1]||0})):null}}).filter(function(p){return p.v!=null}).slice(-16),o='';
     if(P.length>1){
       var W=350,H=124,L=34,R=14,T=16,B=24,un=cg?' kg':seg?' s':' reps',t0=dParse(P[0].x.d).getTime(),t1=dParse(P[P.length-1].x.d).getTime()||1;
@@ -242,7 +247,7 @@
       P.forEach(function(p,q){o+='<circle class="pt'+(q===k?' on':'')+'" cx="'+X(p)+'" cy="'+Y(p.v)+'" r="'+(q===k?5.5:4)+'"/><circle class="hit" cx="'+X(p)+'" cy="'+Y(p.v)+'" r="15" onclick="Modo.ponto('+q+')"/>'});
       o+='<text x="'+L+'" y="'+(H-5)+'">'+dm(P[0].x.d)+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end">'+dm(P[P.length-1].x.d)+'</text></svg></div>';
     }
-    return o+'<div class="tm-hl">'+h.slice(-8).reverse().map(function(x){return '<div><span>'+dm(x.d)+' · '+x.dia+'</span><b>'+txtSeries(x,seg)+'</b></div>'}).join('')+'</div>';
+    return o+'<div class="tm-hl">'+h.slice(-8).reverse().map(function(x){return '<div><span>'+dm(x.d)+' · treino de '+x.dia+'</span><b>'+txtSeries(x,seg)+'</b></div>'}).join('')+'</div>';
   }
   function atual(){var r=TREINO_RUN,e=MUSC[r.i].ex[r.cur];return{e:e,x:r.x[exId(e)]}}
   function valor(j,c,v){

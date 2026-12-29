@@ -3,7 +3,7 @@
 const fs=require('fs'),os=require('os'),path=require('path'),{spawnSync}=require('child_process');
 const raiz=process.cwd(),T=fs.mkdtempSync(path.join(os.tmpdir(),'leitura-'));
 for(const a of ['data.json','treinos.json','config.js','morgana','painel','scripts'])fs.cpSync(path.join(raiz,a),path.join(T,a),{recursive:true});
-const bloco=()=>({conclusao:'Proteína em {proteina}.',foi_bem:['Dieta em {dias_dieta}.'],falhou:[{o_que:'Energia fora da faixa.',chave:'energia'},{o_que:'Embutido demais.',chave:'dias_embutido'}],temas:{dieta:{critica:'Faltou energia.',faca:'Lanche às 10h.'},qualidade:{critica:'Embutido em {dias_embutido}.',faca:'Ovo no lugar do presunto.'},treino:{critica:'Ficou um grupo para trás.',faca:'Repor no sábado.'},cargas:{critica:'Pouca progressão.'}},recomendacao:{acao:'Pesar 3 vezes, em jejum.',motivo:'Sem peso não há leitura.',prazo:'até 03/01',quando_parar:'Rever na segunda.'},confianca:'média'});
+const bloco=()=>({conclusao:'Proteína em {proteina}.',resumo:['Treinos: {treinos}.','Falta energia no lanche.'],foi_bem:['Dieta em {dias_dieta}.'],falhou:[{o_que:'Energia fora da faixa.',chave:'energia'},{o_que:'Embutido demais.',chave:'dias_embutido'}],temas:{dieta:{critica:'Faltou energia.',faca:'Lanche às 10h.'},qualidade:{critica:'Embutido em {dias_embutido}.',faca:'Ovo no lugar do presunto.'},treino:{critica:'Ficou um grupo para trás.',faca:'Repor no sábado.'},cargas:{critica:'Pouca progressão.'}},recomendacao:{acao:'Pesar 3 vezes, em jejum.',motivo:'Sem peso não há leitura.',prazo:'até 03/01',quando_parar:'Rever na segunda.'},confianca:'média'});
 const base=()=>{const j={segunda:'2026-12-21',joao:bloco(),morgana:bloco()};j.joao.temas.sono={critica:'Média em {sono}.',faca:'Deitar mais cedo.'};return j},arq=path.join(T,'e.json'),dest=path.join(T,'analises/2026-W52.json');
 const roda=(j,...x)=>{fs.writeFileSync(arq,JSON.stringify(j));const r=spawnSync('node',['scripts/leitura.js','gravar',arq,...x],{cwd:T,env:{...process.env,HOJE:'2026-12-29'},encoding:'utf8'});return[r.status,r.stdout]};
 let mal=0;const ok=(n,c,x)=>{if(!c)mal++;console.log(c?'ok  ':'ERRO',n,c?'':x)};
@@ -15,6 +15,8 @@ recusa('marcador inventado',j=>j.joao.motivo_=1,'campo desconhecido');
 recusa('marcador sem dado',j=>j.joao.conclusao='Peso em {peso}.','não existe {peso}');
 for(const t of ['Dormiu com dor.','Inchaço à noite.','Fase do ciclo.','Aguardar exame.','Trocar o remédio.','Azia.','Falar com o médico.'])recusa('tema: '+t,j=>j.morgana.recomendacao.acao=t,'arquivo público');
 recusa('qualidade fraca em silêncio',j=>j.joao.falhou.pop(),'qualidade da dieta ficou fraca');
+recusa('abertura sem resumo',j=>delete j.joao.resumo,'resumo: lista');
+recusa('número digitado no resumo',j=>j.joao.resumo[0]='Fez 4 treinos.','número digitado');
 recusa('tema sem crítica',j=>delete j.joao.temas.dieta,'temas.dieta: falta a crítica');
 recusa('ponto fraco sem saída',j=>delete j.morgana.temas.qualidade.faca,'saída concreta');
 recusa('sono da Morgana',j=>j.morgana.temas.sono={critica:'Dormiu pouco.'},'tema não aceito');
