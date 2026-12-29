@@ -2265,10 +2265,184 @@
       ],
       "recebido": "2026-12-29T10:08",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my8k2r2e2oyqa2",
+      "d": "2026-12-29",
+      "dia": "Superiores A · Costas",
+      "ini": "07:09",
+      "dur": 11.0,
+      "ex": [
+        [
+          "Puxada frontal pegada aberta",
+          27.5,
+          1,
+          "pulldown"
+        ],
+        [
+          "Remada baixa no cabo, pegada neutra",
+          35.0,
+          1,
+          "rowlow"
+        ],
+        [
+          "Desenvolvimento com halteres sentada",
+          20.0,
+          0,
+          "devh"
+        ],
+        [
+          "Elevação lateral no cabo",
+          2.5,
+          1,
+          "lat",
+          [
+            [
+              2.5,
+              15
+            ],
+            [
+              2.5,
+              15
+            ],
+            [
+              2.5,
+              15
+            ]
+          ]
+        ],
+        [
+          "Face pull com corda",
+          15.0,
+          1,
+          "face",
+          [
+            [
+              15.0,
+              15
+            ],
+            [
+              15.0,
+              15
+            ]
+          ]
+        ]
+      ],
+      "recebido": "2026-12-29T10:21",
+      "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my8k3t0e18bf5p",
+      "d": "2026-12-29",
+      "dia": "Superiores A · Costas",
+      "ini": "07:21",
+      "dur": 26.0,
+      "ex": [
+        [
+          "Puxada frontal pegada aberta",
+          27.5,
+          1,
+          "pulldown",
+          [
+            [
+              27.5,
+              8
+            ],
+            [
+              27.5,
+              8
+            ],
+            [
+              27.5,
+              8
+            ]
+          ]
+        ],
+        [
+          "Remada baixa no cabo, pegada neutra",
+          35.0,
+          1,
+          "rowlow",
+          [
+            [
+              35.0,
+              10
+            ],
+            [
+              35.0,
+              10
+            ],
+            [
+              35.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Desenvolvimento com halteres sentada",
+          20.0,
+          1,
+          "devh",
+          [
+            [
+              20.0,
+              10
+            ],
+            [
+              20.0,
+              10
+            ],
+            [
+              20.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Elevação lateral no cabo",
+          2.5,
+          1,
+          "lat",
+          [
+            [
+              2.5,
+              15
+            ],
+            [
+              2.5,
+              15
+            ],
+            [
+              2.5,
+              15
+            ]
+          ]
+        ],
+        [
+          "Face pull com corda",
+          15.0,
+          1,
+          "face",
+          [
+            [
+              15.0,
+              15
+            ],
+            [
+              15.0,
+              15
+            ]
+          ]
+        ]
+      ],
+      "recebido": "2026-12-29T10:21",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798538931
+  "ultimoRelay": 1798539708
 }
