@@ -3235,6 +3235,50 @@
           "src": "my7z0j6ag4lrvp"
         }
       ]
+    },
+    "2026-12-29": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop)",
+          "k": 254,
+          "p": 25,
+          "c": 36,
+          "f": 2,
+          "src": "my8lkr5a5xn2po"
+        },
+        {
+          "n": "Psyllium (5 g) [est.]",
+          "k": 15,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "my8lkrjf15rgrv"
+        },
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "my8lks81qutj7u"
+        },
+        {
+          "n": "Queijo (1 fatia, 20 g) [est.]",
+          "k": 70,
+          "p": 5,
+          "c": 1,
+          "f": 5,
+          "src": "my8lksllljt2gu"
+        },
+        {
+          "n": "Presunto (1 fatia)",
+          "k": 20,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "my8lksyes9z9yc"
+        }
+      ]
     }
   },
   "health": {
@@ -4307,6 +4351,31 @@
       "d": "2026-12-29",
       "slot": null,
       "k": 0
+    },
+    "my8lkr5a5xn2po": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 254
+    },
+    "my8lkrjf15rgrv": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 15
+    },
+    "my8lks81qutj7u": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 65
+    },
+    "my8lksllljt2gu": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 70
+    },
+    "my8lksyes9z9yc": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 20
     }
   },
   "totais": {
@@ -4507,6 +4576,12 @@
       "p": 109,
       "c": 153,
       "f": 42
+    },
+    "2026-12-29": {
+      "k": 424,
+      "p": 35,
+      "c": 53,
+      "f": 9
     }
   }
 }

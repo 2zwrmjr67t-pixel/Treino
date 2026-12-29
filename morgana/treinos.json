@@ -2439,10 +2439,84 @@
       ],
       "recebido": "2026-12-29T10:21",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my8lkr5a5xn2po",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop)",
+      "k": 254,
+      "p": 25,
+      "c": 36,
+      "f": 2,
+      "recebido": "2026-12-29T11:03",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my8lkrjf15rgrv",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Psyllium (5 g) [est.]",
+      "k": 15,
+      "p": 0,
+      "c": 4,
+      "f": 0,
+      "recebido": "2026-12-29T11:03",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my8lks81qutj7u",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Pão de forma (1 fatia) [est.]",
+      "k": 65,
+      "p": 2,
+      "c": 12,
+      "f": 1,
+      "recebido": "2026-12-29T11:03",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my8lksllljt2gu",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Queijo (1 fatia, 20 g) [est.]",
+      "k": 70,
+      "p": 5,
+      "c": 1,
+      "f": 5,
+      "recebido": "2026-12-29T11:03",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my8lksyes9z9yc",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Presunto (1 fatia)",
+      "k": 20,
+      "p": 3,
+      "c": 0,
+      "f": 1,
+      "recebido": "2026-12-29T11:03",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my8llmomilvpmi",
+      "d": "2026-12-29",
+      "ts": "2026-12-29T08:03",
+      "texto": "Café da manhã: café preto",
+      "recebido": "2026-12-29T11:03",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798539708
+  "ultimoRelay": 1798542220
 }
