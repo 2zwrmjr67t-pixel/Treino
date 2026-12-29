@@ -2191,10 +2191,84 @@
       "texto": "Janta: filé de peito de frango 110g",
       "recebido": "2026-12-29T00:32",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my8jn4uwv3dudk",
+      "d": "2026-12-29",
+      "dia": "Superiores A · Costas",
+      "ini": "06:56",
+      "dur": 13.0,
+      "ex": [
+        [
+          "Puxada frontal pegada aberta",
+          27.5,
+          1,
+          "pulldown",
+          [
+            [
+              20.0,
+              8
+            ],
+            [
+              22.5,
+              8
+            ],
+            [
+              25.0,
+              8
+            ],
+            [
+              27.5,
+              8
+            ]
+          ]
+        ],
+        [
+          "Remada baixa no cabo, pegada neutra",
+          35.0,
+          1,
+          "rowlow",
+          [
+            [
+              35.0,
+              10
+            ],
+            [
+              35.0,
+              10
+            ],
+            [
+              35.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Desenvolvimento com halteres sentada",
+          20.0,
+          0,
+          "devh"
+        ],
+        [
+          "Elevação lateral no cabo",
+          2.5,
+          0,
+          "lat"
+        ],
+        [
+          "Face pull com corda",
+          12.5,
+          0,
+          "face"
+        ]
+      ],
+      "recebido": "2026-12-29T10:08",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798504351
+  "ultimoRelay": 1798538931
 }

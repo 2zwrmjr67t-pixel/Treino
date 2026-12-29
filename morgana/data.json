@@ -3398,6 +3398,9 @@
     },
     "2026-12-28": {
       "musc": "Inferiores A"
+    },
+    "2026-12-29": {
+      "musc": "Superiores A · Costas"
     }
   },
   "exames": [],
@@ -4289,6 +4292,11 @@
       "d": "2026-12-28",
       "slot": "janta",
       "k": 182
+    },
+    "my8jn4uwv3dudk": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {
