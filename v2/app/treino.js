@@ -57,11 +57,19 @@
   }
 
   /* ---------- "pode subir" ----------
-     Todas as séries previstas, na mesma carga, no topo das repetições. Com 2+ em reserva: sobe. Com 0 ou 1: repete. Sem a reserva: condicional. */
+     Sessão completa = todas as séries previstas, na mesma carga, no topo das repetições.
+     Padrão: com 2+ em reserva sobe; com 0 ou 1 repete; sem a reserva, condicional.
+     V2.sessoes = 2 (plano da Morgana): sobe depois de 2 sessões completas seguidas; 0 em reserva repete. */
   function sinalCarga(e,dia){
-    var u=historico(exId(e)).filter(function(x){return x.dia===dia}).pop(),m=/(\d+)(?:\s*[–-]\s*(\d+))?/.exec(e.r),a=alvo(e);
-    if(!u||!u.s||!m||a.seg)return null;var topo=+(m[2]||m[1]),k=u.s[0][0];
-    if(!(k>0)||u.s.length<a.ns||!u.s.every(function(q){return q[0]===k&&q[1]!=null&&q[1]>=topo}))return null;
+    var h=historico(exId(e)).filter(function(x){return x.dia===dia}),m=/(\d+)(?:\s*[–-]\s*(\d+))?/.exec(e.r),a=alvo(e);
+    if(!m||a.seg)return null;var topo=+(m[2]||m[1]);
+    function cheia(u){return !!(u&&u.s&&u.s[0][0]>0&&u.s.length>=a.ns&&u.s.every(function(q){return q[0]===u.s[0][0]&&q[1]!=null&&q[1]>=topo}))}
+    var u=h[h.length-1],p=h[h.length-2];if(!cheia(u))return null;
+    if(V2.sessoes===2){
+      if(u.res===0)return{c:'rep',t:'Repetir a carga',d:'Topo das repetições, mas sem nenhuma em reserva.'};
+      if(cheia(p)&&p.s[0][0]===u.s[0][0])return{c:'sobe',t:'Pode subir',d:'Duas sessões seguidas no topo das repetições. Menor carga seguinte, se a técnica estiver boa.'};
+      return{c:'talvez',t:'Topo das repetições',d:'Mais uma sessão assim e pode subir para a menor carga seguinte.'};
+    }
     if(u.res===0||u.res===1)return{c:'rep',t:'Repetir a carga',d:'Topo das repetições, mas com '+u.res+' em reserva.'};
     if(u.res>=2)return{c:'sobe',t:'Pode subir',d:'Topo das repetições com '+(u.res===4?'4 ou mais':u.res)+' em reserva. Menor carga seguinte, se a técnica estiver boa e sem piora de sintoma.'};
     return{c:'talvez',t:'Topo das repetições',d:'Se sobraram 2 ou mais, pode subir para a menor carga seguinte. Com 0 ou 1, repita.'};

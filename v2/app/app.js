@@ -39,10 +39,10 @@ document.body.insertAdjacentHTML('afterbegin',`
 
 <section id="s-diet"><div class="pad">
   <div class="card dit">
-    <div class="lbl">Falar — comida, bebida, sono, dor</div>
-    <textarea id="ditTxt" placeholder="Toque no microfone do teclado e fale: o que comeu e quanto. Ex.: almoço, arroz 200 g e frango 150 g. Tomei chimarrão até as 4. Dormi mal."></textarea>
+    <div class="lbl">${V2.habitos?'Falar — comida, bebida, sono, dor':'Falar — comida, peso, cintura'}</div>
+    <textarea id="ditTxt" placeholder="Toque no microfone do teclado e fale: o que comeu e quanto. Ex.: almoço, arroz 200 g e frango 150 g.${V2.habitos?' Tomei chimarrão até as 4. Dormi mal.':' Pesei 62,1.'}"></textarea>
     <button class="gobtn" id="ditBtn" onclick="enviarDitado()">Enviar</button>
-    <div class="note" style="margin:8px 0 0">Sai com data e hora de agora. O Claude separa comida, bebida, sono, dor e sintomas. Os registros ficam em arquivo público.</div>
+    <div class="note" style="margin:8px 0 0">Sai com data e hora de agora. ${V2.habitos?'O Claude separa comida, bebida, sono, dor e sintomas. Os registros ficam em arquivo público.':'O texto fica em arquivo público: fale só de comida, peso e cintura.'}</div>
     <div class="sendst" style="margin:8px 0 0"></div>
     <div id="ditList"></div>
   </div>
@@ -1288,5 +1288,5 @@ function guardarApp(){
 /* espera fix.js e treino.js; se a página em cache ainda não cita treino.js, busca aqui */
 window.addEventListener('load',function(){
   if(window.Modo)return initApp();
-  var x=document.createElement('script');x.src='app/treino.js?v=1';x.onload=initApp;document.body.appendChild(x);
+  var x=document.createElement('script');x.src=V2.app+'treino.js?v=1';x.onload=initApp;document.body.appendChild(x);
 });

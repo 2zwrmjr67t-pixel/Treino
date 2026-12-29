@@ -7,12 +7,12 @@
 <meta name="robots" content="noindex">
 <title>Painel da semana</title>
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="painel.css?v=2">
+<link rel="stylesheet" href="painel.css?v=3">
 </head>
 <body>
 <header class="topo">
   <div class="quem" role="group" aria-label="Pessoa">
-    <button aria-pressed="true">João</button><button disabled title="Entra na etapa 5, depois do sim dela">Morgana</button>
+    <button data-q="joao" aria-pressed="true">João</button><button data-q="morgana" aria-pressed="false">Morgana</button>
   </div>
   <nav class="sem" aria-label="Semana">
     <button id="ant" aria-label="Semana anterior">←</button><span id="qual" aria-live="polite"></span><button id="prox" aria-label="Próxima semana">→</button>
@@ -21,7 +21,7 @@
 </header>
 <main id="tela"><p class="carga">Carregando os registros…</p></main>
 <div id="dica" role="status" hidden></div>
-<script src="calculo.js?v=2"></script>
-<script src="painel.js?v=2"></script>
+<script src="calculo.js?v=3"></script>
+<script src="painel.js?v=3"></script>
 </body>
 </html>

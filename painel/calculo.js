@@ -21,9 +21,9 @@
   }
 
   /* ---------- qualidade: estimada pelo nome do alimento ---------- */
-  function limpo(n){return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  function limpo(n){return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bsem \w+/g,'')}
   var R={
-    embutido:/presunto|salame|salsich|bacon|linguica|calabresa|pepperoni|mortadela|peito de peru|copa\b/,
+    embutido:/presunto|salam|salsich|bacon|linguica|calabresa|pepperoni|mortadela|peito de peru|copa\b/,
     peixe:/salmao|atum|sushi|sashimi|peixe|tilapia|sardinha|bacalhau|camarao|merluza|pescada/,
     carne:/\bcarne|bovin|entrec|entranha|picanha|costela|\bvazio\b|fraldinha|contrafile|alcatra|patinho|maminha|assado de tira|\bbife|hamburguer|x-salada|cordeiro/,
     naoCarne:/frango|suin|porco|pastel|pizza|pao de hamburguer|peixe/,
@@ -31,18 +31,34 @@
     naoHort:/molho|salada de fruta|salada de batata|maionese|x-salada|tortei|pizza|sopa de/
   };
   function gramas(n){var m=/(\d+(?:[.,]\d+)?)\s*g\b/.exec(limpo(n).replace(/~/g,''));return m?parseFloat(m[1].replace(',','.')):null}
+  /* Fibra: gramas por 100 g e peso padrão da unidade, valores aproximados de tabelas de alimentos. Serve só para a ordem de grandeza. */
+  var FIBRA=[[/psyllium/,80,5],[/chia/,34,10],[/aveia/,9,30],[/feijao|lentilha|grao de bico/,8,80],[/pipoca/,12,30],[/batata palha/,3,25],[/batata.doce/,2.2,100],[/batata|pure/,1.5,100],
+    [/moranga|abobora/,1.7,100],[/aipim|mandioca/,1.6,100],[/pao de queijo|bolinh/,.6,30],[/pao de milho|polenta|cuscuz|milho/,2.2,50],[/pizza/,2,100],[/brownie|chocolate|bombom|cuca|bolo|panetone|torta|crostata/,1.8,50],
+    [/cacetinho|\bpao|\bpaes|baguete|ciabat|bauru|bisnag|sanduiche|x-coracao/,2.3,50],[/tortilha|rap10|wrap/,2.5,36],[/sushi/,1,25],[/arroz|risoto/,1,100],[/massa|lasanha|macarrao/,1.5,120],
+    [/banana/,2,90],[/maca\b/,2.2,150],[/morango/,1.7,12],[/kiwi/,2.7,75],[/manga\b/,1.6,150],[/abacaxi/,1,80],[/sor(bet|vete)|iogurte|suco/,0,0],[/maracuja/,5,50],[/pera\b|pessego|ameixa|laranja|bergamota/,2,130],[/salada de fruta/,1.5,80],
+    [/cenoura/,2.8,50],[/beterraba/,2,40],[/alface|rucula|folhas|salada|pepino|tomate|cebola/,1.4,30],[/brocol|couve|vagem|legume/,3,60],[/pacoca/,5,18]];
+  function fibra(n){
+    var t=0,ult=null;
+    limpo(n).replace(/~/g,'').replace(/(\d),(\d)/g,'$1.$2').split(/[,+:]/).forEach(function(p){
+      var g=gramas(p),r=FIBRA.filter(function(x){return x[0].test(p)})[0];
+      if(!r){if(g&&ult&&!ult.g&&/^[^a-z]*\d+(\.\d+)?\s*g\b/.test(p)){t+=(g-ult.q)*ult.f/100;ult=null}return} /* "Pão (2 fatias, ~100 g)": o peso vem depois da vírgula */
+      var m=/(\d+(?:\.\d+)?)\s*(?:x\b|un|fatia|colher)|^\W*(\d+)\s+[a-z]{3}/.exec(p),c=/1\/2|\bmei[oa]\b/.test(p)?.5:/1\/4/.test(p)?.25:m&&!g?parseFloat(m[1]||m[2]):1;
+      var q=g||(/fatia/.test(p)&&/pao/.test(p)?25:r[2])*c;t+=q*r[1]/100;ult={g:g,q:q,f:r[1]};
+    });
+    return t;
+  }
   function tipo(n){
     var x=limpo(n);return{embutido:R.embutido.test(x),peixe:R.peixe.test(x),
       carne:R.carne.test(x)&&!R.naoCarne.test(x),hort:R.hort.test(x)&&!R.naoHort.test(x)};
   }
   function qualidade(data,ks){
-    var q={dias:0,hortG:0,hortDias:0,embutido:0,carne:0,peixe:0};
+    var q={dias:0,fibra:0,hortG:0,hortDias:0,embutido:0,carne:0,peixe:0};
     ks.forEach(function(k){
       var it=itens(data,k);if(!it.length)return;q.dias++;var v={};
-      it.forEach(function(i){var t=tipo(i.n);['embutido','carne','peixe','hort'].forEach(function(c){if(t[c])v[c]=1});if(t.hort)q.hortG+=gramas(i.n)||40}); /* sem peso no nome: 40 g */
+      it.forEach(function(i){var t=tipo(i.n);['embutido','carne','peixe','hort'].forEach(function(c){if(t[c])v[c]=1});q.fibra+=fibra(i.n);if(t.hort)q.hortG+=gramas(i.n)||40}); /* sem peso no nome: 40 g */
       q.embutido+=v.embutido||0;q.carne+=v.carne||0;q.peixe+=v.peixe||0;q.hortDias+=v.hort||0;
     });
-    q.hortDia=q.dias?q.hortG/q.dias:null;return q;
+    q.hortDia=q.dias?q.hortG/q.dias:null;q.fibraDia=q.dias?q.fibra/q.dias:null;return q;
   }
 
   /* ---------- treinos: a lista limpa é treinos[d].musc do data.json ---------- */
@@ -69,6 +85,8 @@
     return h;
   }
   function topo(e){var m=/(\d+)(?:\s*[–-]\s*(\d+))?/.exec(e.r);return m?+(m[2]||m[1]):null}
+  /* quantas sessões seguidas com a mesma carga, contando a última */
+  function iguais(a){var n=0,i=a.length-1;while(i>=0&&a[i].kg!=null&&a[i].kg===a[a.length-1].kg){n++;i--}return n}
   function cargas(data,trein,cfg,ks){
     var h=historico(data,trein,cfg),o=[];
     cfg.MUSC.forEach(function(m){
@@ -76,7 +94,7 @@
       m.ex.forEach(function(e){
         var a=(h[m.n+'|'+exId(e)]||[]).filter(function(x){return x.d<=ks[ks.length-1]}),u=a[a.length-1];
         if(!u||u.d<ks[0])return;var ant=a[a.length-2]||null,tp=topo(e);quando=u.d;
-        l.push({n:e.n,alvo:e.s+' × '+e.r,kg:u.kg,s:u.s,res:u.res,ant:ant,serie:a.filter(function(x){return x.kg!=null}).slice(-8),
+        l.push({n:e.n,alvo:e.s+' × '+e.r,kg:u.kg,s:u.s,res:u.res,ant:ant,igual:iguais(a),serie:a.filter(function(x){return x.kg!=null}).slice(-8),
           topo:u.s&&tp?u.s.length>=parseInt(e.s,10)&&u.s.every(function(q){return q[0]===u.s[0][0]&&q[1]!=null&&q[1]>=tp}):null});
       });
       if(l.length)o.push({n:m.n,d:quando,ex:l});
@@ -88,7 +106,7 @@
   function medidas(data,campo,ini,fim){return Object.keys(data.health||{}).sort().filter(function(k){return k>=ini&&k<=fim&&data.health[k][campo]!=null}).map(function(k){return{d:k,v:data.health[k][campo]}})}
 
   function semana(o,seg,hoje){
-    var data=o.data,cfg=o.cfg,T=cfg.TARGET,fim=soma(seg,6),todos=dias(seg,7);
+    var data=o.data,cfg=o.cfg,T=cfg.TARGET,G=o.regras||{},fim=soma(seg,6),todos=dias(seg,7);
     var curso=hoje<=fim,ks=todos.filter(function(k){return k<hoje}),ate=curso?hoje:fim; /* hoje ainda está em aberto: fica fora das médias */
     var ds=todos.map(function(k){return k<hoje?dia(data,k):null}),com=ds.filter(Boolean);
     var m={};['k','p','c','f'].forEach(function(x){m[x]=media(com.map(function(d){return d[x]}))});
@@ -96,7 +114,8 @@
     tr.grupos.forEach(function(g){g.previsto=soma(seg,DOW.indexOf(g.l));g.aberto=!g.d&&curso&&g.previsto>=hoje});
     var pes=medidas(data,'peso',seg,ate),cin=medidas(data,'cintura','2000-01-01',ate),sono=medidas(data,'sonoMin',seg,ate),P=cfg.PLANO;
     var r={seg:seg,fim:fim,iso:iso(seg),curso:curso,todos:todos,passados:ks.length,dias:ds,cobertura:com.length,media:m,
-      naMeta:com.filter(function(d){return d.k>=T.kcal}).length,pisoP:com.filter(function(d){return d.p>=T.p}).length,
+      naMeta:com.filter(function(d){return d.k>=T.kcal}).length,pisoP:com.filter(function(d){return d.p>=(G.pisoP||T.p)}).length,
+      naFaixa:com.filter(function(d){return d.k>=T.kcal&&d.k<=T.kcalMax}).length,baixos:G.baixo?com.filter(function(d){return d.k<G.baixo}).map(function(d){return d.d}):[],
       poucas:com.filter(function(d){return d.refeicoes<3}).map(function(d){return d.d}),
       semDieta:ks.filter(function(k){return !dia(data,k)}),
       qualidade:qualidade(data,ks),treinos:tr,cargas:cargas(data,o.treinos,cfg,tk),
@@ -116,6 +135,6 @@
     r.quadro=[4,3,2,1,0].map(function(n){var s=soma(seg,-7*n);return{seg:s,fim:soma(s,6),t:treinos(data,cfg,dias(s,7).filter(function(k){return k<=hoje}))}});
     return r;
   }
-  var api={semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
+  var api={semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,fibra:fibra,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else raiz.Calculo=api;
 })(this);
