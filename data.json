@@ -5771,6 +5771,22 @@
           "c": 38,
           "f": 8,
           "src": "my7ul0hkgtz2ry"
+        },
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 363,
+          "p": 68,
+          "c": 0,
+          "f": 9,
+          "src": "my7z9jltnxfkle"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "my7z9jltnxfkle"
         }
       ]
     }
@@ -6480,10 +6496,10 @@
       "f": 111
     },
     "2026-12-28": {
-      "k": 2712,
-      "p": 184,
-      "c": 314,
-      "f": 74
+      "k": 3357,
+      "p": 259,
+      "c": 376,
+      "f": 83
     }
   },
   "avaliacoesProf": [
@@ -7770,6 +7786,11 @@
       "slot": null,
       "k": 400,
       "obs": "Sem pista de hora para a cuca: usada hora do ts (janta). Sanduíche 'à tarde' = lt. Trecho ilegível 'pobre Maria' não lançado; 'outro conto' lido como nova porção."
+    },
+    "my7z9jltnxfkle": {
+      "d": "2026-12-28",
+      "slot": "janta",
+      "k": 645
     }
   }
 }
