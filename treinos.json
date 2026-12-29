@@ -2854,10 +2854,174 @@
       "texto": "De janta foram 220 g de frango 220 g de arroz",
       "recebido": "2026-12-29T00:38",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my8ke2sv4rvt8a",
+      "d": "2026-12-29",
+      "dia": "Pernas",
+      "ini": "06:54",
+      "dur": 35.0,
+      "ex": [
+        [
+          "Extensora",
+          70.0,
+          1,
+          "ext",
+          [
+            [
+              60.0,
+              10
+            ],
+            [
+              60.0,
+              10
+            ],
+            [
+              70.0,
+              10
+            ],
+            [
+              70.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Extensora unilateral alternada",
+          30.0,
+          1,
+          "extu",
+          [
+            [
+              30.0,
+              12
+            ],
+            [
+              30.0,
+              12
+            ],
+            [
+              30.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Kickback de glúteo na máquina (apoio de ",
+          40.0,
+          1,
+          "kick",
+          [
+            [
+              40.0,
+              12
+            ],
+            [
+              40.0,
+              12
+            ],
+            [
+              40.0,
+              12
+            ],
+            [
+              40.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Abdução de quadril com tronco inclinado",
+          50.0,
+          1,
+          "abdi",
+          [
+            [
+              45.0,
+              12
+            ],
+            [
+              50.0,
+              12
+            ],
+            [
+              50.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Flexora sentada",
+          60.0,
+          1,
+          "flexs",
+          [
+            [
+              60.0,
+              12
+            ],
+            [
+              60.0,
+              12
+            ],
+            [
+              60.0,
+              12
+            ],
+            [
+              60.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Panturrilha na Rotary Calf (Technogym)",
+          70.0,
+          1,
+          "pant",
+          [
+            [
+              70.0,
+              20
+            ],
+            [
+              70.0,
+              20
+            ],
+            [
+              70.0,
+              20
+            ],
+            [
+              70.0,
+              20
+            ]
+          ]
+        ],
+        [
+          "Adução quadril na máquina",
+          50.0,
+          1,
+          "adu",
+          [
+            [
+              50.0,
+              15
+            ],
+            [
+              50.0,
+              15
+            ]
+          ]
+        ]
+      ],
+      "recebido": "2026-12-29T10:29",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798504705
+  "ultimoRelay": 1798540189
 }
