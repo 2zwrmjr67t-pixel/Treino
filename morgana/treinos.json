@@ -2513,10 +2513,111 @@
       "texto": "Café da manhã: café preto",
       "recebido": "2026-12-29T11:03",
       "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "my8upy4cv7mt2y",
+      "d": "2026-12-29",
+      "k": "agua",
+      "ml": 500,
+      "h": "12:18",
+      "recebido": "2026-12-29T15:19",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "my8upzo2he0pu7",
+      "d": "2026-12-29",
+      "k": "agua",
+      "ml": 500,
+      "h": "12:19",
+      "recebido": "2026-12-29T15:19",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "my8uq02ah3de3e",
+      "d": "2026-12-29",
+      "k": "agua",
+      "ml": 500,
+      "h": "12:19",
+      "recebido": "2026-12-29T15:19",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "my8uq0idtka2h1",
+      "d": "2026-12-29",
+      "k": "agua",
+      "ml": 500,
+      "h": "12:19",
+      "recebido": "2026-12-29T15:19",
+      "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my8uqw2pjkpvry",
+      "d": "2026-12-29",
+      "dia": "Inferiores A",
+      "ini": "12:19",
+      "dur": null,
+      "ex": [
+        [
+          "Hip thrust (barra ou máquina)",
+          30.0,
+          1,
+          "ht",
+          [
+            [
+              30.0,
+              8
+            ],
+            [
+              30.0,
+              8
+            ]
+          ]
+        ],
+        [
+          "Stiff com halteres",
+          12.0,
+          0,
+          "stiff"
+        ],
+        [
+          "Cadeira flexora",
+          35.0,
+          0,
+          "flexs"
+        ],
+        [
+          "Abdução de quadril na máquina",
+          55.0,
+          0,
+          "abd"
+        ],
+        [
+          "Prancha alta com toque no ombro",
+          null,
+          0,
+          "ptoque"
+        ]
+      ],
+      "esf": 4,
+      "recebido": "2026-12-29T15:19",
+      "via": "reserva"
+    },
+    {
+      "t": "nota",
+      "id": "my8ur7bmwfg17y",
+      "d": "2026-12-29",
+      "txt": "Sigo no meu ciclo me sentindo meio indisposta",
+      "recebido": "2026-12-29T15:19",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798542220
+  "ultimoRelay": 1798557596
 }

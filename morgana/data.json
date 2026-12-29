@@ -3452,7 +3452,8 @@
       "musc": "Inferiores A"
     },
     "2026-12-29": {
-      "musc": "Superiores A · Costas"
+      "musc": "Superiores A · Costas",
+      "esforco": 4
     }
   },
   "exames": [],
@@ -4389,6 +4390,36 @@
       "d": "2026-12-29",
       "slot": "cafe",
       "k": 2
+    },
+    "my8upy4cv7mt2y": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my8upzo2he0pu7": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my8uq02ah3de3e": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my8uq0idtka2h1": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my8uqw2pjkpvry": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my8ur7bmwfg17y": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {
@@ -4596,5 +4627,41 @@
       "c": 53,
       "f": 9
     }
+  },
+  "habitos": {
+    "2026-12-29": [
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "12:18",
+        "src": "my8upy4cv7mt2y"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "12:19",
+        "src": "my8upzo2he0pu7"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "12:19",
+        "src": "my8uq02ah3de3e"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "12:19",
+        "src": "my8uq0idtka2h1"
+      }
+    ]
+  },
+  "notas": {
+    "2026-12-29": [
+      {
+        "txt": "Sigo no meu ciclo me sentindo meio indisposta",
+        "src": "my8ur7bmwfg17y"
+      }
+    ]
   }
 }
