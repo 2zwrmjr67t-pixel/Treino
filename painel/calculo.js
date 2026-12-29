@@ -105,6 +105,13 @@
   /* ---------- corpo e recuperação ---------- */
   function medidas(data,campo,ini,fim){return Object.keys(data.health||{}).sort().filter(function(k){return k>=ini&&k<=fim&&data.health[k][campo]!=null}).map(function(k){return{d:k,v:data.health[k][campo]}})}
 
+  /* sono do dia em que acordou, só de habitos: minutos do relógio, se houver; senão, os ditados. A nota ditada é mantida. */
+  var SONO=420; /* meta: 7 h ou mais */
+  function sonoDe(data,k){
+    var h=((data.habitos||{})[k]||[]).filter(function(x){return x.k==='sono'});if(!h.length)return null;
+    var m=h.filter(function(x){return x.min!=null}),w=m.filter(function(x){return /^watch-/.test(x.src||'')}).pop()||m.pop(),n=h.filter(function(x){return x.nota}).pop();
+    return{d:k,min:w?w.min:null,nota:n?n.nota:null};
+  }
   function semana(o,seg,hoje){
     var data=o.data,cfg=o.cfg,T=cfg.TARGET,G=o.regras||{},fim=soma(seg,6),todos=dias(seg,7);
     var curso=hoje<=fim,ks=todos.filter(function(k){return k<hoje}),ate=curso?hoje:fim; /* hoje ainda está em aberto: fica fora das médias */
@@ -112,31 +119,52 @@
     var m={};['k','p','c','f'].forEach(function(x){m[x]=media(com.map(function(d){return d[x]}))});
     var tk=todos.filter(function(k){return k<=ate}),tr=treinos(data,cfg,tk);
     tr.grupos.forEach(function(g){g.previsto=soma(seg,DOW.indexOf(g.l));g.aberto=!g.d&&curso&&g.previsto>=hoje});
-    var pes=medidas(data,'peso',seg,ate),cin=medidas(data,'cintura','2000-01-01',ate),sono=medidas(data,'sonoMin',seg,ate),P=cfg.PLANO;
+    var pes=medidas(data,'peso',seg,ate),cin=medidas(data,'cintura','2000-01-01',ate),P=cfg.PLANO;
     var r={seg:seg,fim:fim,iso:iso(seg),curso:curso,todos:todos,passados:ks.length,dias:ds,cobertura:com.length,media:m,
       naMeta:com.filter(function(d){return d.k>=T.kcal}).length,pisoP:com.filter(function(d){return d.p>=(G.pisoP||T.p)}).length,
       naFaixa:com.filter(function(d){return d.k>=T.kcal&&d.k<=T.kcalMax}).length,baixos:G.baixo?com.filter(function(d){return d.k<G.baixo}).map(function(d){return d.d}):[],
       poucas:com.filter(function(d){return d.refeicoes<3}).map(function(d){return d.d}),
       semDieta:ks.filter(function(k){return !dia(data,k)}),
       qualidade:qualidade(data,ks),treinos:tr,cargas:cargas(data,o.treinos,cfg,tk),
-      peso:{n:pes.length,media:media(pes.map(function(x){return x.v})),lista:pes},cintura:cin[cin.length-1]||null,
-      sono:sono.length?{n:sono.length,min:media(sono.map(function(x){return x.v}))}:null};
-    /* recuperação: hábitos ditados e esforço (app V2). O sono antigo, em health, só vale onde não há ditado. */
+      peso:{n:pes.length,media:media(pes.map(function(x){return x.v})),lista:pes},cintura:cin[cin.length-1]||null,sono:null};
+    /* recuperação: hábitos e esforço. O sono antigo, em health.sonoMin, não é confiável e não entra. */
     var hb=[],es=[];tk.forEach(function(k){((data.habitos||{})[k]||[]).forEach(function(h){hb.push({d:k,h:h})});var e=((data.treinos||{})[k]||{}).esforco;if(e!=null)es.push(e)});
-    var sn=hb.filter(function(x){return x.h.k==='sono'}),mi=sn.filter(function(x){return x.h.min!=null}).map(function(x){return x.h.min});
-    if(sn.length)r.sono={n:sn.length,min:media(mi),nMin:mi.length,mal:sn.filter(function(x){return x.h.nota==='mal'}).length};
+    var sn=tk.map(function(k){return sonoDe(data,k)}).filter(Boolean),cm=sn.filter(function(x){return x.min!=null}),mi=cm.map(function(x){return x.min});
+    if(sn.length)r.sono={n:sn.length,min:media(mi),nMin:mi.length,meta:mi.filter(function(v){return v>=SONO}).length,curta:cm.slice().sort(function(a,b){return a.min-b.min})[0]||null,mal:sn.filter(function(x){return x.nota==='mal'}).length};
     r.esforco=es.length?{n:es.length,media:media(es)}:null;
     var cf={};hb.forEach(function(x){if(/^(cafe|chimarrao|pre)$/.test(x.h.k)&&x.h.h&&!(cf[x.d]>x.h.h))cf[x.d]=x.h.h});
     var cd=Object.keys(cf);r.cafeina=cd.length?{n:cd.length,tarde:cd.map(function(k){return cf[k]}).sort().pop()}:null;
     var ag={};hb.forEach(function(x){if(x.h.k==='agua')ag[x.d]=(ag[x.d]||0)+x.h.ml});
     var ad=Object.keys(ag);r.agua=ad.length?{n:ad.length,media:media(ad.map(function(k){return ag[k]}))}:null;
+    /* um valor por dia, para as linhas da semana e os gráficos */
+    r.diario=todos.map(function(k){
+      if(k>ate)return{};var t=(data.treinos||{})[k]||{},s=sonoDe(data,k),w=(data.health||{})[k]||{};
+      return{sono:s&&s.min,nota:s&&s.nota,agua:ag[k]||null,cafeina:cf[k]||null,
+        esforco:t.esforco!=null?t.esforco:null,musc:feitosNo(data,k),cardio:t.cardio||null,peso:w.peso!=null?w.peso:null,cintura:w.cintura!=null?w.cintura:null};
+    });
     r.antesDoPlano=!!(P&&fim<P.inicio);
     if(P&&!r.antesDoPlano)r.plano={sem:Math.min(P.semanas,Math.max(1,Math.floor(entre(P.inicio,ate)/7)+1)),de:P.semanas,prox:P.marcos.filter(function(x){return x.d>ate})[0]||null};
     r.quadro=[4,3,2,1,0].map(function(n){var s=soma(seg,-7*n);return{seg:s,fim:soma(s,6),t:treinos(data,cfg,dias(s,7).filter(function(k){return k<=hoje}))}});
     return r;
   }
+  /* histórico: n semanas completas, a última terminando antes de hoje. Semana sem dado fica null, nunca zero. */
+  function serie(o,hoje,n){
+    var fim=soma(segunda(hoje),-7),v=[];
+    for(var i=n-1;i>=0;i--){var r=semana(o,soma(fim,-7*i),hoje),c=r.diario.filter(function(x){return x.cintura!=null}).pop();
+      v.push({seg:r.seg,fim:r.fim,iso:r.iso,cobertura:r.cobertura,k:r.media.k,p:r.media.p,treinos:r.treinos.feitos||null,previstos:r.treinos.previstos,grupos:r.treinos.grupos,peso:r.peso.media,pesagens:r.peso.n,cintura:c?c.cintura:null,sono:r.sono?r.sono.min:null,noites:r.sono?r.sono.nMin||r.sono.n:0,esforco:r.esforco?r.esforco.media:null})}
+    return v;
+  }
+  /* marcos do plano, com a data exata e a posição na régua do plano (0 a 1) */
+  function marcos(cfg,hoje){
+    var P=cfg.PLANO;if(!P)return null;var t=P.semanas*7,pos=function(d){return Math.max(0,Math.min(1,entre(P.inicio,d)/t))};
+    return{inicio:P.inicio,fim:soma(P.inicio,t),semanas:P.semanas,hoje:pos(hoje),lista:P.marcos.map(function(m){return{d:m.d,sem:m.sem,t:m.t,o:m.o,pos:pos(m.d),passou:m.d<=hoje}})};
+  }
+  function evolucao(o,ini,fim){
+    var h=historico(o.data,o.treinos,o.cfg);
+    return o.cfg.MUSC.map(function(m){return{n:m.n,ex:m.ex.map(function(e){return{n:e.n,pts:(h[m.n+'|'+exId(e)]||[]).filter(function(x){return x.kg!=null&&x.d>=ini&&x.d<=fim}).map(function(x){return{d:x.d,kg:x.kg}})}}).filter(function(e){return e.pts.length>1})}}).filter(function(m){return m.ex.length});
+  }
   /* o que não está em TARGET. Da Morgana, vem do plano dela (metaNota do config.js e dias abaixo de 1.400). */
   var REGRAS={joao:{},morgana:{pisoP:120,p:[125,135],f:[50,60],baixo:1400}};
-  var api={REGRAS:REGRAS,semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,fibra:fibra,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
+  var api={SONO:SONO,REGRAS:REGRAS,serie:serie,marcos:marcos,evolucao:evolucao,semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,fibra:fibra,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else raiz.Calculo=api;
 })(this);

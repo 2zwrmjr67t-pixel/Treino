@@ -3,11 +3,11 @@
 
 Uso: python3 scripts/testes.py   (a partir da raiz do repo)
 """
-import copy, json, os, sys, tempfile, unittest
+import contextlib, copy, io, json, os, sys, tempfile, unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "scripts"))
-import aplicar, consolidar, ingest
+import aplicar, consolidar, importar_sono, ingest
 from pendentes import pendentes
 
 TREINO_V1 = {"v": 1, "t": "treino", "id": "a1", "d": "2026-12-28", "dia": "Peito", "ini": "07:00", "dur": 40,
@@ -130,6 +130,25 @@ class Aplicar(unittest.TestCase):
     def test_morgana_recusada(self):
         self.assertTrue(self.aplica([{"d": "2026-12-28", "k": "sono", "nota": "mal"}], "morgana"))
         self.assertEqual(self.aplica(None, "morgana"), [])
+
+    def sono(self, *linhas):
+        with open("s.csv", "w") as f:
+            f.write("\n".join(("data,dormido_min,acordado_min,rem_min,core_min,profundo_min,inicio,inicio_estimado",) + linhas))
+        with contextlib.redirect_stdout(io.StringIO()):
+            return importar_sono.main(["s.csv"])
+
+    def test_importar_sono(self):
+        self.aplica([{"d": "2026-12-28", "k": "sono", "min": 300, "nota": "mal"}, {"d": "2026-12-28", "k": "agua", "ml": 500}])
+        mg = open("morgana/data.json").read()
+        self.assertEqual([self.sono("2026-12-28,400,20,100,250,50,22:00,sim") for _ in range(2)], [0, 0])
+        h = json.load(open("data.json"))["habitos"]["2026-12-28"]
+        self.assertEqual([x["k"] for x in h], ["agua", "sono"])
+        self.assertEqual((h[1]["min"], h[1]["nota"], h[1]["src"]), (400, "mal", "watch-2026-12-28"))
+        antes = open("data.json").read()
+        for ruim in ("2026-12-29,400,20,100,250,99,,", "2026-12-29,5,0,5,0,0,,", "ontem,400,20,100,250,50,,"):
+            self.assertEqual(self.sono("2026-12-27,400,20,100,250,50,,", ruim), 1)
+        self.assertEqual(open("data.json").read(), antes)
+        self.assertEqual(open("morgana/data.json").read(), mg)
 
 
 if __name__ == "__main__":

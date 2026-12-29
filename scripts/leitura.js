@@ -37,11 +37,13 @@ function indicadores(q,seg){
   if(r.cintura){p('cintura',kg(r.cintura.v).replace('kg','cm'));p('cintura_idade',C.entre(r.cintura.d,r.fim)+' dias','a cada 14 dias')}
   if(r.esforco)p('esforco',n(r.esforco.media,1)+' de 5');
   if(r.agua)p('agua',n(r.agua.media/1000,1)+' L por dia com registro');if(r.cafeina)p('cafeina',r.cafeina.tarde);
+  const S=q==='joao'&&r.sono&&r.sono.nMin?r.sono:null,hm=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'),MS=C.SONO/60+' h ou mais'; /* só o João autorizou; estágios ficam fora */
+  if(S){p('sono',hm(Math.round(S.min))+' por noite',MS);p('noites',S.nMin+(S.nMin===1?' noite':' noites'));p('noites_meta',`${S.meta} de ${S.nMin} noites`,MS);p('sono_curta',hm(S.curta.min)+' em '+dm(S.curta.d),MS)}
   const cg=[];r.cargas.forEach(t=>t.ex.forEach(e=>{if(e.kg==null)return;const k='carga:'+t.n+':'+e.n,a=e.ant&&e.ant.kg;p(k,a!=null&&a!==e.kg?kg(a)+' → '+kg(e.kg):kg(e.kg));if(e.igual>=3)p('sessoes:'+t.n+':'+e.n,e.igual+' sessões com a mesma carga');
     cg.push({treino:t.n,exercicio:e.n,previsto:e.alvo,kg:e.kg,antes:a,series:e.s,reserva:e.res,topo:e.topo,iguais:e.igual})}));
   const falta=[];if(r.semDieta.length)falta.push('dieta em '+r.semDieta.map(dm).join(', '));if(r.poucas.length)falta.push('menos de três refeições em '+r.poucas.map(dm).join(', '));
   if(r.peso.n<3)falta.push(r.peso.n?r.peso.n+' de 3 pesagens':'nenhuma pesagem');if(!r.cintura||r.cintura.d<r.seg)falta.push('cintura');
-  r.treinos.grupos.filter(g=>!g.d).forEach(g=>falta.push(g.n));if(!r.esforco)falta.push('esforço');
+  r.treinos.grupos.filter(g=>!g.d).forEach(g=>falta.push(g.n));if(!r.esforco)falta.push('esforço');if(q==='joao'&&!S)falta.push('sono');
   return{r,ch,falta,cargas:cg};
 }
 function numeros(seg){
@@ -52,7 +54,7 @@ function numeros(seg){
   return o;
 }
 /* ---------- gravar ---------- */
-const PROIBIDO=/sintoma|\bdor(es)?\b|ci[aá]tic|lombar|cervical|h[eé]rnia|azia|refluxo|\bg[aá]s(es)?\b|incha|estufa|reten[cç]|ciclo|menstru|tpm\b|gravid|exame|sangue|m[eé]dic|rem[eé]di|medicament|horm[oô]n|testosterona|durateston|hemogenin|anabol|cardiolog|libido|pr[oó]tese|ansied|depress/i;
+const PROIBIDO=/sintoma|\bdor(es)?\b|ci[aá]tic|lombar|cervical|h[eé]rnia|azia|refluxo|\bg[aá]s(es)?\b|incha|estufa|reten[cç]|ciclo|menstru|tpm\b|gravid|exame|sangue|m[eé]dic|rem[eé]di|medicament|horm[oô]n|testosterona|durateston|hemogenin|anabol|cardiolog|libido|pr[oó]tese|ansied|depress|ronc|apneia|card[ií]ac|press[aã]o arterial/i;
 const CAMPOS=['conclusao','foi_bem','falhou','recomendacao','status_anterior','confianca'];
 function gravar(arq,subst){
   const e=[],ent=JSON.parse(fs.readFileSync(arq,'utf8'));

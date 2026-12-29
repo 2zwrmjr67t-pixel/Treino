@@ -25,4 +25,11 @@ recusa('caminho no lugar da data',j=>j.segunda='../data','segunda-feira');
  ok('palavras comuns passam',(()=>{const k=base();k.joao.conclusao='As cargas e o corredor vão bem.';return roda(k,'--substituir')[0]===0})());
  ok('não sobrescreve sem pedido',roda(j)[0]===1);
  ok('só mexe em analises/',['data.json','treinos.json','morgana/data.json','config.js'].every(f=>fs.readFileSync(path.join(T,f)).equals(fs.readFileSync(path.join(raiz,f)))));}
+/* sono: só do João, só de habitos, uma noite por dia */
+{const muda=(f,g)=>{const a=path.join(T,f),d=JSON.parse(fs.readFileSync(a));g(d);fs.writeFileSync(a,JSON.stringify(d))},num=()=>JSON.parse(spawnSync('node',['scripts/leitura.js','numeros','2026-12-21'],{cwd:T,env:{...process.env,HOJE:'2026-12-29'},encoding:'utf8'}).stdout);
+ const zera=d=>{d.habitos={};for(let i=21;i<28;i++)(d.health['2026-12-'+i]=d.health['2026-12-'+i]||{}).sonoMin=300};
+ muda('data.json',zera);let r=num().joao;ok('sem noite: sem chave, em faltando, ignora health.sonoMin',!Object.keys(r.chaves).some(k=>/sono|noites/.test(k))&&r.faltando.includes('sono'),JSON.stringify(r.chaves));
+ const reg=d=>{d.habitos={'2026-12-21':[{k:'sono',min:350,src:'watch-2026-12-21'},{k:'sono',min:480,nota:'mal',src:'x'}],'2026-12-22':[{k:'sono',min:420,src:'y'}],'2026-12-23':[{k:'sono',nota:'bem',src:'z'}]}};
+ muda('data.json',reg);r=num().joao;const c=r.chaves;ok('sono: média, noites, meta e mais curta',c.sono[0]==='6 h 25 por noite'&&c.sono[1]==='7 h ou mais'&&c.noites[0]==='2 noites'&&c.noites_meta[0]==='1 de 2 noites'&&c.sono_curta[0]==='5 h 50 em 21/12'&&!r.faltando.includes('sono'),JSON.stringify([c.sono,c.noites,c.noites_meta,c.sono_curta]));
+ muda('morgana/data.json',reg);r=num().morgana;ok('sono da Morgana nunca entra',!/sono|noite/.test(JSON.stringify(r)),'');}
 fs.rmSync(T,{recursive:true});console.log(mal?mal+' falhas':'OK');process.exit(mal?1:0);

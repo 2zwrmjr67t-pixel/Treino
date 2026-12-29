@@ -2,26 +2,36 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a10">
 <meta name="robots" content="noindex">
-<title>Painel da semana</title>
+<title>Performance</title>
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="painel.css?v=4">
+<link rel="stylesheet" href="painel.css?v=5">
 </head>
 <body>
-<header class="topo">
-  <div class="quem" role="group" aria-label="Pessoa">
-    <button data-q="joao" aria-pressed="true">João</button><button data-q="morgana" aria-pressed="false">Morgana</button>
-  </div>
-  <nav class="sem" aria-label="Semana">
-    <button id="ant" aria-label="Semana anterior">←</button><span id="qual" aria-live="polite"></span><button id="prox" aria-label="Próxima semana">→</button>
+<aside id="lado">
+  <div class="marca"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M0 22l3-7h6l-3 7zM8 22l6-14h6l-6 14zM16 22L25.5 0h4.5L23 22z"/></svg><b>Performance</b></div>
+  <div class="quem" role="group" aria-label="Pessoa"><button data-q="joao" aria-pressed="true">João</button><button data-q="morgana" aria-pressed="false">Morgana</button></div>
+  <nav aria-label="Painel">
+    <button data-v="semana" aria-pressed="true"><i aria-hidden="true">S</i><span>Semana</span></button>
+    <button data-v="hist" aria-pressed="false"><i aria-hidden="true">H</i><span>Histórico</span></button>
+    <div id="indice"></div>
   </nav>
-  <p id="plano"></p>
-</header>
-<main id="tela"><p class="carga">Carregando os registros…</p></main>
+  <div class="base"><button id="cmd"><span>Comandos</span><kbd>⌘K</kbd></button></div>
+</aside>
+<div id="palco">
+  <header class="topo">
+    <button id="dobra" class="ic" aria-label="Recolher a barra lateral" aria-expanded="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2.5"/><path d="M7 3v12"/></svg></button>
+    <div class="tit"><h1 id="qual"></h1><p id="plano"></p></div>
+    <div class="acoes" id="acoes"></div>
+  </header>
+  <main id="tela"><p class="carga">Carregando os registros…</p></main>
+</div>
 <div id="dica" role="status" hidden></div>
-<script src="calculo.js?v=4"></script>
-<script src="painel.js?v=4"></script>
+<dialog id="paleta" aria-label="Comandos"><input id="busca" placeholder="O que queres ver?" aria-label="Buscar comando" autocomplete="off"><ul id="cmds"></ul></dialog>
+<script src="calculo.js?v=5"></script>
+<script src="painel.js?v=5"></script>
 </body>
 </html>
