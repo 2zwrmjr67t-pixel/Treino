@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0f1012">
+<meta name="theme-color" content="#0d0c0a">
 <meta name="robots" content="noindex">
-<title>Performance</title>
+<title>Protocolo</title>
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="painel.css?v=6">
+<link rel="stylesheet" href="painel.css?v=7">
 <script>try{if(localStorage.getItem('painelClaro'))document.documentElement.dataset.tema='claro'}catch(e){}if(/^#morgana/.test(location.hash))document.documentElement.dataset.pessoa='morgana'</script>
 </head>
 <body>
 <aside id="lado">
-  <div class="marca"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M0 22l3-7h6l-3 7zM8 22l6-14h6l-6 14zM16 22L25.5 0h4.5L23 22z"/></svg><b>Performance</b></div>
-  <div class="quem" role="group" aria-label="Pessoa"><button data-q="joao" aria-pressed="true">João</button><button data-q="morgana" aria-pressed="false">Morgana</button></div>
+  <div class="marca">Protocolo <strong class="nome">Guilherme</strong></div>
+  <div class="quem" role="group" aria-label="Pessoa"><button data-q="joao" aria-pressed="true">Guilherme</button><button data-q="morgana" aria-pressed="false">Morgana</button></div>
   <nav aria-label="Painel">
     <button data-v="semana" aria-pressed="true"><i aria-hidden="true">S</i><span>Semana</span></button>
     <button data-v="hist" aria-pressed="false"><i aria-hidden="true">H</i><span>Histórico</span></button>
@@ -25,7 +25,7 @@
 <div id="palco">
   <header class="topo">
     <button id="dobra" class="ic" aria-label="Recolher a barra lateral" aria-expanded="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2.5"/><path d="M7 3v12"/></svg></button>
-    <span id="nome"></span>
+    <span id="nome" class="nome"></span>
     <div class="tit"><h1 id="qual"></h1><p id="plano"></p></div>
     <div class="acoes" id="acoes"></div>
   </header>
@@ -33,7 +33,7 @@
 </div>
 <div id="dica" role="status" hidden></div>
 <dialog id="paleta" aria-label="Comandos"><input id="busca" placeholder="O que queres ver?" aria-label="Buscar comando" autocomplete="off"><ul id="cmds"></ul></dialog>
-<script src="calculo.js?v=6"></script>
-<script src="painel.js?v=6"></script>
+<script src="calculo.js?v=7"></script>
+<script src="painel.js?v=7"></script>
 </body>
 </html>

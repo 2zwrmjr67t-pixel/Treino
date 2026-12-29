@@ -26,7 +26,8 @@ function indicadores(q,seg){
     p('proteina',n(r.media.p)+' g por dia',(G.pisoP?'mínimo '+G.pisoP:'piso '+T.p)+' g');p('dias_proteina',dias(r.pisoP,c),(G.pisoP||T.p)+' g');
     p('carboidrato',n(r.media.c)+' g por dia',T.c+' g');if(r.media.c<T.c)p('carboidrato_falta',n(T.c-r.media.c)+' g por dia');
     p('gordura',n(r.media.f)+' g por dia',G.f?G.f.join(' a ')+' g':'até '+T.f+' g');
-    p('hortalica',n(Q.hortDia)+' g por dia');p('dias_hortalica',dias(Q.hortDias,Q.dias));p('dias_embutido',dias(Q.embutido,Q.dias));p('dias_carne',dias(Q.carne,Q.dias));p('dias_peixe',dias(Q.peixe,Q.dias));p('fibra','cerca de '+n(Q.fibraDia)+' g por dia');
+    const mh=C.QUALI[q].hort;p('hortalica',n(Q.hortDia)+' g por dia',mh&&mh+' g por dia');p('dias_hortalica',dias(Q.hortDias,Q.dias),mh&&'todo dia');p('dias_embutido',dias(Q.embutido,Q.dias),'até metade dos dias');p('embutido_manha',dias(Q.embManha,Q.dias));p('embutido_so_manha',dias(Q.embSoManha,Q.dias));
+    for(const [s,t] of [['lm','lanche_manha'],['lt','lanche_tarde'],['ceia','ceia']])p('dias_'+t,dias(r.dias.filter(d=>d&&(o.data.diet[d.d][s]||[]).length).length,c));p('dias_carne',dias(Q.carne,Q.dias));p('dias_peixe',dias(Q.peixe,Q.dias));p('fibra','cerca de '+n(Q.fibraDia)+' g por dia');
     const SL={cafe:'cafe',lm:'manha',almoco:'almoco',lt:'tarde',janta:'jantar',ceia:'ceia'},com=r.dias.filter(Boolean).map(d=>d.d);
     for(const s in SL){const t=com.map(k=>(o.data.diet[k][s]||[]).reduce((a,i)=>a+(i.p||0),0));if(t.some(Boolean))p('proteina_'+SL[s],n(t.reduce((a,b)=>a+b,0)/c)+' g por dia')}
   }
@@ -38,24 +39,31 @@ function indicadores(q,seg){
   if(r.esforco)p('esforco',n(r.esforco.media,1)+' de 5');
   if(r.agua)p('agua',n(r.agua.media/1000,1)+' L por dia com registro');if(r.cafeina)p('cafeina',r.cafeina.tarde);
   const S=q==='joao'&&r.sono&&r.sono.nMin?r.sono:null,hm=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'),MS=C.SONO/60+' h ou mais'; /* só o João autorizou; estágios ficam fora */
-  if(S){p('sono',hm(Math.round(S.min))+' por noite',MS);p('noites',S.nMin+(S.nMin===1?' noite':' noites'));p('noites_meta',`${S.meta} de ${S.nMin} noites`,MS);p('sono_curta',hm(S.curta.min)+' em '+dm(S.curta.d),MS)}
+  if(S){p('sono',hm(Math.round(S.min))+' por noite',MS);p('noites',S.nMin+(S.nMin===1?' noite':' noites'));p('noites_meta',`${S.meta} de ${S.nMin} noites`,MS);p('sono_longa',hm(Math.max(...r.diario.map(d=>d.sono||0))));p('sono_curta',hm(S.curta.min)+' em '+dm(S.curta.d),MS)}
   const cg=[];r.cargas.forEach(t=>t.ex.forEach(e=>{if(e.kg==null)return;const k='carga:'+t.n+':'+e.n,a=e.ant&&e.ant.kg;p(k,a!=null&&a!==e.kg?kg(a)+' → '+kg(e.kg):kg(e.kg));if(e.igual>=3)p('sessoes:'+t.n+':'+e.n,e.igual+' sessões com a mesma carga');
     cg.push({treino:t.n,exercicio:e.n,previsto:e.alvo,kg:e.kg,antes:a,series:e.s,reserva:e.res,topo:e.topo,iguais:e.igual})}));
   const falta=[];if(r.semDieta.length)falta.push('dieta em '+r.semDieta.map(dm).join(', '));if(r.poucas.length)falta.push('menos de três refeições em '+r.poucas.map(dm).join(', '));
   if(r.peso.n<3)falta.push(r.peso.n?r.peso.n+' de 3 pesagens':'nenhuma pesagem');if(!r.cintura||r.cintura.d<r.seg)falta.push('cintura');
   r.treinos.grupos.filter(g=>!g.d).forEach(g=>falta.push(g.n));if(!r.esforco)falta.push('esforço');if(q==='joao'&&!S)falta.push('sono');
-  return{r,ch,falta,cargas:cg};
+  /* o cardápio da semana, para a crítica citar o alimento e a refeição de verdade */
+  const RF={cafe:'café',lm:'manhã',almoco:'almoço',lt:'tarde',janta:'jantar',ceia:'ceia'},cardapio={};
+  r.dias.filter(Boolean).forEach(d=>{cardapio[dm(d.d)]=Object.fromEntries(Object.keys(RF).filter(s=>(o.data.diet[d.d][s]||[]).length).map(s=>[RF[s],o.data.diet[d.d][s].map(i=>i.n)]))});
+  /* o que não pode passar em silêncio */
+  const w=c?C.fraca(Q,q):{},fr={qualidade:!!(w.embutido||w.hort),dieta:!!c&&(r.media.k<T.kcal||r.media.p<(G.pisoP||T.p)),treino:r.treinos.grupos.some(g=>!g.d),sono:!!S&&S.min<C.SONO};
+  const temas=[...(S?['sono']:[]),...(c?['dieta','qualidade']:[]),'treino',...(cg.length?['cargas']:[])];
+  return{r,ch,falta,cargas:cg,cardapio,fraco:fr,temas};
 }
 function numeros(seg){
   const o={hoje:HOJE,semana:C.iso(seg)};
   for(const q in BASE){const s=[0,-7,-14].map(d=>C.soma(seg,d)).map(x=>({x,...indicadores(q,x)}));
-    o[q]={plano:s[0].r.plano||null,chaves:s[0].ch,faltando:s[0].falta,treinos:s[0].r.treinos.grupos.map(g=>g.n+': '+(g.d?dm(g.d):'sem registro')),dias_abaixo:s[0].r.baixos.map(dm),cargas:s[0].cargas,
+    o[q]={plano:s[0].r.plano||null,chaves:s[0].ch,faltando:s[0].falta,treinos:s[0].r.treinos.grupos.map(g=>g.n+': '+(g.d?dm(g.d):'sem registro')),dias_abaixo:s[0].r.baixos.map(dm),cargas:s[0].cargas,cardapio:s[0].cardapio,temas_obrigatorios:s[0].temas,pontos_fracos:Object.keys(s[0].fraco).filter(k=>s[0].fraco[k]),
       antes:s.slice(1).map(y=>({semana:C.iso(y.x),chaves:Object.fromEntries(Object.entries(y.ch).filter(([k])=>!/^(carga|sessoes|semanas):/.test(k))),faltando:y.falta}))}}
   return o;
 }
 /* ---------- gravar ---------- */
 const PROIBIDO=/sintoma|\bdor(es)?\b|ci[aá]tic|lombar|cervical|h[eé]rnia|azia|refluxo|\bg[aá]s(es)?\b|incha|estufa|reten[cç]|ciclo|menstru|tpm\b|gravid|exame|sangue|m[eé]dic|rem[eé]di|medicament|horm[oô]n|testosterona|durateston|hemogenin|anabol|cardiolog|libido|pr[oó]tese|ansied|depress|ronc|apneia|card[ií]ac|press[aã]o arterial/i;
-const CAMPOS=['conclusao','foi_bem','falhou','recomendacao','status_anterior','confianca'];
+const CAMPOS=['conclusao','foi_bem','falhou','recomendacao','status_anterior','confianca','temas'];
+const DEQUAL=/^(dias_embutido|embutido_manha|hortalica|dias_hortalica|fibra)$/;
 function gravar(arq,subst){
   const e=[],ent=JSON.parse(fs.readFileSync(arq,'utf8'));
   if(!/^\d{4}-\d\d-\d\d$/.test(ent.segunda||'')||C.segunda(ent.segunda)!==ent.segunda)return['segunda: use a data da segunda-feira da semana, AAAA-MM-DD'];
@@ -64,7 +72,7 @@ function gravar(arq,subst){
   const iso=C.iso(ent.segunda),out={semana:iso,periodo:[ent.segunda,C.soma(ent.segunda,6)],gerado:HOJE};
   for(const q in BASE){
     const a=ent[q];if(!a||typeof a!=='object'){e.push(q+': bloco ausente');continue}
-    const {ch,falta}=indicadores(q,ent.segunda);
+    const {ch,falta,fraco,temas}=indicadores(q,ent.segunda);
     /* texto: preenche {chave}; número digitado é recusado, salvo onde é instrução (livre) */
     const tx=(onde,v,max,livre)=>{
       if(typeof v!=='string'||!v.trim()){e.push(`${q}.${onde}: texto ausente`);return ''}
@@ -80,11 +88,17 @@ function gravar(arq,subst){
     Object.keys(a).forEach(k=>{if(!CAMPOS.includes(k))e.push(`${q}: campo desconhecido ${k}`)});
     const b={conclusao:tx('conclusao',a.conclusao,140)};
     if(!Array.isArray(a.foi_bem)||a.foi_bem.length>3)e.push(q+'.foi_bem: lista de 0 a 3');else b.foi_bem=a.foi_bem.map((x,i)=>tx('foi_bem['+i+']',x,160));
-    if(!Array.isArray(a.falhou)||a.falhou.length>3)e.push(q+'.falhou: lista de 0 a 3');else b.falhou=a.falhou.map((x,i)=>{
+    if(!Array.isArray(a.falhou)||a.falhou.length>4)e.push(q+'.falhou: lista de 0 a 4');else b.falhou=a.falhou.map((x,i)=>{
       const f={o_que:tx(`falhou[${i}].o_que`,x&&x.o_que,120)};if(!x||!ch[x.chave])e.push(`${q}.falhou[${i}]: chave inexistente (${x&&x.chave})`);else{f.numero=ch[x.chave][0];if(ch[x.chave][1])f.meta=ch[x.chave][1]}return f});
     const r=a.recomendacao||{},nada=r.acao==='Não mudar nada.';
     b.recomendacao={acao:tx('recomendacao.acao',r.acao,220,true),motivo:tx('recomendacao.motivo',r.motivo,220)};
     if(!nada){b.recomendacao.prazo=tx('recomendacao.prazo',r.prazo,60,true);b.recomendacao.quando_parar=tx('recomendacao.quando_parar',r.quando_parar,140,true)}
+    if(fraco.qualidade&&Array.isArray(a.falhou)&&!a.falhou.some(x=>x&&DEQUAL.test(x.chave)))e.push(q+'.falhou: a qualidade da dieta ficou fraca e precisa aparecer (dias_embutido ou hortalica)');
+    /* crítica por tema: obrigatória onde há dado; "faca" obrigatório onde há ponto fraco */
+    const tm=a.temas&&typeof a.temas==='object'?a.temas:{},pode=[...temas,'corpo'];b.temas={};
+    Object.keys(tm).forEach(k=>{if(!pode.includes(k))e.push(`${q}.temas: tema não aceito nesta semana: ${k}`)});
+    pode.forEach(k=>{const t=tm[k];if(!t){if(k!=='corpo')e.push(`${q}.temas.${k}: falta a crítica ({"critica":"...","faca":"..."})`);return}
+      b.temas[k]={critica:tx(`temas.${k}.critica`,t.critica,380)};if(t.faca)b.temas[k].faca=tx(`temas.${k}.faca`,t.faca,260,true);else if(fraco[k])e.push(`${q}.temas.${k}.faca: ponto fraco pede uma saída concreta`)});
     if(a.status_anterior)b.status_anterior=tx('status_anterior',a.status_anterior,200);
     if(!['alta','média','baixa'].includes(a.confianca))e.push(q+'.confianca: alta, média ou baixa');b.confianca=a.confianca;b.dados_faltando=falta;out[q]=b;
   }

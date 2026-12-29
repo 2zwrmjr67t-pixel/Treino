@@ -1,7 +1,7 @@
 /* Painel: só lê. Números em calculo.js; metas e plano em config.js; leitura do assistente em analises/<semana>.json. */
 (function(){
   var K=Calculo,$=function(i){return document.getElementById(i)},todos=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-  var PESSOAS={joao:{nome:'João',base:'../',protegido:'Posterior'},morgana:{nome:'Morgana',base:'../morgana/',regras:K.REGRAS.morgana,foco:/^Inferiores/}};
+  var PESSOAS={joao:{nome:'Guilherme',base:'../',protegido:'Posterior'},morgana:{nome:'Morgana',base:'../morgana/',regras:K.REGRAS.morgana,foco:/^Inferiores/}};
   /* estado da tela */
   var quem='joao',vista='semana',seg=null,janela=8,comp=false,O=null,HOJE=null,pedido=0,carga=0,lida=0;
   var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -80,7 +80,7 @@
 
   /* ---------- gráfico de barras ou pontos, usado na semana e no histórico ---------- */
   function barras(g){
-    var fino=innerWidth<=820,W=fino?340:g.W||(g.meio?540:1080),H=g.H||(g.meio||fino?210:260),D=g.lo!=null?64:6,B=28,Tp=g.marcos?36:24,cw=(W-D)/g.n,s='';
+    var fino=innerWidth<=820,W=g.peq?300:fino?340:380,H=g.peq?118:165,D=g.lo!=null?g.peq?40:52:6,B=g.peq?20:26,Tp=g.marcos?34:18,cw=(W-D)/g.n,s='';
     var vs=g.x.concat(g.y||[]).filter(function(v){return v!=null}),mn=0,mx=Math.max.apply(null,vs.concat(g.hi||g.lo||0))*1.05||1;
     if(g.pontos){mn=Math.min.apply(null,vs);mx=Math.max.apply(null,vs);var fg=Math.max(g.min||1,(mx-mn)*1.4),md=(mx+mn)/2;mn=md-fg/2;mx=md+fg/2}
     function y(v){return Tp+(1-(v-mn)/(mx-mn))*(H-Tp-B)}
@@ -88,17 +88,17 @@
     if(g.lo!=null){if(g.hi>g.lo)s+='<rect class="faixa" x="0" width="'+(W-D)+'" y="'+y(g.hi)+'" height="'+(y(g.lo)-y(g.hi))+'"/>';s+='<line class="meta" x1="0" x2="'+(W-D)+'" y1="'+y(g.lo)+'" y2="'+y(g.lo)+'"/><text x="'+(W-D+8)+'" y="'+(y(g.lo)+1)+'">'+tx(g.lo)+'</text><text x="'+(W-D+8)+'" y="'+(y(g.lo)+16)+'">'+g.al+'</text>'}
     (g.marcos||[]).forEach(function(m){var x=m.x*cw;s+='<line class="marco" x1="'+x+'" x2="'+x+'" y1="8" y2="'+(H-B)+'"/><path class="fl" d="M'+x+' 8h9l-3 4 3 4h-9z"/>'});
     if(g.pontos){var t='';g.x.forEach(function(v,i){if(v!=null&&i&&g.x[i-1]!=null&&(!g.firme||g.firme(i)&&g.firme(i-1)))t+='M'+(i-.5)*cw+' '+y(g.x[i-1])+'L'+(i+.5)*cw+' '+y(v)});if(t)s+='<path class="li" d="'+t+'"/>'}
-    var cada=g.n>8?(fino?4:3):g.n===8&&fino?2:1,ult=g.n-1;while(ult>0&&g.x[ult]==null)ult--;
+    var cada=g.n>8?4:g.n===8?2:1,mai=Math.max.apply(null,g.x),mei=Math.min.apply(null,g.x.filter(function(v){return v!=null})),ult=g.n-1;while(ult>0&&g.x[ult]==null)ult--;
     g.x.forEach(function(v,i){
-      var x=i*cw,cx=x+cw/2,b=Math.min(fino?22:44,cw*.62),a=g.y&&g.y[i],mc=(g.marcos||[]).filter(function(m){return Math.floor(m.x)===i});
+      var x=i*cw,cx=x+cw/2,b=Math.min(g.peq?12:18,cw*.55),a=g.y&&g.y[i],mc=(g.marcos||[]).filter(function(m){return Math.floor(m.x)===i});
       var d=g.dica(i)+'\n'+(v==null?g.vazio(i):g.f(v))+(a!=null?'\nsemana anterior: '+g.f(a):'')+(g.extra&&v!=null?g.extra(i):'')+mc.map(function(m){return '\n⚑ '+m.t}).join('');
       s+='<g class="col" tabindex="0" role="img" aria-label="'+esc(d.replace(/\n/g,', '))+'" data-dica="'+esc(d)+'">';
       if(v==null)s+='<text text-anchor="middle" x="'+cx+'" y="'+(H-B-8)+'">'+(g.vazio(i)==='em aberto'?'·':'—')+'</text>';
       else if(g.pontos)s+='<circle class="pt'+(g.firme&&!g.firme(i)?' pr':'')+'" cx="'+cx+'" cy="'+y(v)+'" r="5"/>';
-      else{var h=y(mn)-y(v),q=Math.min(4,h);s+='<path class="barra" d="M'+(cx-b/2)+','+y(mn)+'v'+(-(h-q))+'q0,-'+q+' '+q+',-'+q+'h'+(b-2*q)+'q'+q+',0 '+q+','+q+'v'+(h-q)+'z"/>'}
+      else{var h=y(mn)-y(v),q=Math.min(2,h);s+='<path class="barra" d="M'+(cx-b/2)+','+y(mn)+'v'+(-(h-q))+'q0,-'+q+' '+q+',-'+q+'h'+(b-2*q)+'q'+q+',0 '+q+','+q+'v'+(h-q)+'z"/>'}
       if(a!=null)s+='<path class="ant" d="M'+(cx-b/2-3)+','+y(mn)+'V'+y(a)+'h'+(b+6)+'V'+y(mn)+'"/>';
-      if(v!=null&&(g.n<(fino?8:9)||i===ult))s+='<text class="val" text-anchor="middle" x="'+cx+'" y="'+(y(a!=null?Math.max(v,a):v)-9)+'">'+tx(v)+'</text>';
-      if((g.n-1-i)%cada===0)s+='<text text-anchor="middle" x="'+cx+'" y="'+(H-8)+'">'+g.eixo[i]+'</text>';
+      if(v!=null&&(g.peq?v===mai||v===mei:g.n<6||i===ult))s+='<text class="val" text-anchor="middle" x="'+cx+'" y="'+(y(a!=null?Math.max(v,a):v)-(g.pontos?10:6))+'">'+tx(v)+'</text>';
+      if((g.n-1-i)%cada===0)s+='<text text-anchor="middle" x="'+cx+'" y="'+(H-8)+'">'+(g.peq?g.eixo[i][0]:g.eixo[i])+'</text>';
       s+='<rect class="alvo" x="'+x+'" y="0" width="'+cw+'" height="'+H+'"/></g>';
     });
     return '<svg class="g" viewBox="0 0 '+W+' '+H+'" role="group">'+s+'<line class="eixo" x1="0" x2="'+(W-D)+'" y1="'+(H-B)+'" y2="'+(H-B)+'"/></svg>';
@@ -124,8 +124,11 @@
   }
 
   /* ---------- a leitura, linha a linha: frase calculada + a prova ao lado ---------- */
-  function ln(id,t,sub,st,frases,prova){
-    return '<section class="ln" id="'+id+'"><header><h2>'+t+'</h2>'+(st?selo(st):'')+(sub?'<p>'+sub+'</p>':'')+'</header><div><p class="fr">'+frases.filter(Boolean).join(' ')+'</p>'+(prova||'')+'</div></section>';
+  var TEMAS={}; /* críticas escritas pelo agente para a semana na tela */
+  function ln(id,t,sub,st,frases,prova,lado){
+    var a=TEMAS[id.slice(2)];
+    return '<section class="ln'+(lado?' com':'')+'" id="'+id+'"><header><h2>'+t+'</h2>'+(st?selo(st):'')+(sub?'<p>'+sub+'</p>':'')+'</header><div class="tx"><p class="fr">'+frases.filter(Boolean).join(' ')+'</p>'
+      +(a?'<div class="cr"><p><b>Agente</b>'+esc(a.critica)+'</p>'+(a.faca?'<p><b>O que fazer</b>'+esc(a.faca)+'</p>':'')+'</div>':'')+'</div>'+(lado?'<div class="ld">'+lado+'</div>':'')+(prova?'<div class="pv">'+prova+'</div>':'')+'</section>';
   }
   function med(n,v,a,b,txt){if(v==null)return '';var mx=Math.max(v,b)*1.06;return '<div class="med"><p><span>'+n+'</span><b>'+num(v)+' g</b></p><i><s style="width:'+v/mx*100+'%"></s><u style="left:'+a/mx*100+'%"></u></i><small>'+txt+'</small></div>'}
   function fx(t,v,s){return '<div><dt>'+t+'</dt><dd>'+v+'</dd>'+(s?'<small>'+s+'</small>':'')+'</div>'}
@@ -140,7 +143,7 @@
     if(s.nMin>1&&s.curta.min<lg.m)f.push('A mais curta terminou '+quando(r,s.curta.d)+', com '+hm(s.curta.min)+'; a mais longa, '+quando(r,lg.d)+', com '+hm(lg.m)+'.');
     if(s.mal)f.push(pl(s.mal,'noite foi marcada como ruim','noites foram marcadas como ruins')+'.');
     if(a.sono&&a.sono.min!=null){var v=Math.round(s.min-a.sono.min);f.push('Na semana anterior, a média foi '+hm(a.sono.min)+(v?' ('+sinal(v,num)+' min).':'.'))}
-    return ln('b-sono','Sono','Meta de 7 horas ou mais',situacao('sono',r),f,grafico(r,{x:dia(r,'sono'),y:comp?dia(a,'sono'):null,f:hm,fc:hm,lo:K.SONO,hi:K.SONO,al:'meta',W:760,H:200}));
+    return ln('b-sono','Sono','Meta de 7 horas ou mais',situacao('sono',r),f,'',grafico(r,{x:dia(r,'sono'),y:comp?dia(a,'sono'):null,f:hm,fc:hm,lo:K.SONO,hi:K.SONO,al:'meta',peq:1}));
   }
   function linhaDieta(r,a,T){
     var m=r.media,G=O.regras,f=[],e=extremos(r,'k'),q,pp=G?G.pisoP:T.p,fg=G?G.f[1]:T.f;
@@ -152,13 +155,13 @@
     if(e)f.push('O dia mais baixo foi '+quando(r,e[0].d).replace(/^n[ao] /,'')+' ('+num(e[0].k)+' kcal), e o mais alto, '+quando(r,e[1].d).replace(/^n[ao] /,'')+' ('+num(e[1].k)+').');
     if(r.baixos.length)f.push(pl(r.baixos.length,'dia ficou','dias ficaram')+' abaixo de '+num(G.baixo)+' kcal.');
     if(r.semDieta.length)f.push('Sem registro em '+lista(r.semDieta.map(dm))+': fora da média.');
-    return ln('b-dieta','Dieta',r.cobertura+' de '+pl(r.passados,'dia','dias')+' com registro',situacao('energia',r,T),f,'<div class="par2">'+grafico(r,{x:col(r,'k'),y:comp?col(a,'k'):null,f:function(v){return num(v)+' kcal'},lo:T.kcal,hi:T.kcalMax,al:G?'mínimo':'meta',meio:1})+'<div>'
-      +med('Proteína',m.p,pp,G?G.p[1]:T.pMax,(G?'mínimo '+pp+' g':'piso '+pp+' g')+(m.p<pp?', <span class="at">faltaram '+num(pp-m.p)+' g</span>':''))+med('Carboidrato',m.c,T.c,T.c,'meta '+T.c+' g'+(m.c<T.c-1?', <span class="at">faltaram '+num(T.c-m.c)+' g</span>':''))+med('Gordura',m.f,fg,fg,'teto '+fg+' g'+(m.f>fg+.5?', <span class="at">passou '+num(m.f-fg)+' g</span>':''))+'</div></div>');
+    return ln('b-dieta','Dieta',r.cobertura+' de '+pl(r.passados,'dia','dias')+' com registro',situacao('energia',r,T),f,'<div class="tm">'
+      +med('Proteína',m.p,pp,G?G.p[1]:T.pMax,(G?'mínimo '+pp+' g':'piso '+pp+' g')+(m.p<pp?', <span class="at">faltaram '+num(pp-m.p)+' g</span>':''))+med('Carboidrato',m.c,T.c,T.c,'meta '+T.c+' g'+(m.c<T.c-1?', <span class="at">faltaram '+num(T.c-m.c)+' g</span>':''))+med('Gordura',m.f,fg,fg,'teto '+fg+' g'+(m.f>fg+.5?', <span class="at">passou '+num(m.f-fg)+' g</span>':''))+'</div>',grafico(r,{x:col(r,'k'),y:comp?col(a,'k'):null,f:function(v){return num(v)+' kcal'},lo:T.kcal,hi:T.kcalMax,al:G?'mínimo':'meta',peq:1}));
   }
   function linhaQualidade(r){
-    var q=r.qualidade;if(!q.dias)return '';
+    var q=r.qualidade;if(!q.dias)return '';var w=K.fraca(q,quem);
     var de=' de '+pl(q.dias,'dia','dias'),em=function(n){return q.dias===1?(n?'no único dia registrado':'ausente no único dia registrado'):n===0?'em nenhum dia':n===q.dias?'em todos os dias':'em '+n+de};
-    return ln('b-qualidade','Qualidade da dieta','Estimada pelo nome do alimento',null,['<b>Hortaliça '+em(q.hortDias)+'; embutido '+em(q.embutido)+'.</b>',ela()?'Fibra em cerca de '+num(q.fibraDia)+' g por dia.':'Carne vermelha apareceu '+em(q.carne)+', e peixe, '+em(q.peixe)+'.'],
+    return ln('b-qualidade','Qualidade da dieta','Estimada pelo nome do alimento',w.embutido||w.hort?['at','Ponto fraco']:['ok','Sem alerta'],['<b>Hortaliça '+em(q.hortDias)+'; embutido '+em(q.embutido)+'.</b>',w.hort?'O plano pede '+K.QUALI[quem].hort+' g de hortaliça por dia a partir de 04/01.':'',w.embutido?'Referência para embutido: até metade dos dias.'+(q.embManha>1&&!TEMAS.qualidade?' De manhã ele apareceu '+em(q.embManha)+(q.embSoManha>1?', e em '+q.embSoManha+' foi o único embutido do dia: trocar o da manhã resolve a maior parte':'')+'.':''):'',ela()?'Fibra em cerca de '+num(q.fibraDia)+' g por dia.':'Carne vermelha apareceu '+em(q.carne)+', e peixe, '+em(q.peixe)+'.'],
       '<dl class="nq">'+fx('Hortaliça',num(q.hortDia)+' g por dia',q.hortDias+de)+fx('Embutido',q.embutido+de,'presunto, salame, salsicha e afins')+(ela()?fx('Fibra','cerca de '+num(q.fibraDia)+' g','por dia'):fx('Carne vermelha',q.carne+de,'cortes, moída e hambúrguer')+fx('Peixe',q.peixe+de,'inclui sushi e frutos do mar'))+'</dl>');
   }
   function linhaTreino(r,a,T){
@@ -253,7 +256,7 @@
   function moldura(r){
     todos('[data-q]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.q===quem)});todos('[data-v]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===vista)});
     $('indice').innerHTML=INDICE[vista].filter(function(i){return !(ela()&&i[0]==='b-sono')}).map(function(i){return '<button data-ir="'+i[0]+'">'+i[1]+'</button>'}).join('');
-    document.documentElement.dataset.pessoa=quem;$('nome').textContent=PESSOAS[quem].nome;
+    document.documentElement.dataset.pessoa=quem;todos('.nome').forEach(function(e){e.textContent=PESSOAS[quem].nome});
     var at=K.segunda(HOJE);
     if(vista==='semana'){
       $('qual').textContent=faixa(r.seg,r.fim);$('plano').textContent=(r.antesDoPlano?'Antes do plano atual, comparada com as metas de hoje':r.plano?'Semana '+r.plano.sem+' de '+r.plano.de+(r.plano.prox?' · '+r.plano.prox.t+' em '+dm(r.plano.prox.d):''):'');
@@ -262,7 +265,7 @@
       $('qual').textContent='Histórico';$('plano').textContent='Últimas '+janela+' semanas completas';
       $('acoes').innerHTML='<div class="seg" role="group" aria-label="Período">'+[4,8,16].map(function(n){return '<button data-n="'+n+'" aria-pressed="'+(n===janela)+'">'+n+' semanas</button>'}).join('')+'</div>'+TEMA+CHEIA;
     }
-    document.title=(vista==='semana'?$('qual').textContent:'Histórico')+' · '+PESSOAS[quem].nome;
+    document.title='Protocolo '+PESSOAS[quem].nome+' · '+(vista==='semana'?$('qual').textContent:'Histórico');
     try{history.replaceState(null,'','#'+(ela()?'morgana/':'')+(vista==='semana'?r.iso:'historico'))}catch(e){}
   }
   var TEMA='<button class="ic" data-a="tema" aria-label="Alternar fundo claro e escuro"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6"/><path d="M9 3a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>',CHEIA=document.fullscreenEnabled?'<button class="ic" id="cheia" data-a="cheia" aria-label="Tela cheia"><svg viewBox="0 0 18 18"><path d="M3 7V3h4M11 3h4v4M15 11v4h-4M7 15H3v-4"/></svg></button>':'';
@@ -280,6 +283,7 @@
     var a=K.semana(O,K.soma(seg,-7),HOJE);
     if(!O.analises[r.iso])O.analises[r.iso]=r.curso?Promise.resolve(null):json('../analises/'+r.iso+'.json').catch(function(){return null});
     O.analises[r.iso].then(function(j){
+      if(meu!==pedido)return;TEMAS=j&&j[quem]&&j[quem].temas||{};
       por(analise(r,T,j&&j[quem])+cartoes(metricas(r,a,T),r,T)+'<div class="bl lns">'+(ela()?'':linhaSono(r,a))+linhaDieta(r,a,T)+linhaQualidade(r)+linhaTreino(r,a,T)+cargas(r)+linhaCorpo(r)+(ela()?'':linhaHabitos(r,a))+'</div>'+ladoALado(r,a)+lacunas(r)+'<footer>O painel só lê: nada é lançado aqui. Calorias e porções são estimadas. Não substitui avaliação médica.</footer>');
     });
   }
@@ -305,7 +309,7 @@
 
   /* ---------- comandos (⌘K) e atalhos ---------- */
   var CMD=[['Semana anterior','←',function(){vista==='semana'?mudar(-1):ver('semana')}],['Próxima semana','→',function(){vista==='semana'?mudar(1):ver('semana')}],['Comparar com a semana anterior','C',comparar],['Ver a semana','S',function(){ver('semana')}],['Ver o histórico','H',function(){ver('hist')}],
-    ['Histórico de 4 semanas','4',function(){periodo(4)}],['Histórico de 8 semanas','8',function(){periodo(8)}],['Histórico de 16 semanas','6',function(){periodo(16)}],['Painel do João','J',function(){pessoa('joao')}],['Painel da Morgana','M',function(){pessoa('morgana')}],['Recolher ou abrir a barra lateral','B',dobrar],['Alternar fundo claro e escuro','T',tema],['Tela cheia','F',cheia]],achados=[],sel=0;
+    ['Histórico de 4 semanas','4',function(){periodo(4)}],['Histórico de 8 semanas','8',function(){periodo(8)}],['Histórico de 16 semanas','6',function(){periodo(16)}],['Protocolo Guilherme','G',function(){pessoa('joao')}],['Protocolo Morgana','M',function(){pessoa('morgana')}],['Recolher ou abrir a barra lateral','B',dobrar],['Alternar fundo claro e escuro','T',tema],['Tela cheia','F',cheia]],achados=[],sel=0;
   function plano(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
   function filtrar(){var q=plano($('busca').value.trim());achados=CMD.filter(function(c){return plano(c[0]).indexOf(q)>=0});sel=0;marcar()}
   function marcar(){$('cmds').innerHTML=achados.length?achados.map(function(c,i){return '<li role="option" data-c="'+i+'" aria-selected="'+(i===sel)+'">'+c[0]+'<kbd>'+c[1]+'</kbd></li>'}).join(''):'<li class="sr">Nenhum comando com esse nome.</li>';var s=$('cmds').querySelector('[aria-selected=true]');if(s)s.scrollIntoView({block:'nearest'})}

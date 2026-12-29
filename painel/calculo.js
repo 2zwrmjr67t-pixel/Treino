@@ -51,10 +51,14 @@
     var x=limpo(n);return{embutido:R.embutido.test(x),peixe:R.peixe.test(x),
       carne:R.carne.test(x)&&!R.naoCarne.test(x),hort:R.hort.test(x)&&!R.naoHort.test(x)};
   }
+  /* metas de qualidade do plano: hortaliça em g por dia (só João) e embutido em até metade dos dias */
+  var QUALI={joao:{hort:100},morgana:{}};
+  function fraca(q,quem){return{embutido:q.embutido>q.dias/2,hort:!!QUALI[quem].hort&&q.hortDia<QUALI[quem].hort}}
   function qualidade(data,ks){
-    var q={dias:0,fibra:0,hortG:0,hortDias:0,embutido:0,carne:0,peixe:0};
+    var q={dias:0,fibra:0,hortG:0,hortDias:0,embutido:0,embManha:0,embSoManha:0,carne:0,peixe:0};
     ks.forEach(function(k){
-      var it=itens(data,k);if(!it.length)return;q.dias++;var v={};
+      var it=itens(data,k);if(!it.length)return;q.dias++;var v={},s=(data.diet||{})[k]||{},onde=Object.keys(s).filter(function(x){return s[x].some(function(i){return tipo(i.n).embutido})}),man=onde.filter(function(x){return x==='cafe'||x==='lm'}).length;
+      if(man){q.embManha++;if(man===onde.length)q.embSoManha++}
       it.forEach(function(i){var t=tipo(i.n);['embutido','carne','peixe','hort'].forEach(function(c){if(t[c])v[c]=1});q.fibra+=fibra(i.n);if(t.hort)q.hortG+=gramas(i.n)||40}); /* sem peso no nome: 40 g */
       q.embutido+=v.embutido||0;q.carne+=v.carne||0;q.peixe+=v.peixe||0;q.hortDias+=v.hort||0;
     });
@@ -165,6 +169,6 @@
   }
   /* o que não está em TARGET. Da Morgana, vem do plano dela (metaNota do config.js e dias abaixo de 1.400). */
   var REGRAS={joao:{},morgana:{pisoP:120,p:[125,135],f:[50,60],baixo:1400}};
-  var api={SONO:SONO,REGRAS:REGRAS,serie:serie,marcos:marcos,evolucao:evolucao,semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,fibra:fibra,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
+  var api={SONO:SONO,QUALI:QUALI,fraca:fraca,REGRAS:REGRAS,serie:serie,marcos:marcos,evolucao:evolucao,semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,fibra:fibra,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else raiz.Calculo=api;
 })(this);
