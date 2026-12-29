@@ -350,6 +350,11 @@ function buildCard(){
     });
     tabs.appendChild(tb);
     var pnl=document.createElement('div');pnl.className='panel'+(i===0?' on':'');pnl.id='cp'+i;
+    /* sessão com aguarda:true no config.js: só o aviso, sem prescrição nem envio */
+    if(d.aguarda){
+      pnl.innerHTML='<div class="ptl">'+d.n+'</div><div class="ibox warn"><b>Aguardando liberação.</b> Sessão suspensa por enquanto. Não conta na semana.</div>';
+      panels.appendChild(pnl);return;
+    }
     var meta='<div class="meta"><div class="mc"><div class="ml">Duração</div><div class="mv">'+d.dur+'</div></div>'
       +'<div class="mc"><div class="ml">Equipamento</div><div class="mv">'+d.equip+'</div></div></div>'
       +'<div class="ibox"><b>Objetivo:</b> '+d.obj+'</div>';
@@ -376,6 +381,11 @@ function renderCardioChecks(){
   DB.cardioWeek=DB.cardioWeek||{};var wk=weekKeyOf(new Date());DB.cardioWeek[wk]=DB.cardioWeek[wk]||{};
   var c=DB.cardioWeek[wk];var el=document.getElementById('cardioChecks');el.innerHTML='';cardioBadge();
   CARD.forEach(function(d,i){
+    if(d.aguarda){
+      var ag=document.createElement('div');ag.className='chk';ag.style.cssText='cursor:default;opacity:.6';
+      ag.innerHTML='<div class="box2"></div><div class="cn">'+d.l+' — '+d.n+'<small>Aguardando liberação</small></div>';
+      el.appendChild(ag);return;
+    }
     var done=!!c[i];
     var row=document.createElement('div');row.className='chk'+(done?' done':'');
     row.innerHTML='<div class="box2">'+(done?'✓':'')+'</div><div class="cn">'+d.l+' — '+d.n+'<small>'+d.dur+' · '+d.foc+'</small></div>';
@@ -396,7 +406,7 @@ function setTrainTab(t){
 }
 function cardioBadge(){
   var n=0;weekDatesFrom(mondayOf(new Date())).forEach(function(d){var t=(DB.treinos||{})[keyOf(d)];if(t&&t.cardio)n++});
-  var el=document.getElementById('trCardBadge');if(el)el.textContent='· '+n+'/'+CARD.length;
+  var el=document.getElementById('trCardBadge');if(el)el.textContent='· '+n+'/'+CARD.filter(function(d){return !d.aguarda}).length;
 }
 function resetCardioWeek(){var wk=weekKeyOf(new Date());DB.cardioWeek=DB.cardioWeek||{};DB.cardioWeek[wk]={};save();renderCardioChecks()}
 
@@ -801,7 +811,7 @@ function dParse(k){return new Date(k+'T12:00:00')}
 function daysBetween(a,b){return Math.round((dParse(keyOf(b))-dParse(keyOf(a)))/86400000)}
 function fmtD(k){return dParse(k).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
 function muscOf(d){var l=DOWS[d.getDay()];for(var i=0;i<MUSC.length;i++)if(MUSC[i].l===l)return{i:i,d:MUSC[i]};return null}
-function cardOf(d){var l=DOWS[d.getDay()];for(var i=0;i<CARD.length;i++)if(CARD[i].l===l)return{i:i,d:CARD[i]};return null}
+function cardOf(d){var l=DOWS[d.getDay()];for(var i=0;i<CARD.length;i++)if(CARD[i].l===l&&!CARD[i].aguarda)return{i:i,d:CARD[i]};return null}
 function treinoDia(k){return(DB.treinos||{})[k]||null}
 function openTreino(i,card){go('train');setTrainTab(card?'card':'musc');
   var tabs=document.querySelectorAll(card?'#ctabs .day-tab':'#dtabs .day-tab');if(tabs[i])tabs[i].click()}
