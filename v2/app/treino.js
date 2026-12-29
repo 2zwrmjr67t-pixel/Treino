@@ -148,7 +148,7 @@
   function concluir(){
     if(TREINO_RUN)folha('fim');
   }
-  function enviarTreino(min,esf){
+  function enviarTreino(min,esf,nota){
     var r=TREINO_RUN,i=r.i,d=MUSC[i],ini=new Date(r.ini);
     var ex=d.ex.map(function(e,ei){
       var x=r.x[exId(e)],s=x.s.filter(function(q){return q[2]}).map(function(q){return[q[0],q[1]]});
@@ -157,6 +157,7 @@
       if(s.length)o.push(s);return o});
     var p={v:1,t:'treino',id:uid(),d:keyOf(ini),dia:d.n,ini:pad(ini.getHours())+':'+pad(ini.getMinutes()),dur:min,ex:ex};
     if(esf!=null)p.esf=esf;
+    if(nota)p.nota=nota;
     d.ex.forEach(function(e){var x=r.x[exId(e)];if(x.r!=null&&completo(x)){p.res=p.res||{};p.res[exId(e)]=x.r==='ns'?null:x.r}});
     /* os canais aceitam 4 KB: se um dia passar, vai sem o detalhe das séries */
     if(new Blob([JSON.stringify(p)]).size>3900)ex.forEach(function(o){o.length=4});
@@ -283,7 +284,7 @@
     var r=TREINO_RUN,d=MUSC[r.i],s=resumo(),q=duracao(),ab=new Date(r.ini).toLocaleString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     var m=!s.f?'Nenhum exercício foi marcado.':q.esq&&q.min!=null?'O treino ficou aberto. A duração conta até a última marcação; ajuste se precisar.':q.min==null?'O tempo registrado não parece real. Informe os minutos ou deixe em branco.':'';
     fo.innerHTML='<div class="tmf-c" role="dialog" aria-modal="true"><h3>'+(tipo==='outro'?'Há um treino aberto: ':'Concluir ')+d.n+'</h3><p>Iniciado '+ab+' · '+s.f+' de '+s.t+' exercícios'+(s.s?' · '+s.s+' séries':'')+'</p>'+(m?'<p class="av">'+m+'</p>':'')
-      +(s.f?'<label>Duração (min)<input id="tmDur" type="text" inputmode="numeric" placeholder="—" value="'+(q.min==null?'':q.min)+'"></label>'+(tipo==='fim'?'<div class="esf"><span id="tmEsf">Esforço do treino <small>um toque envia</small></span><div role="group" aria-labelledby="tmEsf">'+ESF.map(function(t,v){return '<button onclick="Modo.enviar('+v+')"><b>'+v+'</b>'+t+'</button>'}).join('')+'</div></div><button onclick="Modo.enviar()">Enviar sem esforço</button>':'<button class="p" onclick="Modo.enviar()">Enviar treino</button>'):'')
+      +(s.f?'<label>Duração (min)<input id="tmDur" type="text" inputmode="numeric" placeholder="—" value="'+(q.min==null?'':q.min)+'"></label>'+(tipo==='fim'?(V2.habitos?'<label class="nt">Como foi o treino? <small>opcional</small><textarea id="tmNota" maxlength="600" placeholder="Toque no microfone e fale. Ex.: não foi bom, dormi pouco e cheguei cansado." oninput="Modo.nota(this.value)">'+escH(r.nota||'')+'</textarea></label>':'')+'<div class="esf"><span id="tmEsf">Esforço do treino <small>um toque envia</small></span><div role="group" aria-labelledby="tmEsf">'+ESF.map(function(t,v){return '<button onclick="Modo.enviar('+v+')"><b>'+v+'</b>'+t+'</button>'}).join('')+'</div></div><button onclick="Modo.enviar()">Enviar sem esforço</button>':'<button class="p" onclick="Modo.enviar()">Enviar treino</button>'):'')
       +'<button onclick="Modo.voltar()">'+(tipo==='outro'?'Abrir esse treino':'Continuar treino')+'</button><button class="x" id="tmDesq" onclick="Modo.descartar()">Descartar sem enviar</button>'+(tipo==='outro'?'<button onclick="Modo.cancelar()">Cancelar</button>':'')+'</div>';
     fo.hidden=false;
   }
@@ -303,7 +304,8 @@
     painel:function(p){painel=painel===p?null:p;sel=null;render()},
     ponto:function(k){sel=k;render()},
     desc:function(s){var q=TREINO_RUN.desc;if(!q)return;if(!s)TREINO_RUN.desc=null;else{q.fim=Math.max(Date.now(),q.fim)+s*1000;q.tot=Math.max(q.tot,q.fim-Date.now());q.bip=0}salvar();tique()},
-    enviar:function(esf){var v=n(el('tmDur').value);enviarTreino(v==null||v<1||v>DUR_MAX?null:Math.round(v),esf)},
+    enviar:function(esf){var v=n(el('tmDur').value);enviarTreino(v==null||v<1||v>DUR_MAX?null:Math.round(v),esf,(TREINO_RUN.nota||'').trim())},
+    nota:function(t){TREINO_RUN.nota=t.slice(0,600);salvar()},
     voltar:function(){fecharFolha();abrir(TREINO_RUN.i,TREINO_RUN.cur||0)},
     descartar:function(){var b=el('tmDesq');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para descartar';return}limpar()}
   };

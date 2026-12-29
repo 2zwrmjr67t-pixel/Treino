@@ -92,15 +92,16 @@ def remover(diet, r):
 
 
 def remover_habito(data, ref):
-    """Desfazer do app V2: tira o hábito lançado com src = ref. Devolve True se achou."""
-    for d, lst in list(data.get("habitos", {}).items()):
-        resto = [h for h in lst if h.get("src") != ref]
-        if len(resto) < len(lst):
-            if resto:
-                data["habitos"][d] = resto
-            else:
-                del data["habitos"][d]
-            return True
+    """Desfazer do app V2: tira o hábito ou o comentário lançado com src = ref. Devolve True se achou."""
+    for campo in ("habitos", "notas"):
+        for d, lst in list(data.get(campo, {}).items()):
+            resto = [h for h in lst if h.get("src") != ref]
+            if len(resto) < len(lst):
+                if resto:
+                    data[campo][d] = resto
+                else:
+                    del data[campo][d]
+                return True
     return False
 
 
@@ -112,7 +113,7 @@ def consolidar(regs, data, habitos=True):
     desfeitos = {r.get("ref") for r in regs if r.get("t") == "remover"}  # o desfazer pode chegar antes do registro
     for r in regs:
         t, rid = r.get("t"), r.get("id")
-        if not rid or rid in pr or t not in ("refeicao", "remover", "treino", "cardio", "medida", "habito"):
+        if not rid or rid in pr or t not in ("refeicao", "remover", "treino", "cardio", "medida", "habito", "nota"):
             continue
         if r.get("ignorar"):
             pr[rid] = {"d": r.get("d"), "slot": None, "k": 0, "obs": "ignorar"}
@@ -137,6 +138,14 @@ def consolidar(regs, data, habitos=True):
             pr[rid] = {"d": d, "slot": None, "k": 0}
             log.append(f"{rid} habito {d}: {r.get('k')}" + (" desfeito" if rid in desfeitos else ""))
             continue
+        if t == "nota":
+            if not habitos:
+                continue
+            if rid not in desfeitos:
+                data.setdefault("notas", {}).setdefault(d, []).append({"txt": r["txt"], "src": rid})
+            pr[rid] = {"d": d, "slot": None, "k": 0}
+            log.append(f"{rid} comentário {d}" + (" desfeito" if rid in desfeitos else ""))
+            continue
         if t == "refeicao":
             if r.get("slot") not in SLOTS:
                 continue
@@ -148,7 +157,7 @@ def consolidar(regs, data, habitos=True):
         elif t == "remover":
             if r.get("n") is None and remover_habito(data, r.get("ref")):
                 pr[rid] = {"d": None, "slot": None, "k": 0}
-                log.append(f"{rid} remover {r.get('ref')}: hábito desfeito")
+                log.append(f"{rid} remover {r.get('ref')}: registro desfeito")
                 continue
             tirados, motivo = remover(data["diet"], r)
             for dd, _, _ in tirados:
@@ -169,9 +178,13 @@ def consolidar(regs, data, habitos=True):
                 log.append(f"{rid} {t} {d}: {campo} = {data['treinos'][d][campo]}")
             if t == "treino" and r.get("esf") is not None:
                 data["treinos"].setdefault(d, {})["esforco"] = r["esf"]
+            if t == "treino" and r.get("nota") and habitos:
+                data.setdefault("notas", {}).setdefault(d, []).append({"txt": r["nota"], "dia": r.get("dia"), "src": rid})
             pr[rid] = {"d": d, "slot": None, "k": 0}
     if data.get("habitos"):
         data["habitos"] = dict(sorted(data["habitos"].items()))
+    if data.get("notas"):
+        data["notas"] = dict(sorted(data["notas"].items()))
     data["treinos"] = dict(sorted(data["treinos"].items()))
     data["health"] = dict(sorted(data["health"].items()))
     recalcular(data, dias)

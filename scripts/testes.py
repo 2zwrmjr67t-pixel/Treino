@@ -54,6 +54,23 @@ class Consolidar(unittest.TestCase):
         self.assertEqual(d["treinos"], {"2026-12-28": {"musc": "Peito"}, "2026-12-29": {"musc": "Peito", "esforco": 4}})
         self.assertEqual(d["habitos"], {"2026-12-28": [{"k": "agua", "ml": 500, "h": "15:30", "src": "h1"}]})
 
+    def test_comentario_do_treino(self):
+        com = ingest.clean({**TREINO_V2, "nota": " Não foi bom,\n dormi pouco \x00 "})
+        self.assertEqual(com["nota"], "Não foi bom, dormi pouco")
+        self.assertNotIn("nota", ingest.clean({**TREINO_V2, "nota": "  "}))
+        self.assertIsNone(ingest.clean({"v": 1, "t": "nota", "id": "n0", "d": "2026-12-28", "txt": ""}))
+        solta = ingest.clean({"v": 1, "t": "nota", "id": "n1", "d": "2026-12-28", "txt": "x" * 900})
+        self.assertEqual(len(solta["txt"]), 600)
+        d = vazio()
+        consolidar.consolidar([com, solta], d)
+        self.assertEqual([n["src"] for n in d["notas"]["2026-12-28"]], ["a2", "n1"])
+        self.assertEqual(d["notas"]["2026-12-28"][0]["dia"], "Peito")
+        consolidar.consolidar([com, solta, ingest.clean({"v": 1, "t": "remover", "id": "r9", "ref": "n1"})], d)
+        self.assertEqual(len(d["notas"]["2026-12-28"]), 1)
+        m = vazio()
+        consolidar.consolidar([com, solta], m, False)  # Morgana: comentário só com o sim dela
+        self.assertNotIn("notas", m)
+
     def test_repetir_nao_duplica(self):
         d, regs = vazio(), [ingest.clean(AGUA), ingest.clean(TREINO_V2)]
         consolidar.consolidar(regs, d)

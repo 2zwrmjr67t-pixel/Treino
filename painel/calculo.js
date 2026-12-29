@@ -146,6 +146,7 @@
       return{sono:s&&s.min,nota:s&&s.nota,agua:ag[k]||null,cafeina:cf[k]||null,
         esforco:t.esforco!=null?t.esforco:null,musc:feitosNo(data,k),cardio:t.cardio||null,peso:w.peso!=null?w.peso:null,cintura:w.cintura!=null?w.cintura:null};
     });
+    r.notas=[];tk.forEach(function(k){((data.notas||{})[k]||[]).forEach(function(n){r.notas.push({d:k,txt:n.txt,dia:n.dia||((data.treinos||{})[k]||{}).musc||null,esforco:((data.treinos||{})[k]||{}).esforco})})});
     r.antesDoPlano=!!(P&&fim<P.inicio);
     if(P&&!r.antesDoPlano)r.plano={sem:Math.min(P.semanas,Math.max(1,Math.floor(entre(P.inicio,ate)/7)+1)),de:P.semanas,prox:P.marcos.filter(function(x){return x.d>ate})[0]||null};
     r.quadro=[4,3,2,1,0].map(function(n){var s=soma(seg,-7*n);return{seg:s,fim:soma(s,6),t:treinos(data,cfg,dias(s,7).filter(function(k){return k<=hoje}))}});
@@ -155,7 +156,7 @@
   function serie(o,hoje,n){
     var fim=soma(segunda(hoje),-7),v=[];
     for(var i=n-1;i>=0;i--){var r=semana(o,soma(fim,-7*i),hoje),c=r.diario.filter(function(x){return x.cintura!=null}).pop();
-      v.push({seg:r.seg,fim:r.fim,iso:r.iso,cobertura:r.cobertura,k:r.media.k,p:r.media.p,treinos:r.treinos.feitos||null,previstos:r.treinos.previstos,grupos:r.treinos.grupos,peso:r.peso.media,pesagens:r.peso.n,cintura:c?c.cintura:null,sono:r.sono?r.sono.min:null,noites:r.sono?r.sono.nMin||r.sono.n:0,esforco:r.esforco?r.esforco.media:null})}
+      v.push({seg:r.seg,fim:r.fim,iso:r.iso,cobertura:r.cobertura,k:r.media.k,p:r.media.p,treinos:r.treinos.feitos||null,previstos:r.treinos.previstos,grupos:r.treinos.grupos,peso:r.peso.media,pesagens:r.peso.n,cintura:c?c.cintura:null,sono:r.sono?r.sono.min:null,noites:r.sono?r.sono.nMin||r.sono.n:0,esforco:r.esforco?r.esforco.media:null,agua:r.agua?r.agua.media:null,diasAgua:r.agua?r.agua.n:0,notas:r.notas})}
     return v;
   }
   /* marcos do plano, com a data exata e a posição na régua do plano (0 a 1) */

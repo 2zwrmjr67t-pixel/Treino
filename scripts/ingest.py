@@ -41,6 +41,11 @@ def inteiro(v, lo, hi):
     return isinstance(v, int) and not isinstance(v, bool) and lo <= v <= hi
 
 
+def comentario(v):
+    """Texto livre sobre o treino: uma linha, sem caracteres de controle, até 600."""
+    return re.sub(r"[\x00-\x1f\x7f\s]+", " ", v).strip()[:600] if isinstance(v, str) else ""
+
+
 def clean(p):
     """Devolve o registro validado ou None."""
     if not isinstance(p, dict) or p.get("v") != 1:
@@ -73,7 +78,14 @@ def clean(p):
             res = {k: v for k, v in list(res.items())[:15] if EXID.match(k) and (v is None or inteiro(v, 0, 4))}
             if res:
                 rec["res"] = res
+        if comentario(p.get("nota")):
+            rec["nota"] = comentario(p["nota"])
         return rec
+    if t == "nota":  # comentário do treino mandado à parte (aba Treino da V2)
+        txt = comentario(p.get("txt"))
+        if not DATE.match(str(p.get("d", ""))) or not txt:
+            return None
+        return {"t": "nota", "id": cid, "d": p["d"], "txt": txt}
     if t == "habito":
         if not DATE.match(str(p.get("d", ""))) or p.get("k") not in BOTOES:
             return None
@@ -180,8 +192,10 @@ def main():
             rec = clean(json.loads(m.get("message", "")))
         except ValueError:
             rec = None
-        if not rec or (rec["t"] == "habito" and not HABITOS):
+        if not rec or (rec["t"] in ("habito", "nota") and not HABITOS):
             continue
+        if not HABITOS:
+            rec.pop("nota", None)
         recebido = time.strftime("%Y-%m-%dT%H:%M", time.gmtime(m.get("time", time.time())))
         if rec["t"] == "teste":  # registra por canal (o mesmo id de teste vai aos dois)
             tv = db.setdefault("ultimoTesteVia", {})

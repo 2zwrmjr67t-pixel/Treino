@@ -229,7 +229,7 @@ async function loadRemoteData(){
     if(remote.dobras)DB.dobras=remote.dobras;
     if(remote.avaliacoesProf)DB.avaliacoesProf=remote.avaliacoesProf;
     if(remote.treinos)DB.treinos=remote.treinos;
-    DB.habitos=remote.habitos||{};
+    DB.habitos=remote.habitos||{};DB.notas=remote.notas||{};
     if(receb)DB.recebidos=receb;
     DB.processados=remote.processados||{};
     aplicarRecebidos();

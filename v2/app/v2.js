@@ -52,8 +52,33 @@
     var ub=ag.filter(function(h){return h.botao}).pop();
     c.innerHTML='<div class="v2d"><div><div class="lbl">Água hoje</div><div class="v2v">'+(ag.length?litros(ml):'sem registro')+'</div>'+(ub?'<button class="v2l" onclick="V2.desfazer(\''+esc(ub.src)+'\')">desfazer a última</button>':'')+'</div><button class="v2a" onclick="V2.agua()">+ 500 ml</button></div>'
       +'<div class="v2c"><span>Última cafeína</span><b>'+(cf?esc(descreve(cf)):'sem registro')+'</b></div>'
-      +'<button class="v2l" onclick="V2.falar()">Falar: chimarrão, café, sono, dor</button>';
+      +'<button class="v2l" onclick="V2.falar()">Falar: chimarrão, café, sono, dor</button><button class="v2l" style="display:block" onclick="V2.falarTreino()">Falar: como foi o treino</button>';
   }
+  /* ---------- comentário do treino: o mesmo campo da dieta, na aba Treino ---------- */
+  function notas(){
+    var pr=DB.processados||{},rem={},vis={},a=[];
+    var regs=((DB.recebidos||{}).registros||[]).filter(function(r){return !r.ignorar}).concat(fila().map(function(x){return x.p}));
+    regs.forEach(function(r){if(r.t==='remover')rem[r.ref]=1});
+    Object.keys(DB.notas||{}).forEach(function(d){DB.notas[d].forEach(function(n){vis[n.src]=1;a.push({d:d,txt:n.txt,dia:n.dia,src:n.src})})});
+    regs.forEach(function(r){var t=r.t==='nota'?r.txt:r.t==='treino'?r.nota:'';if(!t||vis[r.id]||pr[r.id])return;vis[r.id]=1;a.push({d:r.d,txt:t,dia:r.dia,src:r.id})});
+    return a.filter(function(n){return !rem[n.src]}).sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:0});
+  }
+  function comentarios(){
+    var c=el('ntList');if(!c)return;
+    c.innerHTML=notas().slice(0,5).map(function(n){var q=n.dia||(treinoDia(n.d)||{}).musc;
+      return '<div class="ntl"><small>'+fmtD(n.d)+(q?' · '+esc(q):'')+'</small>'+esc(n.txt)+(n.dia?'':'<button class="v2l" onclick="V2.apagarNota(\''+esc(n.src)+'\')">apagar</button>')+'</div>'}).join('');
+  }
+  V2.apagarNota=function(id){enviar({v:1,t:'remover',id:uid(),ref:id});comentarios()};
+  V2.comentar=function(){
+    var t=el('ntTxt'),x=t.value.trim();if(!x)return;t.value='';
+    enviar({v:1,t:'nota',id:uid(),d:el('ntDia').value,txt:x.slice(0,600)});comentarios();
+  };
+  V2.falarTreino=function(){go('train');setTrainTab('musc');var t=el('ntTxt');t.scrollIntoView({block:'center'});t.focus()};
+  function dias(){
+    var n=new Date(),h='';for(var i=0;i<7;i++){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i),k=keyOf(d),m=(treinoDia(k)||{}).musc;h+='<option value="'+k+'">'+(i===0?'Hoje':i===1?'Ontem':fmtD(k))+(m?' · '+esc(m):'')+'</option>'}
+    var s=el('ntDia'),v=s.value;s.innerHTML=h;if(v)s.value=v;if(!s.value)s.selectedIndex=0;
+  }
+
   V2.falar=function(){go('diet');var t=el('ditTxt');t.scrollIntoView({block:'center'});t.focus()};
 
   /* ---------- treino protegido ---------- */
@@ -75,9 +100,10 @@
     return h;
   }
   var _dash=window.renderDash;
-  window.renderDash=function(){_dash();el('v2Avisos').innerHTML=avisoAntiga()+avisoTreino(new Date());dia()};
+  window.renderDash=function(){_dash();el('v2Avisos').innerHTML=avisoAntiga()+avisoTreino(new Date());dia();if(V2.habitos){dias();comentarios()}};
 
   var hd=document.querySelector('.hdr-title').parentNode;
+  if(V2.habitos)el('trPanelMusc').insertAdjacentHTML('afterbegin','<div class="card dit"><div class="lbl">Falar — como foi o treino</div><textarea id="ntTxt" maxlength="600" placeholder="Toque no microfone do teclado e fale. Ex.: não foi bom, dormi pouco e cheguei cansado."></textarea><select id="ntDia" aria-label="Dia do treino"></select><button class="gobtn" onclick="V2.comentar()">Enviar</button><div class="note" style="margin:8px 0 0">Vai para o histórico do painel e para a leitura de segunda. O registro fica em arquivo público.</div><div id="ntList"></div></div>');
   hd.insertAdjacentHTML('beforeend','<div class="v2t">V2</div>');
   el('trPanelMusc').insertAdjacentHTML('afterbegin','<div class="ibox" style="margin-top:0"><b>V2.</b> Um treino aberto aqui não aparece na <a href="'+V2.antiga+'">versão anterior</a>, nem o contrário.</div>');
 })();

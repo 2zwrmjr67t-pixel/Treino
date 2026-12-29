@@ -56,7 +56,7 @@ function indicadores(q,seg){
 function numeros(seg){
   const o={hoje:HOJE,semana:C.iso(seg)};
   for(const q in BASE){const s=[0,-7,-14].map(d=>C.soma(seg,d)).map(x=>({x,...indicadores(q,x)}));
-    o[q]={plano:s[0].r.plano||null,chaves:s[0].ch,faltando:s[0].falta,treinos:s[0].r.treinos.grupos.map(g=>g.n+': '+(g.d?dm(g.d):'sem registro')),dias_abaixo:s[0].r.baixos.map(dm),cargas:s[0].cargas,cardapio:s[0].cardapio,temas_obrigatorios:s[0].temas,pontos_fracos:Object.keys(s[0].fraco).filter(k=>s[0].fraco[k]),
+    o[q]={plano:s[0].r.plano||null,chaves:s[0].ch,faltando:s[0].falta,treinos:s[0].r.treinos.grupos.map(g=>g.n+': '+(g.d?dm(g.d):'sem registro')),dias_abaixo:s[0].r.baixos.map(dm),cargas:s[0].cargas,cardapio:s[0].cardapio,...(q==='joao'?{comentarios:s[0].r.notas.map(x=>({dia:dm(x.d),treino:x.dia,esforco:x.esforco,texto:x.txt}))}:{}),temas_obrigatorios:s[0].temas,pontos_fracos:Object.keys(s[0].fraco).filter(k=>s[0].fraco[k]),
       antes:s.slice(1).map(y=>({semana:C.iso(y.x),chaves:Object.fromEntries(Object.entries(y.ch).filter(([k])=>!/^(carga|sessoes|semanas):/.test(k))),faltando:y.falta}))}}
   return o;
 }
