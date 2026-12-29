@@ -1,0 +1,112 @@
+/* Contas do painel. Só lê: recebe data.json, treinos.json e config.js e devolve os números da semana.
+   Sem tela e sem rede, para rodar igual no navegador e no Node (scripts/conferir-painel.js e, depois, a leitura semanal).
+   Regra geral: dado ausente é null, nunca zero. */
+(function(raiz){
+  var DOW=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  function dt(k){return new Date(k+'T12:00:00Z')}
+  function chave(d){return d.toISOString().slice(0,10)}
+  function soma(k,n){var d=dt(k);d.setUTCDate(d.getUTCDate()+n);return chave(d)}
+  function segunda(k){return soma(k,-((dt(k).getUTCDay()+6)%7))}
+  function dias(ini,n){var o=[];for(var i=0;i<n;i++)o.push(soma(ini,i));return o}
+  function entre(a,b){return Math.round((dt(b)-dt(a))/864e5)}
+  function media(v){return v.length?v.reduce(function(a,b){return a+b},0)/v.length:null}
+  /* semana ISO: 2027-W01 começa na segunda 04/01/2027 */
+  function iso(seg){var q=soma(seg,3),a=q.slice(0,4);return a+'-W'+String(Math.floor(entre(a+'-01-01',q)/7)+1).padStart(2,'0')}
+
+  /* ---------- dieta ---------- */
+  function itens(data,k){var o=[],s=(data.diet||{})[k]||{};Object.keys(s).forEach(function(x){(s[x]||[]).forEach(function(i){o.push(i)})});return o}
+  function dia(data,k){
+    var it=itens(data,k);if(!it.length)return null;var t={d:k,k:0,p:0,c:0,f:0,refeicoes:Object.keys(data.diet[k]).filter(function(s){return data.diet[k][s].length}).length};
+    it.forEach(function(i){['k','p','c','f'].forEach(function(m){t[m]+=i[m]||0})});return t;
+  }
+
+  /* ---------- qualidade: estimada pelo nome do alimento ---------- */
+  function limpo(n){return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  var R={
+    embutido:/presunto|salame|salsich|bacon|linguica|calabresa|pepperoni|mortadela|peito de peru|copa\b/,
+    peixe:/salmao|atum|sushi|sashimi|peixe|tilapia|sardinha|bacalhau|camarao|merluza|pescada/,
+    carne:/\bcarne|bovin|entrec|entranha|picanha|costela|\bvazio\b|fraldinha|contrafile|alcatra|patinho|maminha|assado de tira|\bbife|hamburguer|x-salada|cordeiro/,
+    naoCarne:/frango|suin|porco|pastel|pizza|pao de hamburguer|peixe/,
+    hort:/alface|rucula|tomate|cebola|brocol|couve|cenoura|abobrinha|abobora|moranga|espinafre|pepino|vagem|beterraba|repolho|berinjela|chuchu|agriao|salada|legume|hortalica|verdura/,
+    naoHort:/molho|salada de fruta|salada de batata|maionese|x-salada|tortei|pizza|sopa de/
+  };
+  function gramas(n){var m=/(\d+(?:[.,]\d+)?)\s*g\b/.exec(limpo(n).replace(/~/g,''));return m?parseFloat(m[1].replace(',','.')):null}
+  function tipo(n){
+    var x=limpo(n);return{embutido:R.embutido.test(x),peixe:R.peixe.test(x),
+      carne:R.carne.test(x)&&!R.naoCarne.test(x),hort:R.hort.test(x)&&!R.naoHort.test(x)};
+  }
+  function qualidade(data,ks){
+    var q={dias:0,hortG:0,hortDias:0,embutido:0,carne:0,peixe:0};
+    ks.forEach(function(k){
+      var it=itens(data,k);if(!it.length)return;q.dias++;var v={};
+      it.forEach(function(i){var t=tipo(i.n);['embutido','carne','peixe','hort'].forEach(function(c){if(t[c])v[c]=1});if(t.hort)q.hortG+=gramas(i.n)||40}); /* sem peso no nome: 40 g */
+      q.embutido+=v.embutido||0;q.carne+=v.carne||0;q.peixe+=v.peixe||0;q.hortDias+=v.hort||0;
+    });
+    q.hortDia=q.dias?q.hortG/q.dias:null;return q;
+  }
+
+  /* ---------- treinos: a lista limpa é treinos[d].musc do data.json ---------- */
+  function feitosNo(data,k){var t=(data.treinos||{})[k];return t&&t.musc?t.musc.split(' + '):[]}
+  function treinos(data,cfg,ks){
+    var feitos={},extras=[];
+    ks.forEach(function(k){feitosNo(data,k).forEach(function(g){if(cfg.MUSC.some(function(m){return m.n===g}))feitos[g]=feitos[g]||k;else extras.push({d:k,n:g})})});
+    var grupos=cfg.MUSC.map(function(m){var prev=ks[0]&&soma(segunda(ks[0]),DOW.indexOf(m.l));return{n:m.n,l:m.l,previsto:prev,d:feitos[m.n]||null}});
+    return{grupos:grupos,feitos:grupos.filter(function(g){return g.d}).length,previstos:grupos.length,extras:extras};
+  }
+
+  /* ---------- cargas ---------- */
+  function exId(e){return e.id||e.dm}
+  function historico(data,trein,cfg){
+    var nome={};cfg.MUSC.forEach(function(d){d.ex.forEach(function(e){[e.n].concat(e.antes||[]).forEach(function(x){nome[x.slice(0,40)]=exId(e)})})});
+    var h={},vistos={};
+    (trein.registros||[]).filter(function(r){return r.t==='treino'&&!r.ignorar&&feitosNo(data,r.d).indexOf(r.dia)>=0}) /* fora da lista limpa = teste ou repetido */
+      .sort(function(a,b){return a.d+(a.ini||'')<b.d+(b.ini||'')?-1:1})
+      .forEach(function(r){(r.ex||[]).forEach(function(x){
+        var id=x[3]||nome[x[0]];if(!x[2]||!id)return;
+        var c=r.dia+'|'+id,reg={d:r.d,kg:x[1]>=0.5?x[1]:null,s:x[4]||null};h[c]=h[c]||[];
+        if(vistos[c+r.d])h[c][h[c].length-1]=reg;else{h[c].push(reg);vistos[c+r.d]=1}
+      })});
+    return h;
+  }
+  function topo(e){var m=/(\d+)(?:\s*[–-]\s*(\d+))?/.exec(e.r);return m?+(m[2]||m[1]):null}
+  function cargas(data,trein,cfg,ks){
+    var h=historico(data,trein,cfg),o=[];
+    cfg.MUSC.forEach(function(m){
+      var l=[],quando=null;
+      m.ex.forEach(function(e){
+        var a=(h[m.n+'|'+exId(e)]||[]).filter(function(x){return x.d<=ks[ks.length-1]}),u=a[a.length-1];
+        if(!u||u.d<ks[0])return;var ant=a[a.length-2]||null,tp=topo(e);quando=u.d;
+        l.push({n:e.n,alvo:e.s+' × '+e.r,kg:u.kg,s:u.s,ant:ant,serie:a.filter(function(x){return x.kg!=null}).slice(-8),
+          topo:u.s&&tp?u.s.length>=parseInt(e.s,10)&&u.s.every(function(q){return q[1]!=null&&q[1]>=tp}):null});
+      });
+      if(l.length)o.push({n:m.n,d:quando,ex:l});
+    });
+    return o;
+  }
+
+  /* ---------- corpo e recuperação ---------- */
+  function medidas(data,campo,ini,fim){return Object.keys(data.health||{}).sort().filter(function(k){return k>=ini&&k<=fim&&data.health[k][campo]!=null}).map(function(k){return{d:k,v:data.health[k][campo]}})}
+
+  function semana(o,seg,hoje){
+    var data=o.data,cfg=o.cfg,T=cfg.TARGET,fim=soma(seg,6),todos=dias(seg,7);
+    var curso=hoje<=fim,ks=todos.filter(function(k){return k<hoje}),ate=curso?hoje:fim; /* hoje ainda está em aberto: fica fora das médias */
+    var ds=todos.map(function(k){return k<hoje?dia(data,k):null}),com=ds.filter(Boolean);
+    var m={};['k','p','c','f'].forEach(function(x){m[x]=media(com.map(function(d){return d[x]}))});
+    var tk=todos.filter(function(k){return k<=ate}),tr=treinos(data,cfg,tk);
+    tr.grupos.forEach(function(g){g.previsto=soma(seg,DOW.indexOf(g.l));g.aberto=!g.d&&curso&&g.previsto>=hoje});
+    var pes=medidas(data,'peso',seg,ate),cin=medidas(data,'cintura','2000-01-01',ate),sono=medidas(data,'sonoMin',seg,ate),P=cfg.PLANO;
+    var r={seg:seg,fim:fim,iso:iso(seg),curso:curso,todos:todos,passados:ks.length,dias:ds,cobertura:com.length,media:m,
+      naMeta:com.filter(function(d){return d.k>=T.kcal}).length,pisoP:com.filter(function(d){return d.p>=T.p}).length,
+      poucas:com.filter(function(d){return d.refeicoes<3}).map(function(d){return d.d}),
+      semDieta:ks.filter(function(k){return !dia(data,k)}),
+      qualidade:qualidade(data,ks),treinos:tr,cargas:cargas(data,o.treinos,cfg,tk),
+      peso:{n:pes.length,media:media(pes.map(function(x){return x.v})),lista:pes},cintura:cin[cin.length-1]||null,
+      sono:sono.length?{n:sono.length,min:media(sono.map(function(x){return x.v}))}:null};
+    r.antesDoPlano=!!(P&&fim<P.inicio);
+    if(P&&!r.antesDoPlano)r.plano={sem:Math.min(P.semanas,Math.max(1,Math.floor(entre(P.inicio,ate)/7)+1)),de:P.semanas,prox:P.marcos.filter(function(x){return x.d>ate})[0]||null};
+    r.quadro=[4,3,2,1,0].map(function(n){var s=soma(seg,-7*n);return{seg:s,fim:soma(s,6),t:treinos(data,cfg,dias(s,7).filter(function(k){return k<=hoje}))}});
+    return r;
+  }
+  var api={semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else raiz.Calculo=api;
+})(this);

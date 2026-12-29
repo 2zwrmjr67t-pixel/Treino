@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Painel da semana</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="painel.css?v=1">
+</head>
+<body>
+<header class="topo">
+  <div class="quem" role="group" aria-label="Pessoa">
+    <button aria-pressed="true">João</button><button disabled title="Entra na etapa 5, depois do sim dela">Morgana</button>
+  </div>
+  <nav class="sem" aria-label="Semana">
+    <button id="ant" aria-label="Semana anterior">←</button><span id="qual" aria-live="polite"></span><button id="prox" aria-label="Próxima semana">→</button>
+  </nav>
+  <p id="plano"></p>
+</header>
+<main id="tela"><p class="carga">Carregando os registros…</p></main>
+<div id="dica" role="status" hidden></div>
+<script src="calculo.js?v=1"></script>
+<script src="painel.js?v=1"></script>
+</body>
+</html>
