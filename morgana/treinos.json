@@ -2614,10 +2614,37 @@
       "txt": "Sigo no meu ciclo me sentindo meio indisposta",
       "recebido": "2026-12-29T15:19",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my949uag8oukb1",
+      "d": "2026-12-29",
+      "ts": "2026-12-29T16:46",
+      "texto": "Almoço: 65g de arroz\n130g de frango",
+      "recebido": "2026-12-29T19:46",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my94b8b2nx8h5h",
+      "d": "2026-12-29",
+      "ts": "2026-12-29T16:47",
+      "texto": "Lanche da tarde: iogurte Nestlé integral 90g com lascas de limão",
+      "recebido": "2026-12-29T19:47",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my94cacwe4ljih",
+      "d": "2026-12-29",
+      "ts": "2026-12-29T16:48",
+      "texto": "Lanche da tarde: café preto, 2 bombons da cacau show (cada com 8g)",
+      "recebido": "2026-12-29T19:48",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798557596
+  "ultimoRelay": 1798573696
 }
