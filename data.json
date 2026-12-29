@@ -7800,5 +7800,123 @@
       "slot": null,
       "k": 0
     }
+  },
+  "habitos": {
+    "2026-12-21": [
+      {
+        "k": "sono",
+        "min": 362,
+        "acordado": 70,
+        "rem": 107,
+        "core": 227,
+        "profundo": 28,
+        "h0": "22:30",
+        "h0est": true,
+        "src": "watch-2026-12-21"
+      }
+    ],
+    "2026-12-22": [
+      {
+        "k": "sono",
+        "min": 449,
+        "acordado": 18,
+        "rem": 147,
+        "core": 253,
+        "profundo": 49,
+        "h0": "22:10",
+        "h0est": true,
+        "src": "watch-2026-12-22"
+      }
+    ],
+    "2026-12-23": [
+      {
+        "k": "sono",
+        "min": 390,
+        "acordado": 31,
+        "rem": 96,
+        "core": 246,
+        "profundo": 48,
+        "h0": "22:50",
+        "h0est": true,
+        "src": "watch-2026-12-23"
+      }
+    ],
+    "2026-12-24": [
+      {
+        "k": "sono",
+        "min": 350,
+        "acordado": 46,
+        "rem": 89,
+        "core": 217,
+        "profundo": 44,
+        "h0": "23:20",
+        "h0est": true,
+        "src": "watch-2026-12-24"
+      }
+    ],
+    "2026-12-25": [
+      {
+        "k": "sono",
+        "min": 377,
+        "acordado": 31,
+        "rem": 93,
+        "core": 234,
+        "profundo": 50,
+        "h0": "00:00",
+        "h0est": true,
+        "src": "watch-2026-12-25"
+      }
+    ],
+    "2026-12-26": [
+      {
+        "k": "sono",
+        "min": 454,
+        "acordado": 32,
+        "rem": 130,
+        "core": 288,
+        "profundo": 36,
+        "h0": "22:50",
+        "h0est": true,
+        "src": "watch-2026-12-26"
+      }
+    ],
+    "2026-12-27": [
+      {
+        "k": "sono",
+        "min": 468,
+        "acordado": 48,
+        "rem": 168,
+        "core": 260,
+        "profundo": 40,
+        "h0": "23:10",
+        "h0est": true,
+        "src": "watch-2026-12-27"
+      }
+    ],
+    "2026-12-28": [
+      {
+        "k": "sono",
+        "min": 416,
+        "acordado": 43,
+        "rem": 139,
+        "core": 245,
+        "profundo": 32,
+        "h0": "22:20",
+        "h0est": true,
+        "src": "watch-2026-12-28"
+      }
+    ],
+    "2026-12-29": [
+      {
+        "k": "sono",
+        "min": 372,
+        "acordado": 19,
+        "rem": 99,
+        "core": 242,
+        "profundo": 31,
+        "h0": "23:36",
+        "src": "watch-2026-12-29"
+      }
+    ]
   }
 }
