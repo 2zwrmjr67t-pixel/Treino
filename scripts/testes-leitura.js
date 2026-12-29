@@ -39,4 +39,7 @@ recusa('caminho no lugar da data',j=>j.segunda='../data','segunda-feira');
  const reg=d=>{d.habitos={'2026-12-21':[{k:'sono',min:350,src:'watch-2026-12-21'},{k:'sono',min:480,nota:'mal',src:'x'}],'2026-12-22':[{k:'sono',min:420,src:'y'}],'2026-12-23':[{k:'sono',nota:'bem',src:'z'}]}};
  muda('data.json',reg);r=num().joao;const c=r.chaves;ok('sono: média, noites, meta e mais curta',c.sono[0]==='6 h 25 por noite'&&c.sono[1]==='7 h ou mais'&&c.noites[0]==='2 noites'&&c.noites_meta[0]==='1 de 2 noites'&&c.sono_curta[0]==='5 h 50 em 21/12'&&!r.faltando.includes('sono'),JSON.stringify([c.sono,c.noites,c.noites_meta,c.sono_curta]));
  muda('morgana/data.json',reg);r=num().morgana;ok('sono da Morgana nunca entra',!/sono|noite/.test(JSON.stringify(r)),'');}
+{const f=path.join(T,'morgana/data.json'),d=JSON.parse(fs.readFileSync(f));d.notas={'2026-12-22':[{txt:'Rendeu bem.',src:'a'},{txt:'Senti dor.',src:'b'}]};fs.writeFileSync(f,JSON.stringify(d));
+ const r=JSON.parse(spawnSync('node',['scripts/leitura.js','numeros','2026-12-21'],{cwd:T,env:{...process.env,HOJE:'2026-12-29'},encoding:'utf8'}).stdout);
+ ok('comentários da Morgana: só os dela e sem saúde',r.morgana.comentarios.length===1&&r.morgana.comentarios[0].texto==='Rendeu bem.'&&!r.joao.comentarios.some(x=>/Rendeu/.test(x.texto)),JSON.stringify(r.morgana.comentarios))}
 fs.rmSync(T,{recursive:true});console.log(mal?mal+' falhas':'OK');process.exit(mal?1:0);
