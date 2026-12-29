@@ -1,0 +1,85 @@
+{
+ "semana": "2026-W52",
+ "periodo": [
+  "2026-12-21",
+  "2026-12-27"
+ ],
+ "gerado": "2026-12-29",
+ "joao": {
+  "conclusao": "A energia subiu e a proteína sobrou, mas Posterior ficou de fora pela segunda semana seguida.",
+  "foi_bem": [
+   "Dieta registrada em 7 de 7 dias.",
+   "Proteína em 210 g por dia, com o piso atingido em 6 de 7 dias.",
+   "Puxada articulada: 100 kg → 120 kg, por enquanto em uma das séries."
+  ],
+  "falhou": [
+   {
+    "o_que": "Posterior sem registro. A sexta foi Natal, mas Costas entrou no sábado.",
+    "numero": "feito em 2 de 5 semanas",
+    "meta": "toda semana"
+   },
+   {
+    "o_que": "Energia abaixo da meta, por falta de carboidrato: 107 g por dia a menos.",
+    "numero": "3.273 kcal por dia",
+    "meta": "3.550 kcal"
+   },
+   {
+    "o_que": "Sem pesagem, não dá para saber se a energia está suficiente.",
+    "numero": "0 pesagens",
+    "meta": "3 na semana"
+   }
+  ],
+  "recomendacao": {
+   "acao": "Fazer Posterior antes de Costas. Se a academia não abrir na sexta, 01/01, ele passa para sábado e Costas sai da semana.",
+   "motivo": "É o grupo que mais falha, feito em 2 de 5 semanas, e o objetivo é crescer perna.",
+   "prazo": "até domingo, 03/01",
+   "quando_parar": "Depois de duas semanas seguidas com Posterior feito."
+  },
+  "status_anterior": "Posterior e energia abaixo da meta se repetiram. A energia, porém, melhorou.",
+  "confianca": "média",
+  "dados_faltando": [
+   "nenhuma pesagem",
+   "cintura",
+   "Posterior",
+   "esforço"
+  ]
+ },
+ "morgana": {
+  "conclusao": "Pernas e superiores foram todos feitos, mas a proteína ficou longe do mínimo.",
+  "foi_bem": [
+   "Sessões feitas: 4 de 5. Faltou só Core & mobilidade.",
+   "Dieta registrada em 7 de 7 dias.",
+   "Remada unilateral: 12 kg → 14 kg. Puxada neutra: 35 kg → 40 kg."
+  ],
+  "falhou": [
+   {
+    "o_que": "Proteína abaixo do mínimo, que só foi atingido em 1 de 7 dias.",
+    "numero": "97 g por dia",
+    "meta": "mínimo 120 g"
+   },
+   {
+    "o_que": "Energia irregular, de 1.109 kcal a 1.808 kcal.",
+    "numero": "2 de 7 dias",
+    "meta": "nenhum abaixo de 1.400 kcal"
+   },
+   {
+    "o_que": "Hip thrust parado, como as outras cargas de perna. O app pode ter repetido a carga anterior: confirmar.",
+    "numero": "4 sessões com a mesma carga"
+   }
+  ],
+  "recomendacao": {
+   "acao": "Pôr cerca de 25 g de proteína no lanche da tarde, todos os dias: 1 scoop de whey com água de coco, por exemplo. Em dia de pipoca ou doce, ele substitui uma parte.",
+   "motivo": "A tarde é o ponto mais fraco, com 6 g por dia, e a proteína vem antes de mexer nas calorias.",
+   "prazo": "até domingo, 03/01",
+   "quando_parar": "Se a média da semana passar de 1.700 kcal por dia."
+  },
+  "status_anterior": "Proteína abaixo do mínimo e dias de energia muito baixa se repetiram.",
+  "confianca": "média",
+  "dados_faltando": [
+   "2 de 3 pesagens",
+   "cintura",
+   "Core & mobilidade",
+   "esforço"
+  ]
+ }
+}
