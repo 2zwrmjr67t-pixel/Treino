@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+/* Testes da leitura semanal: node scripts/testes-leitura.js (na raiz). Trabalha numa cópia temporária; não grava no repo. */
+const fs=require('fs'),os=require('os'),path=require('path'),{spawnSync}=require('child_process');
+const raiz=process.cwd(),T=fs.mkdtempSync(path.join(os.tmpdir(),'leitura-'));
+for(const a of ['data.json','treinos.json','config.js','morgana','painel','scripts'])fs.cpSync(path.join(raiz,a),path.join(T,a),{recursive:true});
+const bloco=()=>({conclusao:'Proteína em {proteina}.',foi_bem:['Dieta em {dias_dieta}.'],falhou:[{o_que:'Energia fora da faixa.',chave:'energia'}],recomendacao:{acao:'Pesar 3 vezes, em jejum.',motivo:'Sem peso não há leitura.',prazo:'até 03/01',quando_parar:'Rever na segunda.'},confianca:'média'});
+const base=()=>({segunda:'2026-12-21',joao:bloco(),morgana:bloco()}),arq=path.join(T,'e.json'),dest=path.join(T,'analises/2026-W52.json');
+const roda=(j,...x)=>{fs.writeFileSync(arq,JSON.stringify(j));const r=spawnSync('node',['scripts/leitura.js','gravar',arq,...x],{cwd:T,env:{...process.env,HOJE:'2026-12-29'},encoding:'utf8'});return[r.status,r.stdout]};
+let mal=0;const ok=(n,c,x)=>{if(!c)mal++;console.log(c?'ok  ':'ERRO',n,c?'':x)};
+const recusa=(n,f,trecho)=>{const j=base();f(j);const [s,o]=roda(j);ok('recusa '+n,s===1&&o.includes(trecho)&&!fs.existsSync(dest),o)};
+recusa('número digitado',j=>j.joao.conclusao='Proteína em 210 g.','número digitado');
+recusa('número no erro',j=>j.joao.falhou[0].o_que='Faltaram 300 kcal.','número digitado');
+recusa('chave inventada',j=>j.joao.falhou[0].chave='vo2','chave inexistente');
+recusa('marcador inventado',j=>j.joao.motivo_=1,'campo desconhecido');
+recusa('marcador sem dado',j=>j.joao.conclusao='Peso em {peso}.','não existe {peso}');
+for(const t of ['Dormiu com dor.','Inchaço à noite.','Fase do ciclo.','Aguardar exame.','Trocar o remédio.','Azia.','Falar com o médico.'])recusa('tema: '+t,j=>j.morgana.recomendacao.acao=t,'arquivo público');
+recusa('citar a outra pessoa',j=>j.morgana.conclusao='Melhor que o João.','outra pessoa');
+recusa('HTML',j=>j.joao.conclusao='<b>Ok</b>.','sem HTML');
+recusa('pessoa ausente',j=>delete j.morgana,'bloco ausente');
+recusa('semana em aberto',j=>j.segunda='2026-12-28','não terminou');
+recusa('dia que não é segunda',j=>j.segunda='2026-12-22','segunda-feira');
+recusa('caminho no lugar da data',j=>j.segunda='../data','segunda-feira');
+{const j=base();j.joao.recomendacao={acao:'Não mudar nada.',motivo:'A semana seguiu o plano.'};const [s,o]=roda(j);const g=s===0&&JSON.parse(fs.readFileSync(dest));
+ ok('grava com "Não mudar nada."',g&&g.joao.falhou[0].meta==='3.550 kcal'&&g.semana==='2026-W52'&&/210 g por dia/.test(g.joao.conclusao),o);
+ ok('palavras comuns passam',(()=>{const k=base();k.joao.conclusao='As cargas e o corredor vão bem.';return roda(k,'--substituir')[0]===0})());
+ ok('não sobrescreve sem pedido',roda(j)[0]===1);
+ ok('só mexe em analises/',['data.json','treinos.json','morgana/data.json','config.js'].every(f=>fs.readFileSync(path.join(T,f)).equals(fs.readFileSync(path.join(raiz,f)))));}
+fs.rmSync(T,{recursive:true});console.log(mal?mal+' falhas':'OK');process.exit(mal?1:0);

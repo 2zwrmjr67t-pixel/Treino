@@ -135,6 +135,8 @@
     r.quadro=[4,3,2,1,0].map(function(n){var s=soma(seg,-7*n);return{seg:s,fim:soma(s,6),t:treinos(data,cfg,dias(s,7).filter(function(k){return k<=hoje}))}});
     return r;
   }
-  var api={semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,fibra:fibra,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
+  /* o que não está em TARGET. Da Morgana, vem do plano dela (metaNota do config.js e dias abaixo de 1.400). */
+  var REGRAS={joao:{},morgana:{pisoP:120,p:[125,135],f:[50,60],baixo:1400}};
+  var api={REGRAS:REGRAS,semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,fibra:fibra,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else raiz.Calculo=api;
 })(this);

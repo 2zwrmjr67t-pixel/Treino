@@ -1,8 +1,7 @@
 /* Painel da semana: só lê. Números em calculo.js; metas e plano em config.js; leitura do assistente em analises/<semana>.json. */
 (function(){
   var K=Calculo,$=function(i){return document.getElementById(i)},quem='joao',O=null,seg=null,HOJE=null,pedido=0,carga=0;
-  /* regras: o que não está em TARGET. Da Morgana, vêm do plano dela (metaNota do config.js e dias abaixo de 1.400). */
-  var PESSOAS={joao:{nome:'João',base:'../'},morgana:{nome:'Morgana',base:'../morgana/',regras:{pisoP:120,p:[125,135],f:[50,60],baixo:1400},foco:/^Inferiores/}};
+  var PESSOAS={joao:{nome:'João',base:'../'},morgana:{nome:'Morgana',base:'../morgana/',regras:K.REGRAS.morgana,foco:/^Inferiores/}};
   function ela(){return quem==='morgana'}
   var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
@@ -30,7 +29,7 @@
     return '<div class="leitura"><div><h2>O que foi bem</h2>'+li((a.foi_bem||[]).map(esc))+'</div><div><h2>Onde falhou</h2>'
       +li((a.falhou||[]).map(function(x){return esc(x.o_que)+(x.numero!=null?'<br><span class="sr">'+esc(x.numero)+(x.meta!=null?' · meta '+esc(x.meta):'')+'</span>':'')}))
       +'</div><div><h2>Recomendação</h2><p>'+esc(rec.acao||'Não mudar nada.')+'</p>'+(rec.motivo?'<p class="sr">'+esc(rec.motivo)+'</p>':'')
-      +(rec.prazo?'<p class="sr">Prazo: '+esc(rec.prazo)+'</p>':'')+(rec.quando_parar?'<p class="sr">Parar se: '+esc(rec.quando_parar)+'</p>':'')+'</div></div>'
+      +(rec.prazo?'<p class="sr">Prazo: '+esc(rec.prazo)+'</p>':'')+(rec.quando_parar?'<p class="sr">Quando parar: '+esc(rec.quando_parar)+'</p>':'')+'</div></div>'
       +(a.confianca||a.status_anterior?'<p class="nota">'+[a.status_anterior&&'Semana anterior: '+esc(a.status_anterior),a.confianca&&'Confiança: '+esc(a.confianca)].filter(Boolean).join(' · ')+'</p>':'');
   }
   function semReg(t){var f=t.grupos.filter(function(g){return !g.d&&!g.aberto});return f.length?'sem registro: '+lista(f.map(function(g){return esc(g.n.split(' · ')[0])})):'nenhuma sessão para trás'}
