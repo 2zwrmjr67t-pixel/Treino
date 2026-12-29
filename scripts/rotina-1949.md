@@ -14,7 +14,7 @@ Repositório `2zwrmjr67t-pixel/Treino` (branch main): adicione à sessão (add_r
 ## Relatório (mensagem final e notificação)
 João, dia de hoje:
 - kcal e proteína vs meta do resumo (`meta`); carbo e gordura vs meta (gordura não deve passar de `meta.f`). Superávit/déficit vs manutenção ~3.150–3.300 kcal [Inferência].
-- Treino do dia vs plano (Seg Peito + tiros, Ter Pernas, Qui Ombros + Zona 2, Sex Posterior, Sáb Costas + capacidade; Qua e Dom descanso). Cardio com pico e FC 1 min: queda = pico − FC1 (≤12 ruim, procurar médico; 13–20 aceitável; 21–30 bom; >30 muito bom).
+- Treino do dia vs plano (Seg Peito, Ter Pernas, Qui Ombros + Zona 2, Sex Posterior, Sáb Costas; Qua e Dom descanso). Tiros e Capacidade estão suspensos, aguardando liberação: não cobre, não pergunte e não sugira. Cardio com pico e FC 1 min: queda = pico − FC1 (≤12 ruim, procurar médico; 13–20 aceitável; 21–30 bom; >30 muito bom).
 - Peso/cintura se houver `medida_hoje`; se a última pesagem tiver mais de 3 dias, lembre (meta: seg, qua e sex).
 - Nota do dia (0–10) com o motivo em uma frase e 1–2 ajustes práticos para amanhã.
 - Perguntas objetivas só sobre lacunas reais: refeição faltando, treino sem registro, itens das `obs` (ambíguo/duplicado).
