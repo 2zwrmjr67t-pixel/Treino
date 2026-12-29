@@ -17,7 +17,7 @@ Repositório `2zwrmjr67t-pixel/Treino` (branch main): adicione à sessão (add_r
    - `falhou`: de 0 a 4, do mais importante para o menos; `chave` é o indicador que prova. `foi_bem`: de 0 a 3.
    - UMA recomendação por pessoa: concreta, mensurável, com prazo e quando parar. "Não mudar nada." é resposta válida (só `acao` e `motivo`).
    - `status_anterior`: o que foi corrigido ou se repetiu, e se a recomendação anterior foi cumprida.
-3. `node scripts/leitura.js gravar /tmp/leitura.json`. Se REJEITADO, corrija o apontado e rode de novo (máx. 2 vezes). Se persistir, não grave e diga na mensagem que a leitura não saiu.
+3. `node scripts/leitura.js gravar /tmp/leitura.json`. Se REJEITADO, corrija o apontado e rode de novo (máx. 4 vezes). Se persistir, não grave e diga na mensagem que a leitura não saiu.
 4. `git add analises`; confira com `git status` que só há arquivo de `analises/`; commit "Leitura semanal AAAA-Www"; `git pull --rebase origin main`; `git push origin HEAD:main` (até 3 tentativas).
 
 ## Postura
