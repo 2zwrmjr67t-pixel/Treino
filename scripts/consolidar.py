@@ -4,6 +4,7 @@
 refeicao -> diet[d][slot] (src = id) | remover -> tira o item com src = ref e nome n
 treino   -> treinos[d].musc         | cardio  -> treinos[d].cardio
 medida   -> health[d].peso / .cintura (o último envio do dia prevalece)
+treino com esf -> treinos[d].esforco (0–5) | habito -> habitos[d] (lista; src = id; remover também tira)
 Ditados (t = dieta) ficam pendentes: ver pendentes.py / aplicar.py.
 
 Idempotente: cada id aplicado entra em processados. Registros com "ignorar": true
@@ -15,8 +16,8 @@ Uso: python3 scripts/consolidar.py [joao|morgana|todos] [--dry-run]
 import json, sys
 
 PESSOAS = {
-    "joao": {"treinos": "treinos.json", "data": "data.json"},
-    "morgana": {"treinos": "morgana/treinos.json", "data": "morgana/data.json"},
+    "joao": {"treinos": "treinos.json", "data": "data.json", "habitos": True},
+    "morgana": {"treinos": "morgana/treinos.json", "data": "morgana/data.json", "habitos": False},  # só com o sim dela
 }
 SLOTS = ("cafe", "lm", "almoco", "lt", "janta", "ceia")
 
@@ -90,14 +91,28 @@ def remover(diet, r):
     return [(dd, sl, it.get("k", 0))], ""
 
 
-def consolidar(regs, data):
+def remover_habito(data, ref):
+    """Desfazer do app V2: tira o hábito lançado com src = ref. Devolve True se achou."""
+    for d, lst in list(data.get("habitos", {}).items()):
+        resto = [h for h in lst if h.get("src") != ref]
+        if len(resto) < len(lst):
+            if resto:
+                data["habitos"][d] = resto
+            else:
+                del data["habitos"][d]
+            return True
+    return False
+
+
+def consolidar(regs, data, habitos=True):
     """Aplica os registros determinísticos. Devolve (log, dias_tocados)."""
     pr, log, dias = data["processados"], [], set()
     # treinos do mesmo dia vindos deste lote se somam; dia já preenchido fica intacto
     novos_treino = {}
+    desfeitos = {r.get("ref") for r in regs if r.get("t") == "remover"}  # o desfazer pode chegar antes do registro
     for r in regs:
         t, rid = r.get("t"), r.get("id")
-        if not rid or rid in pr or t not in ("refeicao", "remover", "treino", "cardio", "medida"):
+        if not rid or rid in pr or t not in ("refeicao", "remover", "treino", "cardio", "medida", "habito"):
             continue
         if r.get("ignorar"):
             pr[rid] = {"d": r.get("d"), "slot": None, "k": 0, "obs": "ignorar"}
@@ -113,6 +128,15 @@ def consolidar(regs, data):
             pr[rid] = {"d": d, "slot": None, "k": 0}
             log.append(f"{rid} medida {d}: peso {h.get('peso')} cintura {h.get('cintura')}")
             continue
+        if t == "habito":
+            if not habitos:
+                continue
+            if rid not in desfeitos:
+                h = {x: r[x] for x in ("k", "ml", "h") if r.get(x) is not None}
+                data.setdefault("habitos", {}).setdefault(d, []).append({**h, "src": rid})
+            pr[rid] = {"d": d, "slot": None, "k": 0}
+            log.append(f"{rid} habito {d}: {r.get('k')}" + (" desfeito" if rid in desfeitos else ""))
+            continue
         if t == "refeicao":
             if r.get("slot") not in SLOTS:
                 continue
@@ -122,6 +146,10 @@ def consolidar(regs, data):
             dias.add(d)
             log.append(f"{rid} refeicao {d} {r['slot']} +{r['k']} kcal")
         elif t == "remover":
+            if r.get("n") is None and remover_habito(data, r.get("ref")):
+                pr[rid] = {"d": None, "slot": None, "k": 0}
+                log.append(f"{rid} remover {r.get('ref')}: hábito desfeito")
+                continue
             tirados, motivo = remover(data["diet"], r)
             for dd, _, _ in tirados:
                 dias.add(dd)
@@ -139,7 +167,11 @@ def consolidar(regs, data):
                 data["treinos"].setdefault(d, {})[campo] = f"{atual} + {txt}" if atual else txt
                 novos_treino[chave] = True
                 log.append(f"{rid} {t} {d}: {campo} = {data['treinos'][d][campo]}")
+            if t == "treino" and r.get("esf") is not None:
+                data["treinos"].setdefault(d, {})["esforco"] = r["esf"]
             pr[rid] = {"d": d, "slot": None, "k": 0}
+    if data.get("habitos"):
+        data["habitos"] = dict(sorted(data["habitos"].items()))
     data["treinos"] = dict(sorted(data["treinos"].items()))
     data["health"] = dict(sorted(data["health"].items()))
     recalcular(data, dias)
@@ -151,7 +183,7 @@ def main(argv):
     alvo = next((a for a in argv if a in PESSOAS), "todos")
     for pessoa in PESSOAS if alvo == "todos" else [alvo]:
         regs, data, nl = carregar(pessoa)
-        log, dias = consolidar(regs, data)
+        log, dias = consolidar(regs, data, PESSOAS[pessoa]["habitos"])
         print(f"[{pessoa}] {len(log)} aplicado(s)" + (" (dry-run)" if dry else ""))
         for l in log:
             print("  " + l)

@@ -2,8 +2,11 @@
 """Grava no data.json os itens estimados a partir de ditados.
 
 Entrada (stdin ou arquivo), formato fixo:
-{"joao": [{"id": "<id do ditado>", "itens": [{"d","slot","n","k","p","c","f"}], "medidas": [{"d","peso","cintura"}], "obs": "opcional"}],
+{"joao": [{"id": "<id do ditado>", "itens": [{"d","slot","n","k","p","c","f"}], "medidas": [{"d","peso","cintura"}],
+           "habitos": [{"d","k", ...}], "obs": "opcional"}],
  "morgana": [...]}
+"habitos" (opcional, só de quem autorizou em consolidar.PESSOAS): k = agua (ml, h?) | cafe, chimarrao, pre (h?) |
+sono (min? e/ou nota bem|regular|mal) | dor (txt, n? 0–5) | sintoma (txt).
 "itens" vazio = ditado sem comida (marca como processado, k 0).
 
 Tudo ou nada: se qualquer ditado/item falhar na validação, nada é gravado e o
@@ -64,6 +67,37 @@ def validar_medida(m, ts_d):
     return None
 
 
+CAMPOS_HABITO = {"agua": {"ml", "h"}, "cafe": {"h"}, "chimarrao": {"h"}, "pre": {"h"},
+                 "sono": {"min", "nota"}, "dor": {"txt", "n"}, "sintoma": {"txt"}}
+HORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+
+
+def validar_habito(h, ts_d):
+    if not isinstance(h, dict) or h.get("k") not in CAMPOS_HABITO or set(h) - {"d", "k"} - CAMPOS_HABITO[h["k"]]:
+        return "campos inválidos"
+    try:
+        d = date.fromisoformat(str(h.get("d")))
+    except ValueError:
+        return "data inválida"
+    if not (ts_d - timedelta(days=JANELA_DIAS) <= d <= ts_d):
+        return f"data {d} fora da janela do ditado ({ts_d})"
+    for x, (lo, hi) in {"ml": (50, 5000), "min": (30, 960), "n": (0, 5)}.items():
+        v = h.get(x)
+        if x in h and (not isinstance(v, int) or isinstance(v, bool) or not lo <= v <= hi):
+            return f"{x}={v!r} fora de {lo}-{hi} (inteiro)"
+    if "h" in h and not HORA.match(str(h["h"])):
+        return "hora inválida (HH:MM)"
+    if "nota" in h and h["nota"] not in ("bem", "regular", "mal"):
+        return "nota deve ser bem, regular ou mal"
+    if "txt" in CAMPOS_HABITO[h["k"]] and (not isinstance(h.get("txt"), str) or not NOME.match(h["txt"])):
+        return "txt inválido"
+    if h["k"] == "agua" and "ml" not in h:
+        return "água sem ml"
+    if h["k"] == "sono" and not {"min", "nota"} & set(h):
+        return "sono sem min nem nota"
+    return None
+
+
 def aplicar(entrada, dry=False):
     erros, planos = [], []
     if not isinstance(entrada, dict) or set(entrada) - set(PESSOAS):
@@ -99,6 +133,16 @@ def aplicar(entrada, dry=False):
                     erros.append(f"{pessoa}/{rid} medida {i}: {msg}")
             if e.get("medidas") is not None and not isinstance(e.get("medidas"), list):
                 erros.append(f"{pessoa}/{rid}: medidas deve ser lista")
+            hab = e.get("habitos")
+            if hab is not None and (not isinstance(hab, list) or len(hab) > MAX_ITENS):
+                erros.append(f"{pessoa}/{rid}: habitos deve ser lista com até {MAX_ITENS}")
+            elif hab and not PESSOAS[pessoa]["habitos"]:
+                erros.append(f"{pessoa}/{rid}: habitos não autorizados para {pessoa}; deixe fora e não cite em obs")
+            else:
+                for i, h in enumerate(hab or []):
+                    msg = validar_habito(h, ts_d)
+                    if msg:
+                        erros.append(f"{pessoa}/{rid} habito {i}: {msg}")
             obs = e.get("obs")
             if obs is not None and (not isinstance(obs, str) or len(obs) > 300):
                 erros.append(f"{pessoa}/{rid}: obs inválida")
@@ -122,6 +166,9 @@ def aplicar(entrada, dry=False):
                         h[x] = m[x]
                 h.setdefault("fonte", "ditado")
                 log.append(f"[{pessoa}] {rid}: medida {m['d']} peso {h.get('peso')} cintura {h.get('cintura')}")
+            for h in e.get("habitos") or []:
+                data.setdefault("habitos", {}).setdefault(h["d"], []).append({**{x: v for x, v in h.items() if x != "d"}, "src": rid})
+                log.append(f"[{pessoa}] {rid}: habito {h['d']} {h['k']}")
             slots = {it["slot"] for it in itens}
             reg = {"d": itens[0]["d"] if itens else None, "slot": slots.pop() if len(slots) == 1 else None,
                    "k": sum(it["k"] for it in itens)}
@@ -130,6 +177,8 @@ def aplicar(entrada, dry=False):
             data["processados"][rid] = reg
             log.append(f"[{pessoa}] {rid}: {len(itens)} item(ns), {reg['k']} kcal" + (f" — obs: {reg['obs']}" if "obs" in reg else ""))
         data["diet"] = dict(sorted(data["diet"].items()))
+        if data.get("habitos"):
+            data["habitos"] = dict(sorted(data["habitos"].items()))
         recalcular(data, dias)
         for d in sorted(dias):
             if data["totais"][d]["k"] > MAX_DIA_KCAL:

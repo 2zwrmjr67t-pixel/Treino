@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Testes de ingest, consolidar e aplicar com registros das duas versões do app. Sem rede e sem tocar nos dados reais.
+
+Uso: python3 scripts/testes.py   (a partir da raiz do repo)
+"""
+import copy, json, os, sys, tempfile, unittest
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+import aplicar, consolidar, ingest
+from pendentes import pendentes
+
+TREINO_V1 = {"v": 1, "t": "treino", "id": "a1", "d": "2026-12-28", "dia": "Peito", "ini": "07:00", "dur": 40,
+             "ex": [["Supino", 40, 1], ["Crossover", None, 0, "cross"], ["Extensora", 60, 1, "ext", [[60, 12], [60, 10]]]]}
+TREINO_V2 = {**TREINO_V1, "id": "a2", "esf": 4, "res": {"supinc": 2, "ext": 4, "flexd": None}}
+AGUA = {"v": 1, "t": "habito", "id": "h1", "d": "2026-12-28", "k": "agua", "ml": 500, "h": "15:30"}
+
+
+def vazio():
+    return {"diet": {}, "totais": {}, "treinos": {}, "processados": {}, "health": {}}
+
+
+class Ingest(unittest.TestCase):
+    def test_treino_v1_igual(self):
+        self.assertEqual(ingest.clean(TREINO_V1), {
+            "t": "treino", "id": "a1", "d": "2026-12-28", "dia": "Peito", "ini": "07:00", "dur": 40.0,
+            "ex": [["Supino", 40.0, 1], ["Crossover", None, 0, "cross"], ["Extensora", 60.0, 1, "ext", [[60.0, 12], [60.0, 10]]]]})
+
+    def test_treino_v2(self):
+        r = ingest.clean(TREINO_V2)
+        self.assertEqual((r["esf"], r["res"]), (4, {"supinc": 2, "ext": 4, "flexd": None}))
+
+    def test_campo_novo_invalido_nao_derruba_o_treino(self):
+        r = ingest.clean({**TREINO_V2, "esf": 9, "res": {"ext": 7, "<b>": 1}})
+        self.assertNotIn("esf", r)
+        self.assertNotIn("res", r)
+        self.assertEqual(len(r["ex"]), 3)
+        self.assertNotIn("esf", ingest.clean({**TREINO_V2, "esf": True}))
+
+    def test_esforco_zero_vale(self):
+        self.assertEqual(ingest.clean({**TREINO_V2, "esf": 0})["esf"], 0)
+
+    def test_habito(self):
+        self.assertEqual(ingest.clean(AGUA), {"t": "habito", "id": "h1", "d": "2026-12-28", "k": "agua", "ml": 500, "h": "15:30"})
+        for ruim in ({"ml": None}, {"ml": 9000}, {"k": "sono"}, {"d": "ontem"}):
+            self.assertIsNone(ingest.clean({**AGUA, **ruim}))
+        self.assertNotIn("h", ingest.clean({**AGUA, "h": "25:00"}))
+
+
+class Consolidar(unittest.TestCase):
+    def test_duas_versoes_juntas(self):
+        d = vazio()
+        consolidar.consolidar([ingest.clean(TREINO_V1), {**ingest.clean(TREINO_V2), "d": "2026-12-29"}, ingest.clean(AGUA)], d)
+        self.assertEqual(d["treinos"], {"2026-12-28": {"musc": "Peito"}, "2026-12-29": {"musc": "Peito", "esforco": 4}})
+        self.assertEqual(d["habitos"], {"2026-12-28": [{"k": "agua", "ml": 500, "h": "15:30", "src": "h1"}]})
+
+    def test_repetir_nao_duplica(self):
+        d, regs = vazio(), [ingest.clean(AGUA), ingest.clean(TREINO_V2)]
+        consolidar.consolidar(regs, d)
+        antes = copy.deepcopy(d)
+        self.assertEqual(consolidar.consolidar(regs, d)[0], [])
+        self.assertEqual(d, antes)
+
+    def test_desfazer_agua(self):
+        rem = ingest.clean({"v": 1, "t": "remover", "id": "r1", "ref": "h1"})
+        d = vazio()
+        consolidar.consolidar([ingest.clean(AGUA)], d)
+        consolidar.consolidar([ingest.clean(AGUA), rem], d)  # em ciclos diferentes
+        self.assertEqual(d["habitos"], {})
+        d = vazio()
+        consolidar.consolidar([rem], d)
+        consolidar.consolidar([rem, ingest.clean(AGUA)], d)  # o desfazer chegou primeiro
+        self.assertFalse(d.get("habitos"))
+
+    def test_remover_comida_continua(self):
+        d = vazio()
+        ref = ingest.clean({"v": 1, "t": "refeicao", "id": "c1", "d": "2026-12-28", "slot": "lt", "n": "Banana", "k": 90, "p": 1, "c": 23, "f": 0})
+        consolidar.consolidar([ref, ingest.clean({"v": 1, "t": "remover", "id": "r2", "ref": "c1", "d": "2026-12-28", "slot": "lt", "n": "Banana"})], d)
+        self.assertEqual((d["diet"], d["totais"]), ({}, {}))
+
+    def test_morgana_sem_habito(self):
+        self.assertFalse(consolidar.PESSOAS["morgana"]["habitos"])
+        d = vazio()
+        consolidar.consolidar([ingest.clean(AGUA)], d, False)
+        self.assertNotIn("habitos", d)
+
+
+class Aplicar(unittest.TestCase):
+    def setUp(self):
+        self.tmp, self.cwd = tempfile.TemporaryDirectory(), os.getcwd()
+        os.chdir(self.tmp.name)
+        os.mkdir("morgana")
+        dit = {"registros": [{"t": "dieta", "id": "x1", "d": "2026-12-28", "ts": "2026-12-28T17:00", "texto": "tomei chimarrão até as 4"}]}
+        for p in consolidar.PESSOAS.values():
+            json.dump(dit, open(p["treinos"], "w"))
+            json.dump(vazio(), open(p["data"], "w"))
+
+    def tearDown(self):
+        os.chdir(self.cwd)
+        self.tmp.cleanup()
+
+    def aplica(self, hab, pessoa="joao", itens=()):
+        e = {"id": "x1", "itens": list(itens)}
+        if hab is not None:
+            e["habitos"] = hab
+        return aplicar.aplicar({pessoa: [e]})[0]
+
+    def test_formato_antigo(self):
+        self.assertEqual(self.aplica(None, itens=[{"d": "2026-12-28", "slot": "lt", "n": "Banana", "k": 90, "p": 1, "c": 23, "f": 0}]), [])
+        d = json.load(open("data.json"))
+        self.assertNotIn("habitos", d)
+        self.assertEqual(d["totais"]["2026-12-28"]["k"], 90)
+
+    def test_habitos(self):
+        hab = [{"d": "2026-12-28", "k": "chimarrao", "h": "16:00"}, {"d": "2026-12-28", "k": "agua", "ml": 500},
+               {"d": "2026-12-28", "k": "sono", "nota": "mal"}, {"d": "2026-12-28", "k": "dor", "txt": "lombar", "n": 2},
+               {"d": "2026-12-28", "k": "sintoma", "txt": "azia"}]
+        self.assertEqual(self.aplica(hab), [])
+        d = json.load(open("data.json"))
+        self.assertEqual(d["habitos"]["2026-12-28"][0], {"k": "chimarrao", "h": "16:00", "src": "x1"})
+        self.assertEqual((len(d["habitos"]["2026-12-28"]), d["diet"], pendentes("joao")[0]), (5, {}, []))
+
+    def test_invalidos_nao_gravam(self):
+        antes = open("data.json").read()
+        for h in ({"k": "agua"}, {"k": "agua", "ml": 1}, {"k": "cafe", "h": "4 da tarde"}, {"k": "sono"}, {"k": "sono", "nota": "péssimo"},
+                  {"k": "dor"}, {"k": "dor", "txt": "x<script>"}, {"k": "remedio", "txt": "abc"}, {"k": "cafe", "ml": 200}, {"k": "cafe", "d": "2026-12-29"}):
+            self.assertTrue(self.aplica([{"d": "2026-12-28", **h}]), h)
+        self.assertEqual(open("data.json").read(), antes)
+
+    def test_morgana_recusada(self):
+        self.assertTrue(self.aplica([{"d": "2026-12-28", "k": "sono", "nota": "mal"}], "morgana"))
+        self.assertEqual(self.aplica(None, "morgana"), [])
+
+
+if __name__ == "__main__":
+    unittest.main(warnings="ignore")

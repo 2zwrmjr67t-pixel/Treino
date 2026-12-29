@@ -17,7 +17,10 @@ RELAY_KEY = os.environ.get("RELAY_KEY", "")
 SLOTS = ("cafe", "lm", "almoco", "lt", "janta", "ceia")
 SOBREPOSICAO = 600  # s: a listagem do KV pode atrasar; relê os últimos 10 min (id deduplica)
 OUT = os.environ.get("OUT_FILE", "treinos.json")
+HABITOS = not OUT.startswith("morgana/")  # da Morgana só dieta, treino e medidas, até ela autorizar (ver consolidar.PESSOAS)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+HORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+BOTOES = ("agua", "cafe", "chimarrao", "pre")  # hábitos que o app V2 manda por botão; sono, dor e sintomas chegam por ditado
 EXID = re.compile(r"^[a-z0-9_-]{1,24}$")
 TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
 
@@ -32,6 +35,10 @@ def num(v, lo, hi):
     except (TypeError, ValueError):
         return None
     return f if lo <= f <= hi else None
+
+
+def inteiro(v, lo, hi):
+    return isinstance(v, int) and not isinstance(v, bool) and lo <= v <= hi
 
 
 def clean(p):
@@ -56,8 +63,28 @@ def clean(p):
                     if series:
                         item.append([[k, int(r) if r is not None else None] for k, r in series])
                 ex.append(item)
-        return {"t": "treino", "id": cid, "d": p["d"], "dia": clip(p.get("dia"), 30),
-                "ini": clip(p.get("ini"), 5), "dur": num(p.get("dur"), 1, 240), "ex": ex}  # fora de 1–240 min = sem duração
+        rec = {"t": "treino", "id": cid, "d": p["d"], "dia": clip(p.get("dia"), 30),
+               "ini": clip(p.get("ini"), 5), "dur": num(p.get("dur"), 1, 240), "ex": ex}  # fora de 1–240 min = sem duração
+        # app V2 (opcionais): esforço 0–5 e repetições em reserva da última série por exercício (4 = "4+", null = "não sei")
+        if inteiro(p.get("esf"), 0, 5):
+            rec["esf"] = p["esf"]
+        res = p.get("res")
+        if isinstance(res, dict):
+            res = {k: v for k, v in list(res.items())[:15] if EXID.match(k) and (v is None or inteiro(v, 0, 4))}
+            if res:
+                rec["res"] = res
+        return rec
+    if t == "habito":
+        if not DATE.match(str(p.get("d", ""))) or p.get("k") not in BOTOES:
+            return None
+        rec = {"t": "habito", "id": cid, "d": p["d"], "k": p["k"]}
+        if p["k"] == "agua":
+            if not inteiro(p.get("ml"), 50, 3000):
+                return None
+            rec["ml"] = p["ml"]
+        if HORA.match(str(p.get("h", ""))):
+            rec["h"] = p["h"]
+        return rec
     if t == "cardio":
         if not DATE.match(str(p.get("d", ""))):
             return None
@@ -153,7 +180,7 @@ def main():
             rec = clean(json.loads(m.get("message", "")))
         except ValueError:
             rec = None
-        if not rec:
+        if not rec or (rec["t"] == "habito" and not HABITOS):
             continue
         recebido = time.strftime("%Y-%m-%dT%H:%M", time.gmtime(m.get("time", time.time())))
         if rec["t"] == "teste":  # registra por canal (o mesmo id de teste vai aos dois)
