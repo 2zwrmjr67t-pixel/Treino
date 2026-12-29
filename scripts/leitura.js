@@ -25,7 +25,7 @@ function indicadores(q,seg){
     const ks=r.dias.filter(Boolean).map(d=>d.k);p('energia_min',n(Math.min(...ks))+' kcal');p('energia_max',n(Math.max(...ks))+' kcal');
     p('proteina',n(r.media.p)+' g por dia',(G.pisoP?'mínimo '+G.pisoP:'piso '+T.p)+' g');p('dias_proteina',dias(r.pisoP,c),(G.pisoP||T.p)+' g');
     p('carboidrato',n(r.media.c)+' g por dia',T.c+' g');if(r.media.c<T.c)p('carboidrato_falta',n(T.c-r.media.c)+' g por dia');
-    p('gordura',n(r.media.f)+' g por dia',G.f?G.f.join(' a ')+' g':'até '+T.f+' g');
+    p('gordura',n(r.media.f)+' g por dia','até '+T.f+' g');
     const mh=C.QUALI[q].hort;p('hortalica',n(Q.hortDia)+' g por dia',mh&&mh+' g por dia');p('dias_hortalica',dias(Q.hortDias,Q.dias),mh&&'todo dia');p('dias_embutido',dias(Q.embutido,Q.dias),'até metade dos dias');p('embutido_manha',dias(Q.embManha,Q.dias));p('embutido_so_manha',dias(Q.embSoManha,Q.dias));
     for(const [s,t] of [['lm','lanche_manha'],['lt','lanche_tarde'],['ceia','ceia']])p('dias_'+t,dias(r.dias.filter(d=>d&&(o.data.diet[d.d][s]||[]).length).length,c));p('dias_carne',dias(Q.carne,Q.dias));p('dias_peixe',dias(Q.peixe,Q.dias));p('fibra','cerca de '+n(Q.fibraDia)+' g por dia');
     const SL={cafe:'cafe',lm:'manha',almoco:'almoco',lt:'tarde',janta:'jantar',ceia:'ceia'},com=r.dias.filter(Boolean).map(d=>d.d);

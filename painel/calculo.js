@@ -169,7 +169,7 @@
     return o.cfg.MUSC.map(function(m){return{n:m.n,ex:m.ex.map(function(e){return{n:e.n,pts:(h[m.n+'|'+exId(e)]||[]).filter(function(x){return x.kg!=null&&x.d>=ini&&x.d<=fim}).map(function(x){return{d:x.d,kg:x.kg}})}}).filter(function(e){return e.pts.length>1})}}).filter(function(m){return m.ex.length});
   }
   /* o que não está em TARGET. Da Morgana, vem do plano dela (metaNota do config.js e dias abaixo de 1.400). */
-  var REGRAS={joao:{},morgana:{pisoP:120,p:[125,135],f:[50,60],baixo:1400}};
+  var REGRAS={joao:{},morgana:{pisoP:125,p:[125,135],baixo:1400}};
   var api={SONO:SONO,QUALI:QUALI,fraca:fraca,REGRAS:REGRAS,serie:serie,marcos:marcos,evolucao:evolucao,semana:semana,segunda:segunda,soma:soma,entre:entre,iso:iso,dias:dias,dia:dia,tipo:tipo,fibra:fibra,qualidade:qualidade,treinos:treinos,medidas:medidas,DOW:DOW};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else raiz.Calculo=api;
 })(this);

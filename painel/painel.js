@@ -148,7 +148,7 @@
     return ln('b-sono','Sono','Meta de 7 horas ou mais',situacao('sono',r),f,'',grafico(r,{x:dia(r,'sono'),y:comp?dia(a,'sono'):null,f:hm,fc:hm,lo:K.SONO,hi:K.SONO,al:'meta',peq:1}));
   }
   function linhaDieta(r,a,T){
-    var m=r.media,G=O.regras,f=[],e=extremos(r,'k'),q,pp=G?G.pisoP:T.p,fg=G?G.f[1]:T.f;
+    var m=r.media,G=O.regras,f=[],e=extremos(r,'k'),q,pp=G?G.pisoP:T.p,fg=T.f;
     if(!r.cobertura)return ln('b-dieta','Dieta','',['ne','Sem registro'],['Nenhum dia de dieta '+(r.curso?'fechado até aqui.':'registrado na semana.')]);
     q=Math.round(T.kcal-m.k);
     f.push('<b>'+num(m.k)+' kcal por dia, '+(q>0?num(q)+' abaixo da '+(G?'faixa':'meta'):m.k>T.kcalMax?num(m.k-T.kcalMax)+' acima da faixa':'dentro da '+(G?'faixa':'meta'))+'.</b>');
