@@ -29,19 +29,11 @@
    "tentativas": 3
   },
   "2026-12-29": {
-   "ok": 0,
-   "tentativas": 0
+   "ok": 1,
+   "tentativas": 1
   }
  },
  "ids": {
-  "mxyleujd3l7o8k": {
-   "em": "2026-12-22T11:12",
-   "n": 1
-  },
-  "mxylhb7cgjg2lo": {
-   "em": "2026-12-22T11:12",
-   "n": 1
-  },
   "mxyuk106usw1bz": {
    "em": "2026-12-22T15:31",
    "n": 1
@@ -220,6 +212,10 @@
   },
   "my7z9jltnxfkle": {
    "em": "2026-12-29T00:52",
+   "n": 1
+  },
+  "my8llmomilvpmi": {
+   "em": "2026-12-29T11:17",
    "n": 1
   }
  }
