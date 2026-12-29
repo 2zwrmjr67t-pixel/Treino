@@ -93,10 +93,10 @@
   }
   function cargas(r){
     if(!r.cargas.length)return sec('Cargas','','<p class="sr">Sem carga registrada nesta semana.</p>');
-    return sec('Cargas','Maior carga da sessão, comparada com a anterior do mesmo treino. As repetições em reserva entram com a V2.',r.cargas.map(function(t){
+    return sec('Cargas','Maior carga da sessão, comparada com a anterior do mesmo treino. A reserva aparece quando registrada na V2.',r.cargas.map(function(t){
       return '<div class="cg"><h3>'+esc(t.n)+'<small>'+dm(t.d)+'</small></h3><div class="tab"><table><colgroup><col class="a"><col class="b"><col class="c"><col class="d"><col></colgroup><thead><tr><th>Exercício</th><th>Previsto</th><th class="n">Antes</th><th class="n">Na semana</th><th>Séries</th></tr></thead><tbody>'+t.ex.map(function(e){
         var a=e.ant&&e.ant.kg,d=a!=null&&e.kg!=null?e.kg-a:null;
-        return '<tr><td>'+esc(e.n)+(e.topo?'<br><span class="ok">Topo das repetições</span>':'')+'</td><td data-r="Previsto">'+esc(e.alvo)+'</td><td class="n" data-r="Antes">'+(a==null?'—':kg(a)+' kg')+'</td><td class="n" data-r="Na semana">'+(e.kg==null?'—':kg(e.kg)+' kg')+(d?' <span class="'+(d>0?'ok':'at')+'">'+(d>0?'+':'−')+kg(Math.abs(d))+'</span>':'')+'</td><td>'+series(e)+'</td></tr>'}).join('')+'</tbody></table></div></div>'}).join(''));
+        return '<tr><td>'+esc(e.n)+(e.topo?'<br><span class="ok">Topo das repetições</span>':'')+'</td><td data-r="Previsto">'+esc(e.alvo)+'</td><td class="n" data-r="Antes">'+(a==null?'—':kg(a)+' kg')+'</td><td class="n" data-r="Na semana">'+(e.kg==null?'—':kg(e.kg)+' kg')+(d?' <span class="'+(d>0?'ok':'at')+'">'+(d>0?'+':'−')+kg(Math.abs(d))+'</span>':'')+'</td><td>'+series(e)+(e.res!=null?'<br><span class="sr">reserva '+(e.res===4?'4 ou mais':e.res)+'</span>':'')+'</td></tr>'}).join('')+'</tbody></table></div></div>'}).join(''));
   }
   function corpo(r){
     var c=r.cintura,velha=c&&K.entre(c.d,r.fim)>14;
@@ -105,8 +105,8 @@
       +'<div><dt>Cintura</dt><dd>'+(c?kg(c.v)+' cm':'—')+'<small>'+(c?'medida em '+dm(c.d)+(velha?', há '+K.entre(c.d,r.fim<HOJE?r.fim:HOJE)+' dias':''):'sem registro')+'</small></dd></div></dl>');
   }
   function recup(r){
-    var s=r.sono,v='<span class="sr">sem registro</span>';
-    return sec('Recuperação','Entram com a V2 do app','<dl class="fatos"><div><dt>Sono</dt><dd>'+(s?Math.floor(s.min/60)+' h '+String(Math.round(s.min%60)).padStart(2,'0')+'<small>média de '+pl(s.n,'noite','noites')+'</small>':v)+'</dd></div><div><dt>Esforço</dt><dd>'+v+'</dd></div><div><dt>Última cafeína</dt><dd>'+v+'</dd></div></dl>');
+    var s=r.sono,e=r.esforco,c=r.cafeina,a=r.agua,v='<span class="sr">sem registro</span>';
+    return sec('Recuperação','Do ditado e do app V2','<dl class="fatos"><div><dt>Sono</dt><dd>'+(s?(s.min!=null?Math.floor(Math.round(s.min)/60)+' h '+String(Math.round(s.min)%60).padStart(2,'0'):pl(s.n,'noite','noites'))+'<small>'+(s.min!=null?'média de '+pl(s.nMin||s.n,'noite','noites'):'sem as horas')+(s.mal?' · '+pl(s.mal,'noite ruim','noites ruins'):'')+'</small>':v)+'</dd></div><div><dt>Esforço</dt><dd>'+(e?num(e.media,1)+' de 5<small>média de '+pl(e.n,'treino','treinos')+'</small>':v)+'</dd></div><div><dt>Última cafeína</dt><dd>'+(c?c.tarde+'<small>a mais tarde, em '+pl(c.n,'dia','dias')+' com registro</small>':v)+'</dd></div><div><dt>Água</dt><dd>'+(a?num(a.media/1000,1)+' L<small>média de '+pl(a.n,'dia','dias')+' com registro</small>':v)+'</dd></div></dl>');
   }
   function lacunas(r){
     var l=[],f=r.treinos.grupos.filter(function(g){return !g.d&&!g.aberto}).map(function(g){return g.n}),sd=0,tt=0;
@@ -117,7 +117,8 @@
     if(!r.cintura||r.cintura.d<r.seg)l.push('Cintura não medida na semana.');
     if(f.length)l.push(lista(f)+': sem registro. Não prova que o treino não aconteceu.');
     if(sd)l.push(sd+' de '+tt+' exercícios sem o detalhe das séries, que só existe desde 24/12.');
-    l.push('Esforço, reserva, água, cafeína'+(r.sono?'':' e sono')+': ainda sem campo no app.');
+    var fx=[['esforço',r.esforco],['água',r.agua],['cafeína',r.cafeina],['sono',r.sono]].filter(function(x){return !x[1]}).map(function(x){return x[0]});
+    if(fx.length){var tx=lista(fx);l.push(tx.charAt(0).toUpperCase()+tx.slice(1)+': sem registro na semana.')}
     return sec('O que não dá para saber','','<ul class="lac">'+l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>');
   }
   function desenhar(foco){

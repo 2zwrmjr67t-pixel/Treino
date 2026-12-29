@@ -63,7 +63,7 @@
       .sort(function(a,b){return a.d+(a.ini||'')<b.d+(b.ini||'')?-1:1})
       .forEach(function(r){(r.ex||[]).forEach(function(x){
         var id=x[3]||nome[x[0]];if(!x[2]||!id)return;
-        var c=r.dia+'|'+id,reg={d:r.d,kg:x[1]>=0.5?x[1]:null,s:x[4]||null};h[c]=h[c]||[];
+        var c=r.dia+'|'+id,reg={d:r.d,kg:x[1]>=0.5?x[1]:null,s:x[4]||null,res:r.res?r.res[id]:undefined};h[c]=h[c]||[];
         if(vistos[c+r.d])h[c][h[c].length-1]=reg;else{h[c].push(reg);vistos[c+r.d]=1}
       })});
     return h;
@@ -76,8 +76,8 @@
       m.ex.forEach(function(e){
         var a=(h[m.n+'|'+exId(e)]||[]).filter(function(x){return x.d<=ks[ks.length-1]}),u=a[a.length-1];
         if(!u||u.d<ks[0])return;var ant=a[a.length-2]||null,tp=topo(e);quando=u.d;
-        l.push({n:e.n,alvo:e.s+' × '+e.r,kg:u.kg,s:u.s,ant:ant,serie:a.filter(function(x){return x.kg!=null}).slice(-8),
-          topo:u.s&&tp?u.s.length>=parseInt(e.s,10)&&u.s.every(function(q){return q[1]!=null&&q[1]>=tp}):null});
+        l.push({n:e.n,alvo:e.s+' × '+e.r,kg:u.kg,s:u.s,res:u.res,ant:ant,serie:a.filter(function(x){return x.kg!=null}).slice(-8),
+          topo:u.s&&tp?u.s.length>=parseInt(e.s,10)&&u.s.every(function(q){return q[0]===u.s[0][0]&&q[1]!=null&&q[1]>=tp}):null});
       });
       if(l.length)o.push({n:m.n,d:quando,ex:l});
     });
@@ -102,6 +102,15 @@
       qualidade:qualidade(data,ks),treinos:tr,cargas:cargas(data,o.treinos,cfg,tk),
       peso:{n:pes.length,media:media(pes.map(function(x){return x.v})),lista:pes},cintura:cin[cin.length-1]||null,
       sono:sono.length?{n:sono.length,min:media(sono.map(function(x){return x.v}))}:null};
+    /* recuperação: hábitos ditados e esforço (app V2). O sono antigo, em health, só vale onde não há ditado. */
+    var hb=[],es=[];tk.forEach(function(k){((data.habitos||{})[k]||[]).forEach(function(h){hb.push({d:k,h:h})});var e=((data.treinos||{})[k]||{}).esforco;if(e!=null)es.push(e)});
+    var sn=hb.filter(function(x){return x.h.k==='sono'}),mi=sn.filter(function(x){return x.h.min!=null}).map(function(x){return x.h.min});
+    if(sn.length)r.sono={n:sn.length,min:media(mi),nMin:mi.length,mal:sn.filter(function(x){return x.h.nota==='mal'}).length};
+    r.esforco=es.length?{n:es.length,media:media(es)}:null;
+    var cf={};hb.forEach(function(x){if(/^(cafe|chimarrao|pre)$/.test(x.h.k)&&x.h.h&&!(cf[x.d]>x.h.h))cf[x.d]=x.h.h});
+    var cd=Object.keys(cf);r.cafeina=cd.length?{n:cd.length,tarde:cd.map(function(k){return cf[k]}).sort().pop()}:null;
+    var ag={};hb.forEach(function(x){if(x.h.k==='agua')ag[x.d]=(ag[x.d]||0)+x.h.ml});
+    var ad=Object.keys(ag);r.agua=ad.length?{n:ad.length,media:media(ad.map(function(k){return ag[k]}))}:null;
     r.antesDoPlano=!!(P&&fim<P.inicio);
     if(P&&!r.antesDoPlano)r.plano={sem:Math.min(P.semanas,Math.max(1,Math.floor(entre(P.inicio,ate)/7)+1)),de:P.semanas,prox:P.marcos.filter(function(x){return x.d>ate})[0]||null};
     r.quadro=[4,3,2,1,0].map(function(n){var s=soma(seg,-7*n);return{seg:s,fim:soma(s,6),t:treinos(data,cfg,dias(s,7).filter(function(k){return k<=hoje}))}});
