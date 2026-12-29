@@ -3457,7 +3457,9 @@
     }
   },
   "exames": [],
-  "planoRevisoes": [],
+  "planoRevisoes": [
+    "2026-12-21"
+  ],
   "cargas": {},
   "processados": {
     "mwxl3go9g66rr8": {
