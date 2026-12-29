@@ -2090,10 +2090,102 @@
       ],
       "recebido": "2026-12-28T10:20",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7yw2jj9q006y",
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "n": "Pão de forma (1 fatia) [est.]",
+      "k": 65,
+      "p": 2,
+      "c": 12,
+      "f": 1,
+      "recebido": "2026-12-29T00:27",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7yw47rnjjht0",
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "n": "Queijo (1 fatia, 20 g) [est.]",
+      "k": 70,
+      "p": 5,
+      "c": 1,
+      "f": 5,
+      "recebido": "2026-12-29T00:28",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7yw92ubkucpe",
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "n": "Presunto (1 fatia)",
+      "k": 20,
+      "p": 3,
+      "c": 0,
+      "f": 1,
+      "recebido": "2026-12-29T00:28",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my7yylqk958k3y",
+      "d": "2026-12-28",
+      "ts": "2026-12-28T21:29",
+      "texto": "Café de manhã: 200ml de água de coco, dose de whey, uma banana e uma dose de psyllium",
+      "recebido": "2026-12-29T00:29",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7yz989ynnpj5",
+      "d": "2026-12-28",
+      "slot": "almoco",
+      "n": "Arroz branco cozido (100 g)",
+      "k": 128,
+      "p": 3,
+      "c": 28,
+      "f": 0,
+      "recebido": "2026-12-29T00:30",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my7yzn8sg5aqk5",
+      "d": "2026-12-28",
+      "ts": "2026-12-28T21:30",
+      "texto": "Almoço: 110g de carne moída",
+      "recebido": "2026-12-29T00:30",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my7z0j6ag4lrvp",
+      "d": "2026-12-28",
+      "ts": "2026-12-28T21:31",
+      "texto": "Lanche da tarde: café preto e cuca de doce de leite caseira (90g)",
+      "recebido": "2026-12-29T00:31",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my7z0rianvt9nv",
+      "d": "2026-12-28",
+      "slot": "janta",
+      "n": "Arroz branco cozido (100 g)",
+      "k": 128,
+      "p": 3,
+      "c": 28,
+      "f": 0,
+      "recebido": "2026-12-29T00:31",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798453243
+  "ultimoRelay": 1798504300
 }

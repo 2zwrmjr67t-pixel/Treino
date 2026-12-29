@@ -3137,6 +3137,54 @@
           "src": "my6hnvl97e4lgj"
         }
       ]
+    },
+    "2026-12-28": {
+      "cafe": [
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "my7yw2jj9q006y"
+        },
+        {
+          "n": "Queijo (1 fatia, 20 g) [est.]",
+          "k": 70,
+          "p": 5,
+          "c": 1,
+          "f": 5,
+          "src": "my7yw47rnjjht0"
+        },
+        {
+          "n": "Presunto (1 fatia)",
+          "k": 20,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "my7yw92ubkucpe"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "my7yz989ynnpj5"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Arroz branco cozido (100 g)",
+          "k": 128,
+          "p": 3,
+          "c": 28,
+          "f": 0,
+          "src": "my7z0rianvt9nv"
+        }
+      ]
     }
   },
   "health": {
@@ -4146,6 +4194,31 @@
       "d": "2026-12-28",
       "slot": null,
       "k": 0
+    },
+    "my7yw2jj9q006y": {
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "k": 65
+    },
+    "my7yw47rnjjht0": {
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "k": 70
+    },
+    "my7yw92ubkucpe": {
+      "d": "2026-12-28",
+      "slot": "cafe",
+      "k": 20
+    },
+    "my7yz989ynnpj5": {
+      "d": "2026-12-28",
+      "slot": "almoco",
+      "k": 128
+    },
+    "my7z0rianvt9nv": {
+      "d": "2026-12-28",
+      "slot": "janta",
+      "k": 128
     }
   },
   "totais": {
@@ -4340,6 +4413,12 @@
       "p": 108,
       "c": 120,
       "f": 84
+    },
+    "2026-12-28": {
+      "k": 411,
+      "p": 16,
+      "c": 69,
+      "f": 7
     }
   }
 }
