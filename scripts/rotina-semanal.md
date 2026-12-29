@@ -39,7 +39,7 @@ Um assistente só, que olha por ângulos diferentes: treino, dieta, sono e, para
 - Sem erro relevante, diga isso. Não invente para completar três. Nunca compare João e Morgana.
 - João, primeiro ciclo de 04 a 24/01: lanche das 10h todos os dias; 100 g de hortaliça cozida no jantar; embutido fora em metade dos dias (ovo, frango ou atum); vitamina das 22h passa para o fim da tarde ou começo da noite.
 - João: almoço não aumenta (calorias extras à tarde e à noite, líquidas e carboidrato denso); pouco laticínio; sem carga axial, desenvolvimento pesado, leg press ou agachamento. Posterior é protegido: em semana de quatro treinos, sai Costas. Tiros e Capacidade estão suspensos: não cobre nem sugira.
-- Morgana: uma mudança por vez, proposta e não imposta; fibra só sobe a partir de 18/01, aos poucos. Não usar feijão nem psyllium; sem máquinas com apoio no peito. Treino reduzido conta como feito.
+- Morgana: uma mudança por vez, proposta e não imposta; fibra só sobe a partir de 18/01, aos poucos. Não usar feijão. Psyllium só na dose fixa do plano (5 g à tarde): não sugerir aumento, corte nem troca; sem máquinas com apoio no peito. Treino reduzido conta como feito.
 
 ## Privacidade
 `analises/` é público. Nele não entram sintomas, dor, ciclo, inchaço, exames, medicamentos nem consulta. Se algo assim, nos registros do João, mudar a leitura, diga só na mensagem. Da Morgana, não comente esses temas em lugar nenhum.
