@@ -111,6 +111,7 @@
     var L=[['Energia (kcal)',col(r,'k'),col(a,'k'),num,num(r.media.k)],['Proteína (g)',col(r,'p'),col(a,'p'),num,num(r.media.p)],['Carboidrato (g)',col(r,'c'),col(a,'c'),num,num(r.media.c)],['Gordura (g)',col(r,'f'),col(a,'f'),num,num(r.media.f)]];
     if(!ela()){L.unshift(['Sono',dia(r,'sono'),dia(a,'sono'),hm,r.sono&&r.sono.min!=null?hm(r.sono.min):'—']);
       L.push(['Água (L)',dia(r,'agua'),dia(a,'agua'),dec,r.agua?dec(r.agua.media):'—'],['Última cafeína',dia(r,'cafeina').map(function(h){return h&&mi(h)}),dia(a,'cafeina').map(function(h){return h&&mi(h)}),hm,r.cafeina?'até '+hm(mi(r.cafeina.tarde)):'—'])}
+    if(ela()&&r.agua)L.push(['Água (L)',dia(r,'agua'),dia(a,'agua'),dec,dec(r.agua.media)]);
     L.push(['Esforço /5',dia(r,'esforco'),dia(a,'esforco'),num,r.esforco?num(r.esforco.media,1):'—']);
     var cheias=L.filter(function(l){return l[1].some(function(v){return v!=null})}),vz=L.filter(function(l){return cheias.indexOf(l)<0}).map(function(l){return l[0].replace(/ [(/].*/,'').toLowerCase()});
     var h=cheias.map(function(l){
@@ -174,7 +175,7 @@
     ab.forEach(function(n){var c=r.quadro.filter(function(s){return s.t.feitos}),x=c.filter(function(s){return s.t.grupos.some(function(g){return g.n===n&&g.d})}).length;if(t.feitos&&c.length>1&&x<c.length-1)f.push('Nas últimas '+c.length+' semanas com registro, '+esc(n)+' aparece em '+(x||'nenhuma')+'.')});
     if(ab.indexOf(pr)>=0&&t.feitos)f.push('É o grupo protegido: em semana de quatro treinos, quem sai é Costas.');
     if(r.esforco)f.push('Esforço médio '+num(r.esforco.media,1)+' de 5, em '+pl(r.esforco.n,'treino','treinos')+'.');
-    return ln('b-treino','Treino','Últimas cinco semanas',situacao('treinos',r,T),f,(r.notas.length&&!ela()?'<h3 class="flt">O que disseste</h3>'+falas(r.notas):'')+matriz(r.quadro.map(function(q){return{seg:q.seg,feitos:q.t.feitos,grupos:q.seg===r.seg?r.treinos.grupos:q.t.grupos}})));
+    return ln('b-treino','Treino','Últimas cinco semanas',situacao('treinos',r,T),f,(r.notas.length?'<h3 class="flt">'+(ela()?'Comentários':'O que disseste')+'</h3>'+falas(r.notas):'')+matriz(r.quadro.map(function(q){return{seg:q.seg,feitos:q.t.feitos,grupos:q.seg===r.seg?r.treinos.grupos:q.t.grupos}})));
   }
   function linhaCorpo(r){
     var c=r.cintura,p=r.peso,id=c?K.entre(c.d,r.fim<HOJE?r.fim:HOJE):0;
@@ -183,7 +184,7 @@
   }
   function linhaHabitos(r,a){
     var g=r.agua,c=r.cafeina,f=[],v=[];if(g)f.push('<b>'+num(g.media/1000,1)+' L de água por dia, em '+pl(g.n,'dia','dias')+' com registro.</b>');else v.push('água');
-    if(c)f.push('A última cafeína mais tardia foi às '+c.tarde+'.');else v.push('cafeína');
+    if(!ela()){if(c)f.push('A última cafeína mais tardia foi às '+c.tarde+'.');else v.push('cafeína')}
     if(v.length)f.push((f.length?'':'<b>')+'Sem registro de '+lista(v)+' na semana.'+(f.length?'':'</b> Os botões do app V2 registram os dois em um toque.'));
     return ln('b-habitos','Hábitos','',g||c?null:['ne','Sem registro'],f);
   }
@@ -211,7 +212,7 @@
     if(!r.cintura||r.cintura.d<r.seg)l.push('Cintura não medida na semana.');
     if(f.length)l.push(esc(lista(f))+': sem registro. Não prova que o treino não aconteceu.');
     if(sd)l.push(sd+' de '+tt+' exercícios sem o detalhe das séries, que só existe desde 24/12.');
-    var v=(ela()?[['esforço',r.esforco]]:[['sono',r.sono],['esforço',r.esforco],['água',r.agua],['cafeína',r.cafeina]]).filter(function(x){return !x[1]}).map(function(x){return x[0]});
+    var v=(ela()?[['esforço',r.esforco],['água',r.agua]]:[['sono',r.sono],['esforço',r.esforco],['água',r.agua],['cafeína',r.cafeina]]).filter(function(x){return !x[1]}).map(function(x){return x[0]});
     if(v.length){var tx=lista(v);l.push(tx.charAt(0).toUpperCase()+tx.slice(1)+': sem registro na semana.')}
     return '<section class="bl" id="b-lacunas"><div class="cab"><h2>O que não dá para saber</h2></div>'+(l.length?'<ul class="lac">'+l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p class="sr">Nenhuma lacuna relevante nesta semana.</p>')+'</section>';
   }
@@ -244,9 +245,9 @@
       +g('h-cintura','Cintura','Última medida da semana, em cm',S.map(function(s){return s.cintura}),{pontos:1,min:4,f:function(v){return kg(v)+' cm'},fc:kg})
       +(ela()?'':g('h-sono','Sono','Média por noite',S.map(function(s){return s.sono}),{f:function(v){return hm(v)+' por noite'},fc:hm,lo:K.SONO,hi:K.SONO,al:'meta',extra:function(i){return '\n'+pl(S[i].noites,'noite','noites')}}))
       +(ela()&&!S.some(function(s){return s.esforco!=null})?'':g('h-esforco','Esforço','Média dos treinos, de 0 a 5',S.map(function(s){return s.esforco}),{f:function(v){return num(v,1)+' de 5'},fc:function(v){return num(v,1)}}))
-      +(ela()?'':g('h-agua','Água','Média dos dias com registro',S.map(function(s){return s.agua}),{f:function(v){return num(v/1000,1)+' L por dia'},fc:function(v){return num(v/1000,1)+' L'},extra:function(i){return '\n'+pl(S[i].diasAgua,'dia','dias')+' com registro'}}))+'</div>';
+      +(ela()&&!S.some(function(s){return s.agua!=null})?'':g('h-agua','Água','Média dos dias com registro',S.map(function(s){return s.agua}),{f:function(v){return num(v/1000,1)+' L por dia'},fc:function(v){return num(v/1000,1)+' L'},extra:function(i){return '\n'+pl(S[i].diasAgua,'dia','dias')+' com registro'}}))+'</div>';
     h+='<section class="bl" id="h-treinos"><div class="cab"><h2>'+(ela()?'Sessões':'Treinos')+'</h2><p>O registro de treinos começou em '+dm(Object.keys(O.data.treinos||{}).sort()[0]||HOJE)+'</p></div>'+matriz(S.map(function(s){return{seg:s.seg,feitos:s.treinos,grupos:s.grupos}}))+'</section>';
-    if(!ela()){var N=[].concat.apply([],S.map(function(s){return s.notas})).reverse();h+='<section class="bl" id="h-notas"><div class="cab"><h2>Comentários dos treinos</h2><p>Nas tuas palavras</p></div>'+(N.length?falas(N):'<p class="sr">Nenhum comentário nestas '+janela+' semanas. O campo fica na aba Treino do app V2.</p>')+'</section>'}
+    {var N=[].concat.apply([],S.map(function(s){return s.notas})).reverse();h+='<section class="bl" id="h-notas"><div class="cab"><h2>Comentários dos treinos</h2><p>Como foram ditos</p></div>'+(N.length?falas(N):'<p class="sr">Nenhum comentário nestas '+janela+' semanas. O campo fica na aba Treino do app V2.</p>')+'</section>'}
     var E=K.evolucao(O,ini,HOJE),foco=PESSOAS[quem].foco;if(foco)E=E.filter(function(m){return foco.test(m.n)}).concat(E.filter(function(m){return !foco.test(m.n)}));
     h+='<section class="bl" id="h-cargas"><div class="cab"><h2>Evolução das cargas</h2><p>Maior carga de cada sessão. O app pode ter repetido a anterior</p></div>'+(E.length?E.map(function(m,i){
       return '<details'+(i?'':' open')+'><summary><b>'+esc(m.n)+'</b><span>'+pl(m.ex.length,'exercício','exercícios')+'</span></summary><div class="ev">'+m.ex.map(function(e){
@@ -260,7 +261,7 @@
   var INDICE={semana:[['b-analise','Análise'],['b-kpi','Indicadores'],['b-sono','Sono'],['b-dieta','Dieta'],['b-treino','Treino'],['b-cargas','Cargas'],['b-corpo','Corpo'],['b-dias','Dia a dia'],['b-lacunas','Lacunas']],hist:[['h-plano','Plano'],['h-energia','Energia'],['h-peso','Peso'],['h-treinos','Treinos'],['h-notas','Comentários'],['h-cargas','Cargas']]};
   function moldura(r){
     todos('[data-q]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.q===quem)});todos('[data-v]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===vista)});
-    $('indice').innerHTML=INDICE[vista].filter(function(i){return !(ela()&&/^(b-sono|h-notas)$/.test(i[0]))}).map(function(i){return '<button data-ir="'+i[0]+'">'+i[1]+'</button>'}).join('');
+    $('indice').innerHTML=INDICE[vista].filter(function(i){return !(ela()&&i[0]==='b-sono')}).map(function(i){return '<button data-ir="'+i[0]+'">'+i[1]+'</button>'}).join('');
     document.documentElement.dataset.pessoa=quem;todos('.nome').forEach(function(e){e.textContent=PESSOAS[quem].nome});
     var at=K.segunda(HOJE);
     if(vista==='semana'){
@@ -289,7 +290,7 @@
     if(!O.analises[r.iso])O.analises[r.iso]=r.curso?Promise.resolve(null):json('../analises/'+r.iso+'.json').catch(function(){return null});
     O.analises[r.iso].then(function(j){
       if(meu!==pedido)return;TEMAS=j&&j[quem]&&j[quem].temas||{};
-      por(analise(r,T,j&&j[quem])+cartoes(metricas(r,a,T),r,T)+'<div class="bl lns">'+(ela()?'':linhaSono(r,a))+linhaDieta(r,a,T)+linhaQualidade(r)+linhaTreino(r,a,T)+cargas(r)+linhaCorpo(r)+(ela()?'':linhaHabitos(r,a))+'</div>'+ladoALado(r,a)+lacunas(r)+'<footer>O painel só lê: nada é lançado aqui. Calorias e porções são estimadas. Não substitui avaliação médica.</footer>');
+      por(analise(r,T,j&&j[quem])+cartoes(metricas(r,a,T),r,T)+'<div class="bl lns">'+(ela()?'':linhaSono(r,a))+linhaDieta(r,a,T)+linhaQualidade(r)+linhaTreino(r,a,T)+cargas(r)+linhaCorpo(r)+(ela()&&!r.agua?'':linhaHabitos(r,a))+'</div>'+ladoALado(r,a)+lacunas(r)+'<footer>O painel só lê: nada é lançado aqui. Calorias e porções são estimadas. Não substitui avaliação médica.</footer>');
     });
   }
 

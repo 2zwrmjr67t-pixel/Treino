@@ -15,9 +15,10 @@ Uso: python3 scripts/consolidar.py [joao|morgana|todos] [--dry-run]
 """
 import json, sys
 
+HABITOS = ("agua", "cafe", "chimarrao", "pre", "sono", "dor", "sintoma")
 PESSOAS = {
-    "joao": {"treinos": "treinos.json", "data": "data.json", "habitos": True},
-    "morgana": {"treinos": "morgana/treinos.json", "data": "morgana/data.json", "habitos": False},  # só com o sim dela
+    "joao": {"treinos": "treinos.json", "data": "data.json", "habitos": HABITOS},
+    "morgana": {"treinos": "morgana/treinos.json", "data": "morgana/data.json", "habitos": ("agua",)},  # ela autorizou só água e comentário do treino (29/12/2026)
 }
 SLOTS = ("cafe", "lm", "almoco", "lt", "janta", "ceia")
 
@@ -105,7 +106,7 @@ def remover_habito(data, ref):
     return False
 
 
-def consolidar(regs, data, habitos=True):
+def consolidar(regs, data, habitos=HABITOS):
     """Aplica os registros determinísticos. Devolve (log, dias_tocados)."""
     pr, log, dias = data["processados"], [], set()
     # treinos do mesmo dia vindos deste lote se somam; dia já preenchido fica intacto
@@ -130,7 +131,7 @@ def consolidar(regs, data, habitos=True):
             log.append(f"{rid} medida {d}: peso {h.get('peso')} cintura {h.get('cintura')}")
             continue
         if t == "habito":
-            if not habitos:
+            if r.get("k") not in habitos:
                 continue
             if rid not in desfeitos:
                 h = {x: r[x] for x in ("k", "ml", "h") if r.get(x) is not None}
@@ -139,8 +140,6 @@ def consolidar(regs, data, habitos=True):
             log.append(f"{rid} habito {d}: {r.get('k')}" + (" desfeito" if rid in desfeitos else ""))
             continue
         if t == "nota":
-            if not habitos:
-                continue
             if rid not in desfeitos:
                 data.setdefault("notas", {}).setdefault(d, []).append({"txt": r["txt"], "src": rid})
             pr[rid] = {"d": d, "slot": None, "k": 0}
@@ -178,7 +177,7 @@ def consolidar(regs, data, habitos=True):
                 log.append(f"{rid} {t} {d}: {campo} = {data['treinos'][d][campo]}")
             if t == "treino" and r.get("esf") is not None:
                 data["treinos"].setdefault(d, {})["esforco"] = r["esf"]
-            if t == "treino" and r.get("nota") and habitos:
+            if t == "treino" and r.get("nota"):
                 data.setdefault("notas", {}).setdefault(d, []).append({"txt": r["nota"], "dia": r.get("dia"), "src": rid})
             pr[rid] = {"d": d, "slot": None, "k": 0}
     if data.get("habitos"):

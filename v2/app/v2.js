@@ -46,13 +46,13 @@
   document.addEventListener('visibilitychange',function(){if(document.hidden)fechar()});
 
   function dia(){
-    var c=el('v2Dia');if(!V2.habitos){c.hidden=true;return}c.hidden=false;
+    var c=el('v2Dia');if(!V2.temAgua){c.hidden=true;return}c.hidden=false;
     var hs=doDia(keyOf(new Date())),ag=hs.filter(function(h){return h.k==='agua'}),ml=ag.reduce(function(a,h){return a+(h.ml||0)},0);
     var cf=hs.filter(function(h){return h.k==='cafe'||h.k==='chimarrao'||h.k==='pre'}).sort(function(a,b){return (a.h||'')<(b.h||'')?-1:1}).pop();
     var ub=ag.filter(function(h){return h.botao}).pop();
     c.innerHTML='<div class="v2d"><div><div class="lbl">Água hoje</div><div class="v2v">'+(ag.length?litros(ml):'sem registro')+'</div>'+(ub?'<button class="v2l" onclick="V2.desfazer(\''+esc(ub.src)+'\')">desfazer a última</button>':'')+'</div><button class="v2a" onclick="V2.agua()">+ 500 ml</button></div>'
-      +'<div class="v2c"><span>Última cafeína</span><b>'+(cf?esc(descreve(cf)):'sem registro')+'</b></div>'
-      +'<button class="v2l" onclick="V2.falar()">Falar: chimarrão, café, sono, dor</button><button class="v2l" style="display:block" onclick="V2.falarTreino()">Falar: como foi o treino</button>';
+      +(V2.habitos?'<div class="v2c"><span>Última cafeína</span><b>'+(cf?esc(descreve(cf)):'sem registro')+'</b></div>'
+      +'<button class="v2l" onclick="V2.falar()">Falar: chimarrão, café, sono, dor</button>':'')+'<button class="v2l" style="display:block" onclick="V2.falarTreino()">Falar: como foi o treino</button>';
   }
   /* ---------- comentário do treino: o mesmo campo da dieta, na aba Treino ---------- */
   function notas(){
@@ -100,10 +100,10 @@
     return h;
   }
   var _dash=window.renderDash;
-  window.renderDash=function(){_dash();el('v2Avisos').innerHTML=avisoAntiga()+avisoTreino(new Date());dia();if(V2.habitos){dias();comentarios()}};
+  window.renderDash=function(){_dash();el('v2Avisos').innerHTML=avisoAntiga()+avisoTreino(new Date());dia();if(V2.notas){dias();comentarios()}};
 
   var hd=document.querySelector('.hdr-title').parentNode;
-  if(V2.habitos)el('trPanelMusc').insertAdjacentHTML('afterbegin','<div class="card dit"><div class="lbl">Falar — como foi o treino</div><textarea id="ntTxt" maxlength="600" placeholder="Toque no microfone do teclado e fale. Ex.: não foi bom, dormi pouco e cheguei cansado."></textarea><select id="ntDia" aria-label="Dia do treino"></select><button class="gobtn" onclick="V2.comentar()">Enviar</button><div class="note" style="margin:8px 0 0">Vai para o histórico do painel e para a leitura de segunda. O registro fica em arquivo público.</div><div id="ntList"></div></div>');
+  if(V2.notas)el('trPanelMusc').insertAdjacentHTML('afterbegin','<div class="card dit"><div class="lbl">Falar — como foi o treino</div><textarea id="ntTxt" maxlength="600" placeholder="Toque no microfone do teclado e fale. Ex.: '+V2.notas+'"></textarea><select id="ntDia" aria-label="Dia do treino"></select><button class="gobtn" onclick="V2.comentar()">Enviar</button><div class="note" style="margin:8px 0 0">'+(V2.habitos?'Vai para o histórico do painel e para a leitura de segunda. O registro fica em arquivo público.':'Vai para o histórico do painel. O texto fica em arquivo público: fale só do treino, nada de saúde.')+'</div><div id="ntList"></div></div>');
   hd.insertAdjacentHTML('beforeend','<div class="v2t">V2</div>');
   el('trPanelMusc').insertAdjacentHTML('afterbegin','<div class="ibox" style="margin-top:0"><b>V2.</b> Um treino aberto aqui não aparece na <a href="'+V2.antiga+'">versão anterior</a>, nem o contrário.</div>');
 })();

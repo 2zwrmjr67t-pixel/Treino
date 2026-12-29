@@ -68,8 +68,8 @@ class Consolidar(unittest.TestCase):
         consolidar.consolidar([com, solta, ingest.clean({"v": 1, "t": "remover", "id": "r9", "ref": "n1"})], d)
         self.assertEqual(len(d["notas"]["2026-12-28"]), 1)
         m = vazio()
-        consolidar.consolidar([com, solta], m, False)  # Morgana: comentário só com o sim dela
-        self.assertNotIn("notas", m)
+        consolidar.consolidar([com, solta], m, consolidar.PESSOAS["morgana"]["habitos"])  # a Morgana autorizou o comentário
+        self.assertEqual(len(m["notas"]["2026-12-28"]), 2)
 
     def test_repetir_nao_duplica(self):
         d, regs = vazio(), [ingest.clean(AGUA), ingest.clean(TREINO_V2)]
@@ -95,11 +95,12 @@ class Consolidar(unittest.TestCase):
         consolidar.consolidar([ref, ingest.clean({"v": 1, "t": "remover", "id": "r2", "ref": "c1", "d": "2026-12-28", "slot": "lt", "n": "Banana"})], d)
         self.assertEqual((d["diet"], d["totais"]), ({}, {}))
 
-    def test_morgana_sem_habito(self):
-        self.assertFalse(consolidar.PESSOAS["morgana"]["habitos"])
+    def test_morgana_so_agua(self):
+        so = consolidar.PESSOAS["morgana"]["habitos"]
+        self.assertEqual(so, ("agua",))
         d = vazio()
-        consolidar.consolidar([ingest.clean(AGUA)], d, False)
-        self.assertNotIn("habitos", d)
+        consolidar.consolidar([ingest.clean(AGUA)] + [ingest.clean({**AGUA, "id": k, "k": k}) for k in ("cafe", "chimarrao", "pre")], d, so)
+        self.assertEqual([h["k"] for h in d["habitos"]["2026-12-28"]], ["agua"])
 
 
 class Aplicar(unittest.TestCase):

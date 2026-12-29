@@ -136,7 +136,7 @@ def aplicar(entrada, dry=False):
             hab = e.get("habitos")
             if hab is not None and (not isinstance(hab, list) or len(hab) > MAX_ITENS):
                 erros.append(f"{pessoa}/{rid}: habitos deve ser lista com até {MAX_ITENS}")
-            elif hab and not PESSOAS[pessoa]["habitos"]:
+            elif any(isinstance(h, dict) and h.get("k") in CAMPOS_HABITO and h["k"] not in PESSOAS[pessoa]["habitos"] for h in hab or []):
                 erros.append(f"{pessoa}/{rid}: habitos não autorizados para {pessoa}; deixe fora e não cite em obs")
             else:
                 for i, h in enumerate(hab or []):

@@ -17,10 +17,10 @@ RELAY_KEY = os.environ.get("RELAY_KEY", "")
 SLOTS = ("cafe", "lm", "almoco", "lt", "janta", "ceia")
 SOBREPOSICAO = 600  # s: a listagem do KV pode atrasar; relê os últimos 10 min (id deduplica)
 OUT = os.environ.get("OUT_FILE", "treinos.json")
-HABITOS = not OUT.startswith("morgana/")  # da Morgana só dieta, treino e medidas, até ela autorizar (ver consolidar.PESSOAS)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 HORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 BOTOES = ("agua", "cafe", "chimarrao", "pre")  # hábitos que o app V2 manda por botão; sono, dor e sintomas chegam por ditado
+HABITOS = ("agua",) if OUT.startswith("morgana/") else BOTOES  # a Morgana autorizou só água e comentário do treino (ver consolidar.PESSOAS)
 EXID = re.compile(r"^[a-z0-9_-]{1,24}$")
 TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
 
@@ -192,10 +192,8 @@ def main():
             rec = clean(json.loads(m.get("message", "")))
         except ValueError:
             rec = None
-        if not rec or (rec["t"] in ("habito", "nota") and not HABITOS):
+        if not rec or (rec["t"] == "habito" and rec["k"] not in HABITOS):
             continue
-        if not HABITOS:
-            rec.pop("nota", None)
         recebido = time.strftime("%Y-%m-%dT%H:%M", time.gmtime(m.get("time", time.time())))
         if rec["t"] == "teste":  # registra por canal (o mesmo id de teste vai aos dois)
             tv = db.setdefault("ultimoTesteVia", {})
