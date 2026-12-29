@@ -3018,10 +3018,104 @@
       ],
       "recebido": "2026-12-29T10:29",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my8sxr7ttsh23j",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-29T14:29",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my8sxrnfozwwu4",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-29T14:29",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "my8sxs2o5xbkvi",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-29T14:29",
+      "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my8szsyafjzlex",
+      "d": "2026-12-29",
+      "dia": "Peito",
+      "ini": "11:30",
+      "dur": null,
+      "ex": [
+        [
+          "Supino inclinado articulado (anilhas)",
+          30.0,
+          0,
+          "supinc"
+        ],
+        [
+          "Supino reto articulado deitado (anilhas)",
+          40.0,
+          0,
+          "supmaq"
+        ],
+        [
+          "Crossover cabo alto",
+          15.0,
+          0,
+          "cross"
+        ],
+        [
+          "Tríceps corda no cabo",
+          25.0,
+          0,
+          "tricorda"
+        ],
+        [
+          "Pulldown de braços estendidos com corda",
+          40.0,
+          0,
+          "pullsa"
+        ],
+        [
+          "Tríceps pushdown barra V",
+          40.0,
+          1,
+          "triv",
+          [
+            [
+              40.0,
+              8
+            ]
+          ]
+        ]
+      ],
+      "esf": 4,
+      "recebido": "2026-12-29T14:30",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798540189
+  "ultimoRelay": 1798554640
 }

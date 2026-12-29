@@ -5789,6 +5789,34 @@
           "src": "my7z9jltnxfkle"
         }
       ]
+    },
+    "2026-12-29": {
+      "cafe": [
+        {
+          "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+          "k": 364,
+          "p": 29,
+          "c": 52,
+          "f": 4,
+          "src": "my8sxr7ttsh23j"
+        },
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "my8sxrnfozwwu4"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "my8sxs2o5xbkvi"
+        }
+      ]
     }
   },
   "dobras": [
@@ -6500,6 +6528,12 @@
       "p": 259,
       "c": 376,
       "f": 83
+    },
+    "2026-12-29": {
+      "k": 1005,
+      "p": 73,
+      "c": 133,
+      "f": 17
     }
   },
   "avaliacoesProf": [
@@ -6700,7 +6734,8 @@
       "cardio": "Base Zona 2"
     },
     "2026-12-29": {
-      "musc": "Pernas"
+      "musc": "Pernas",
+      "esforco": 4
     }
   },
   "exames": [
@@ -7796,6 +7831,26 @@
       "k": 645
     },
     "my8ke2sv4rvt8a": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my8sxr7ttsh23j": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 364
+    },
+    "my8sxrnfozwwu4": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 481
+    },
+    "my8sxs2o5xbkvi": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 160
+    },
+    "my8szsyafjzlex": {
       "d": "2026-12-29",
       "slot": null,
       "k": 0
