@@ -3384,6 +3384,42 @@
           "f": 11,
           "src": "my9z4j0qb0nprn"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (80 g)",
+          "k": 102,
+          "p": 2,
+          "c": 22,
+          "f": 0,
+          "src": "myadlj61ol4xsr"
+        },
+        {
+          "n": "Ovo cozido (90 g)",
+          "k": 125,
+          "p": 11,
+          "c": 0,
+          "f": 9,
+          "src": "myadlj61ol4xsr"
+        },
+        {
+          "n": "Frango grelhado (30 g)",
+          "k": 45,
+          "p": 9,
+          "c": 0,
+          "f": 1,
+          "src": "myadlj61ol4xsr"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Iogurte integral com calda de frutas vermelhas (90 g) [est.]",
+          "k": 105,
+          "p": 3,
+          "c": 16,
+          "f": 3,
+          "src": "myal861vi6vo9v"
+        }
       ]
     }
   },
@@ -4588,6 +4624,33 @@
       "d": "2026-12-30",
       "slot": "cafe",
       "k": 425
+    },
+    "myadkc45049hyx": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "myadlj61ol4xsr": {
+      "d": "2026-12-30",
+      "slot": "almoco",
+      "k": 272,
+      "obs": "Calculei o ovo pelo peso (90 g, cerca de 2 ovos cozidos)."
+    },
+    "myadlxued2j0uo": {
+      "d": null,
+      "slot": null,
+      "k": 0
+    },
+    "myal78m4te3itm": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "myal861vi6vo9v": {
+      "d": "2026-12-30",
+      "slot": "lt",
+      "k": 105,
+      "obs": "Contei 90 g de iogurte integral e cerca de 20 g de calda de frutas vermelhas."
     }
   },
   "totais": {
@@ -4796,10 +4859,10 @@
       "f": 27
     },
     "2026-12-30": {
-      "k": 425,
-      "p": 37,
-      "c": 41,
-      "f": 13
+      "k": 802,
+      "p": 62,
+      "c": 79,
+      "f": 26
     }
   },
   "habitos": {
@@ -4827,6 +4890,26 @@
         "ml": 500,
         "h": "12:19",
         "src": "my8uq0idtka2h1"
+      }
+    ],
+    "2026-12-30": [
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "13:54",
+        "src": "myadkc45049hyx"
+      },
+      {
+        "k": "chimarrao",
+        "ml": 700,
+        "h": "13:55",
+        "src": "myadlxued2j0uo"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "17:28",
+        "src": "myal78m4te3itm"
       }
     ]
   },

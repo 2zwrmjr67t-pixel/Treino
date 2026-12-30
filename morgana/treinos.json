@@ -2719,10 +2719,57 @@
       "texto": "Café da manhã: 200 ml de água de coco, 1 dose de whey, 1 dose de psyllium e uma banana.\n\nUm café preto 60ml e 2 ovos mexidos",
       "recebido": "2026-12-30T10:10",
       "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myadkc45049hyx",
+      "d": "2026-12-30",
+      "k": "agua",
+      "ml": 500,
+      "h": "13:54",
+      "recebido": "2026-12-30T16:54",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myadlj61ol4xsr",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T13:55",
+      "texto": "Almoço: 80g arroz\n90g ovo\n30g frango",
+      "recebido": "2026-12-30T16:55",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myadlxued2j0uo",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T13:55",
+      "texto": "Lanche da manhã: chimarrão 700 ml",
+      "recebido": "2026-12-30T16:55",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myal78m4te3itm",
+      "d": "2026-12-30",
+      "k": "agua",
+      "ml": 500,
+      "h": "17:28",
+      "recebido": "2026-12-30T20:28",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myal861vi6vo9v",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T17:28",
+      "texto": "Lanche da tarde iogurte com calda de frutas vermelhas com 90g",
+      "recebido": "2026-12-30T20:28",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798625403
+  "ultimoRelay": 1798662524
 }
