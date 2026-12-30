@@ -3410,6 +3410,16 @@
           "f": 1,
           "src": "myadlj61ol4xsr"
         }
+      ],
+      "lt": [
+        {
+          "n": "Iogurte integral com calda de frutas vermelhas (90 g) [est.]",
+          "k": 105,
+          "p": 3,
+          "c": 16,
+          "f": 3,
+          "src": "myal861vi6vo9v"
+        }
       ]
     }
   },
@@ -4635,6 +4645,12 @@
       "d": "2026-12-30",
       "slot": null,
       "k": 0
+    },
+    "myal861vi6vo9v": {
+      "d": "2026-12-30",
+      "slot": "lt",
+      "k": 105,
+      "obs": "Contei 90 g de iogurte integral e cerca de 20 g de calda de frutas vermelhas."
     }
   },
   "totais": {
@@ -4843,10 +4859,10 @@
       "f": 27
     },
     "2026-12-30": {
-      "k": 697,
-      "p": 59,
-      "c": 63,
-      "f": 23
+      "k": 802,
+      "p": 62,
+      "c": 79,
+      "f": 26
     }
   },
   "habitos": {
