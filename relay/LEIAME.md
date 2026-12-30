@@ -18,3 +18,12 @@ Quando o ntfy.sh recusa o envio (ban de IP, fora do ar), o app manda o mesmo reg
 8. Rodar o workflow "Receber registros do app" com `teste` marcado: `treinos.json` → `ultimoTesteVia` deve mostrar `ntfy` e `reserva`.
 
 Plano gratuito: 100 mil requisições/dia; KV 1.000 gravações e 1.000 listagens/dia. Uso estimado: ~450 listagens/dia (ingest a cada 5 min, 2 tópicos) e algumas dezenas de gravações.
+
+## Texto original em lugar privado (etapa 1)
+O desenho completo está no topo de `worker.js`. Testes: `node scripts/testes-worker.mjs`.
+
+Variáveis novas, todas opcionais. Sem elas o Worker se comporta como antes:
+- `READ_KEY_NOVA` (secret): durante a troca, a chave antiga e a nova valem. Colar a mesma em GitHub → secret `RELAY_KEY`, rodar o workflow com `teste` e só então apagar `READ_KEY`.
+- `MODO` = `privado`: o texto original sai do registro e fica só no KV, por 24 h. Ligar só depois de o `ingest.py` aceitar registro sem texto.
+- `PAREAR_ATE` (data ISO): até essa hora, um aparelho novo pode ser reconhecido.
+- `EXIGIR_APARELHO` = `sim`: recusa apagar vindo de aparelho não reconhecido. Ligar só com os celulares já reconhecidos.
