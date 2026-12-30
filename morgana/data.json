@@ -3330,6 +3330,60 @@
           "f": 5,
           "src": "my94cacwe4ljih"
         }
+      ],
+      "janta": [
+        {
+          "n": "Arroz branco cozido (65 g)",
+          "k": 83,
+          "p": 2,
+          "c": 18,
+          "f": 0,
+          "src": "my9eq0c1l3r2h4"
+        },
+        {
+          "n": "Frango grelhado (130 g)",
+          "k": 215,
+          "p": 40,
+          "c": 0,
+          "f": 5,
+          "src": "my9eq0c1l3r2h4"
+        }
+      ]
+    },
+    "2026-12-30": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop)",
+          "k": 254,
+          "p": 25,
+          "c": 36,
+          "f": 2,
+          "src": "my9z4j0qb0nprn"
+        },
+        {
+          "n": "Psyllium (5 g) [est.]",
+          "k": 15,
+          "p": 0,
+          "c": 4,
+          "f": 0,
+          "src": "my9z4j0qb0nprn"
+        },
+        {
+          "n": "Café preto (60 ml)",
+          "k": 1,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "my9z4j0qb0nprn"
+        },
+        {
+          "n": "Ovos mexidos (2 un.) [est.]",
+          "k": 155,
+          "p": 12,
+          "c": 1,
+          "f": 11,
+          "src": "my9z4j0qb0nprn"
+        }
       ]
     }
   },
@@ -4488,10 +4542,9 @@
       "k": 89
     },
     "my9eq0c1l3r2h4": {
-      "d": null,
-      "slot": null,
-      "k": 0,
-      "obs": "Fora do escopo autorizado pela Morgana (só água); não lançado."
+      "d": "2026-12-29",
+      "slot": "janta",
+      "k": 298
     },
     "my9eqod8aq1v4z": {
       "d": null,
@@ -4513,13 +4566,13 @@
       "d": null,
       "slot": null,
       "k": 0,
-      "obs": "Ditado de alimento não lançado: Morgana autorizou só água."
+      "obs": "duplicado: janta de 29/12 já lançada"
     },
     "my9wuxfj2co5yt": {
       "d": null,
       "slot": null,
       "k": 0,
-      "obs": "Ditado de alimento não lançado: Morgana autorizou só água."
+      "obs": "duplicado: janta de 29/12 já lançada com 130 g de frango; este ditado diz 120 g — conferir"
     },
     "my9z1w8tqryo0z": {
       "d": "2026-12-30",
@@ -4532,10 +4585,9 @@
       "k": 0
     },
     "my9z4j0qb0nprn": {
-      "d": null,
-      "slot": null,
-      "k": 0,
-      "obs": "sem quantidade de água informada; nada lançado"
+      "d": "2026-12-30",
+      "slot": "cafe",
+      "k": 425
     }
   },
   "totais": {
@@ -4738,10 +4790,16 @@
       "f": 42
     },
     "2026-12-29": {
-      "k": 878,
-      "p": 81,
-      "c": 87,
-      "f": 22
+      "k": 1176,
+      "p": 123,
+      "c": 105,
+      "f": 27
+    },
+    "2026-12-30": {
+      "k": 425,
+      "p": 37,
+      "c": 41,
+      "f": 13
     }
   },
   "habitos": {
