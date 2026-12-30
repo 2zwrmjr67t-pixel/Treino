@@ -38,13 +38,13 @@ function indicadores(q,seg){
   if(r.cintura){p('cintura',kg(r.cintura.v).replace('kg','cm'));p('cintura_idade',C.entre(r.cintura.d,r.fim)+' dias','a cada 14 dias')}
   if(r.esforco)p('esforco',n(r.esforco.media,1)+' de 5');
   if(r.agua)p('agua',n(r.agua.media/1000,1)+' L por dia com registro');if(r.cafeina)p('cafeina',r.cafeina.tarde);
-  const S=r.sono&&r.sono.nMin?r.sono:null,hm=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'),MS=C.SONO/60+' h ou mais'; /* dos dois; estágios ficam fora */
+  const S=q==='joao'&&r.sono&&r.sono.nMin?r.sono:null,hm=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'),MS=C.SONO/60+' h ou mais'; /* só o João autorizou; estágios ficam fora */
   if(S){p('sono',hm(Math.round(S.min))+' por noite',MS);p('noites',S.nMin+(S.nMin===1?' noite':' noites'));p('noites_meta',`${S.meta} de ${S.nMin} noites`,MS);p('sono_longa',hm(Math.max(...r.diario.map(d=>d.sono||0))));p('sono_curta',hm(S.curta.min)+' em '+dm(S.curta.d),MS)}
   const cg=[];r.cargas.forEach(t=>t.ex.forEach(e=>{if(e.kg==null)return;const k='carga:'+t.n+':'+e.n,a=e.ant&&e.ant.kg;p(k,a!=null&&a!==e.kg?kg(a)+' → '+kg(e.kg):kg(e.kg));if(e.igual>=3)p('sessoes:'+t.n+':'+e.n,e.igual+' sessões com a mesma carga');
     cg.push({treino:t.n,exercicio:e.n,previsto:e.alvo,kg:e.kg,antes:a,series:e.s,reserva:e.res,topo:e.topo,iguais:e.igual})}));
   const falta=[];if(r.semDieta.length)falta.push('dieta em '+r.semDieta.map(dm).join(', '));if(r.poucas.length)falta.push('menos de três refeições em '+r.poucas.map(dm).join(', '));
   if(r.peso.n<3)falta.push(r.peso.n?r.peso.n+' de 3 pesagens':'nenhuma pesagem');if(!r.cintura||r.cintura.d<r.seg)falta.push('cintura');
-  r.treinos.grupos.filter(g=>!g.d).forEach(g=>falta.push(g.n));if(!r.esforco)falta.push('esforço');if(!S&&(q==='joao'||r.sono))falta.push('sono');
+  r.treinos.grupos.filter(g=>!g.d).forEach(g=>falta.push(g.n));if(!r.esforco)falta.push('esforço');if(q==='joao'&&!S)falta.push('sono');
   /* o cardápio da semana, para a crítica citar o alimento e a refeição de verdade */
   const RF={cafe:'café',lm:'manhã',almoco:'almoço',lt:'tarde',janta:'jantar',ceia:'ceia'},cardapio={};
   r.dias.filter(Boolean).forEach(d=>{cardapio[dm(d.d)]=Object.fromEntries(Object.keys(RF).filter(s=>(o.data.diet[d.d][s]||[]).length).map(s=>[RF[s],o.data.diet[d.d][s].map(i=>i.n)]))});

@@ -19,7 +19,7 @@ recusa('abertura sem resumo',j=>delete j.joao.resumo,'resumo: lista');
 recusa('número digitado no resumo',j=>j.joao.resumo[0]='Fez 4 treinos.','número digitado');
 recusa('tema sem crítica',j=>delete j.joao.temas.dieta,'temas.dieta: falta a crítica');
 recusa('ponto fraco sem saída',j=>delete j.morgana.temas.qualidade.faca,'saída concreta');
-recusa('sono da Morgana sem registro',j=>j.morgana.temas.sono={critica:'Dormiu pouco.'},'tema não aceito');
+recusa('sono da Morgana',j=>j.morgana.temas.sono={critica:'Dormiu pouco.'},'tema não aceito');
 recusa('número digitado na crítica',j=>j.joao.temas.dieta.critica='Faltaram 277 kcal.','número digitado');
 recusa('citar a outra pessoa',j=>j.morgana.conclusao='Melhor que o João.','outra pessoa');
 recusa('HTML',j=>j.joao.conclusao='<b>Ok</b>.','sem HTML');
@@ -38,7 +38,7 @@ recusa('caminho no lugar da data',j=>j.segunda='../data','segunda-feira');
  muda('data.json',zera);let r=num().joao;ok('sem noite: sem chave, em faltando, ignora health.sonoMin',!Object.keys(r.chaves).some(k=>/sono|noites/.test(k))&&r.faltando.includes('sono'),JSON.stringify(r.chaves));
  const reg=d=>{d.habitos={'2026-12-21':[{k:'sono',min:350,src:'watch-2026-12-21'},{k:'sono',min:480,nota:'mal',src:'x'}],'2026-12-22':[{k:'sono',min:420,src:'y'}],'2026-12-23':[{k:'sono',nota:'bem',src:'z'}]}};
  muda('data.json',reg);r=num().joao;const c=r.chaves;ok('sono: média, noites, meta e mais curta',c.sono[0]==='6 h 25 por noite'&&c.sono[1]==='7 h ou mais'&&c.noites[0]==='2 noites'&&c.noites_meta[0]==='1 de 2 noites'&&c.sono_curta[0]==='5 h 50 em 21/12'&&!r.faltando.includes('sono'),JSON.stringify([c.sono,c.noites,c.noites_meta,c.sono_curta]));
- muda('morgana/data.json',reg);r=num().morgana;ok('sono da Morgana: igual ao do João',r.chaves.sono[0]==='6 h 25 por noite'&&r.temas_obrigatorios.includes('sono'),JSON.stringify(r.chaves));}
+ muda('morgana/data.json',reg);r=num().morgana;ok('sono da Morgana nunca entra',!/sono|noite/.test(JSON.stringify(r)),'');}
 {const f=path.join(T,'morgana/data.json'),d=JSON.parse(fs.readFileSync(f));d.notas={'2026-12-22':[{txt:'Rendeu bem.',src:'a'},{txt:'Senti dor.',src:'b'}]};fs.writeFileSync(f,JSON.stringify(d));
  const r=JSON.parse(spawnSync('node',['scripts/leitura.js','numeros','2026-12-21'],{cwd:T,env:{...process.env,HOJE:'2026-12-29'},encoding:'utf8'}).stdout);
  ok('comentários da Morgana: só os dela e sem saúde',r.morgana.comentarios.length===1&&r.morgana.comentarios[0].texto==='Rendeu bem.'&&!r.joao.comentarios.some(x=>/Rendeu/.test(x.texto)),JSON.stringify(r.morgana.comentarios))}
