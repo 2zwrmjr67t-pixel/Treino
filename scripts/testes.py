@@ -123,6 +123,18 @@ class Aplicar(unittest.TestCase):
             e["habitos"] = hab
         return aplicar.aplicar({pessoa: [e]})[0]
 
+    def test_comida_da_morgana_nao_e_descartada(self):
+        t = {"registros": [{"t": "dieta", "id": "x1", "d": "2026-12-28", "ts": "2026-12-28T21:00", "texto": "Janta: 65g arroz\n130g frango"}]}
+        json.dump(t, open("morgana/treinos.json", "w"))
+        vaz = lambda obs, **o: aplicar.aplicar({"morgana": [{"id": "x1", "itens": [], "obs": obs}]}, **o)[0]
+        self.assertTrue(vaz("Morgana autorizou só água"))
+        self.assertEqual(vaz("duplicado: janta"), [])
+        it = [{"d": "2026-12-28", "slot": "janta", "n": "Arroz (65 g)", "k": 83, "p": 2, "c": 18, "f": 0}]
+        de_novo = lambda **o: aplicar.aplicar({"morgana": [{"id": "x1", "itens": it}]}, **o)[0]
+        self.assertTrue(de_novo())
+        self.assertEqual(de_novo(refazer=True), [])
+        self.assertTrue(de_novo(refazer=True))  # já tem itens: não duplica
+
     def test_formato_antigo(self):
         self.assertEqual(self.aplica(None, itens=[{"d": "2026-12-28", "slot": "lt", "n": "Banana", "k": 90, "p": 1, "c": 23, "f": 0}]), [])
         d = json.load(open("data.json"))

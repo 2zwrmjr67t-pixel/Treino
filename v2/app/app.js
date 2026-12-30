@@ -262,6 +262,22 @@ function semRede(){
   st.textContent='Sem rede · mostrando o que está salvo neste celular';st.style.color='var(--ac)';
 }
 window.addEventListener('online',function(){if(foraDoAr)syncNow()});
+/* busca sozinho: ao voltar para o app e, enquanto houver envio sem confirmação ou ditado sem cálculo, a cada minuto.
+   Espera se a pessoa estiver digitando ou treinando, para não mexer na tela nem nas cargas. */
+var ultSync=Date.now(),sincronizando=false;
+function falta(){
+  var ok=recebidosIds(),pr=DB.processados||{};
+  return fila().some(function(x){return !ok[x.p.id]||(x.p.t==='dieta'&&!pr[x.p.id]&&Date.now()-Date.parse(x.p.ts)<864e5)});
+}
+function autoSync(minimo){
+  var a=document.activeElement;
+  if(document.hidden||sincronizando||TREINO_RUN||Date.now()-ultSync<minimo||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;
+  sincronizando=true;ultSync=Date.now();
+  syncNow().then(function(){sincronizando=false},function(){sincronizando=false});
+}
+setInterval(function(){if(falta())autoSync(55000)},15000);
+document.addEventListener('visibilitychange',function(){autoSync(20000)});
+window.addEventListener('pageshow',function(e){if(e.persisted)autoSync(20000)});
 async function syncNow(){
   var btn=document.getElementById('syncBtn');var st=document.getElementById('syncStatus');
   btn.disabled=true;btn.style.opacity='.5';
@@ -506,7 +522,7 @@ setInterval(function(){tentarDeNovo(false)},30000);
 window.addEventListener('online',function(){tentarDeNovo(false)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)tentarDeNovo(false)});
 function recebidosIds(){var m={};((DB.recebidos||{}).registros||[]).forEach(function(r){m[r.id]=1});return m}
-function stTxt(st){if(st&&st.txt)return '✓ '+st.txt;if(st&&st.k!=null)return 'calculado · '+Math.round(st.k).toLocaleString('pt-BR')+' kcal';return st==='gravado'?'✓ gravado':st==='enviado'?'enviado · aguardando GitHub':'sem conexão · vai reenviar'}
+function stTxt(st){if(st&&st.txt)return '✓ '+st.txt;if(st&&!st.k&&st.obs)return /^\s*duplicado/i.test(st.obs)?'já estava lançado':'não lançado · '+st.obs;if(st&&st.k!=null)return 'calculado · '+Math.round(st.k).toLocaleString('pt-BR')+' kcal';return st==='gravado'?'✓ gravado':st==='enviado'?'enviado · aguardando GitHub':'sem conexão · vai reenviar'}
 /* --- Treino --- */
 var TREINO_RUN=null;try{TREINO_RUN=JSON.parse(LS.getItem('pgRun')||'null')}catch(e){}
 setInterval(function(){if(TREINO_RUN)renderRunBars()},30000);

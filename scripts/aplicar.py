@@ -12,7 +12,9 @@ sono (min? e/ou nota bem|regular|mal) | dor (txt, n? 0–5) | sintoma (txt).
 Tudo ou nada: se qualquer ditado/item falhar na validação, nada é gravado e o
 script sai com código 1 listando os erros.
 
-Uso: python3 scripts/aplicar.py [arquivo.json] [--dry-run]
+--refazer: aceita ditado já processado que ficou sem nada lançado (k 0, nenhum item nem hábito dele).
+
+Uso: python3 scripts/aplicar.py [arquivo.json] [--dry-run] [--refazer]
 """
 import json, re, sys
 from datetime import date, timedelta
@@ -21,6 +23,9 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from consolidar import PESSOAS, SLOTS, carregar, gravar, recalcular
 
 FAIXA = {"k": (0, 2000), "p": (0, 150), "c": (0, 300), "f": (0, 150)}
+# ditado que cita comida não pode voltar vazio (em 30/12/2026 a janta da Morgana foi descartada três vezes assim)
+COMIDA = re.compile(r"\b(\d+\s*(g|gr|gramas?)|arroz|feij[aã]o|frango|carne|peixe|atum|ovos?|p[aã]o|massa|pizza|whey|shake|banana|queijo|presunto|iogurte|salada|batata|bolo|chocolate|bombo(m|ns)|sandu[ií]che|fruta)\b", re.I)
+SEM_ITENS = re.compile(r"^\s*(duplicado|sem comida|amb[ií]guo)\b", re.I)
 MAX_ITENS, JANELA_DIAS, MAX_DIA_KCAL = 15, 7, 7000
 NOME = re.compile(r"^[^\x00-\x1f<>{}`]{2,90}$")
 
@@ -98,7 +103,14 @@ def validar_habito(h, ts_d):
     return None
 
 
-def aplicar(entrada, dry=False):
+def vazio(data, rid):
+    """processado sem deixar nada: pode ser refeito"""
+    return not (data["processados"].get(rid) or {}).get("k") and not any(
+        i.get("src") == rid for dia in data["diet"].values() for its in dia.values() for i in its) and not any(
+        h.get("src") == rid for hs in (data.get("habitos") or {}).values() for h in hs)
+
+
+def aplicar(entrada, dry=False, refazer=False):
     erros, planos = [], []
     if not isinstance(entrada, dict) or set(entrada) - set(PESSOAS):
         return ["raiz deve ser {joao: [...], morgana: [...]}"], []
@@ -114,7 +126,7 @@ def aplicar(entrada, dry=False):
             if rid not in dit:
                 erros.append(f"{pessoa}/{rid}: não é ditado conhecido")
                 continue
-            if rid in data["processados"] or rid in vistos:
+            if rid in vistos or (rid in data["processados"] and not (refazer and vazio(data, rid))):
                 erros.append(f"{pessoa}/{rid}: já processado")
                 continue
             vistos.add(rid)
@@ -124,6 +136,10 @@ def aplicar(entrada, dry=False):
                 continue
             if not itens and not (e.get("medidas") or e.get("habitos") or e.get("obs")):
                 erros.append(f"{pessoa}/{rid}: nada lançado e sem obs; lance os itens ou diga em obs por que não")
+                continue
+            if not itens and COMIDA.search(dit[rid].get("texto") or "") and not SEM_ITENS.match(str(e.get("obs") or "")):
+                erros.append(f"{pessoa}/{rid}: o ditado cita comida e veio sem itens; lance os itens (comida da Morgana também). "
+                             "Só fica vazio com obs começando por 'duplicado:', 'sem comida:' ou 'ambíguo:'")
                 continue
             ts_d = date.fromisoformat(dit[rid]["ts"][:10])
             for i, it in enumerate(itens):
@@ -200,7 +216,7 @@ def main(argv):
     except (ValueError, OSError) as ex:
         print(f"ERRO: JSON ilegível ({ex})")
         return 1
-    erros, log = aplicar(entrada, dry)
+    erros, log = aplicar(entrada, dry, "--refazer" in argv)
     if erros:
         print("REJEITADO — nada gravado:")
         for m in erros:
