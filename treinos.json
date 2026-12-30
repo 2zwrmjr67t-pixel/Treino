@@ -3318,10 +3318,138 @@
       "h": "07:04",
       "recebido": "2026-12-30T10:04",
       "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myashd588abk41",
+      "d": "2026-12-30",
+      "k": "agua",
+      "ml": 500,
+      "h": "20:51",
+      "recebido": "2026-12-30T23:51",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myashdn5wf3vp9",
+      "d": "2026-12-30",
+      "k": "agua",
+      "ml": 500,
+      "h": "20:51",
+      "recebido": "2026-12-30T23:51",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myashe10mqyx8s",
+      "d": "2026-12-30",
+      "k": "agua",
+      "ml": 500,
+      "h": "20:51",
+      "recebido": "2026-12-30T23:51",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myashjaq72unp3",
+      "d": "2026-12-30",
+      "k": "agua",
+      "ml": 500,
+      "h": "20:51",
+      "recebido": "2026-12-30T23:52",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "myashoiib4wwdk",
+      "ref": "myashn1c61twvx",
+      "d": "2026-12-30",
+      "slot": "janta",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "recebido": "2026-12-30T23:52",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myashn1c61twvx",
+      "d": "2026-12-30",
+      "slot": "janta",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-30T23:52",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myashqturyu8fg",
+      "d": "2026-12-30",
+      "slot": "cafe",
+      "n": "Shake pré (água de coco 200 ml, banana, whey 1 scoop, aveia 1 scoop, creatina 3 ",
+      "k": 364,
+      "p": 29,
+      "c": 52,
+      "f": 4,
+      "recebido": "2026-12-30T23:52",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myashrxq86azob",
+      "d": "2026-12-30",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-30T23:52",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myashs7exuygvu",
+      "d": "2026-12-30",
+      "slot": "cafe",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2026-12-30T23:52",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myashvvl6mm7yu",
+      "d": "2026-12-30",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-30T23:52",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myashxcxqnemq8",
+      "d": "2026-12-30",
+      "slot": "lt",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2026-12-30T23:52",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798625058
+  "ultimoRelay": 1798674736
 }
