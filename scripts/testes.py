@@ -135,6 +135,49 @@ class Aplicar(unittest.TestCase):
         self.assertEqual(de_novo(refazer=True), [])
         self.assertTrue(de_novo(refazer=True))  # já tem itens: não duplica
 
+    def fala(self, texto="Pesei 77,4, almoço 100 g de arroz, tapete de goiaba, peito rendeu bem. Dormi mal"):
+        t = {"registros": [{"t": "dieta", "id": "x1", "d": "2026-12-28", "ts": "2026-12-28T17:00", "texto": texto, "tudo": True}]}
+        json.dump(t, open("treinos.json", "w"))
+        d = vazio()
+        d["health"] = {"2026-12-20": {"peso": 78.0}, "2026-12-28": {"peso": 77.9, "fonte": "app"}}
+        json.dump(d, open("data.json", "w"))
+        return {"id": "x1", "itens": [{"d": "2026-12-28", "slot": "almoco", "n": "Arroz (100 g)", "k": 128, "p": 3, "c": 28, "f": 0}],
+                "medidas": [{"d": "2026-12-28", "peso": 77.4}], "habitos": [{"d": "2026-12-28", "k": "sono", "nota": "mal"}],
+                "partes": [{"x": "Pesei 77,4,", "t": "medida"}, {"x": "almoço 100 g de arroz", "t": "comida"}, {"x": "tapete de goiaba", "t": "nao"},
+                           {"x": "peito rendeu bem.", "t": "treino", "d": "2026-12-28"}, {"x": "Dormi mal", "t": "sono"}]}
+
+    def test_falar_tudo(self):
+        e = self.fala()
+        ap = lambda x: aplicar.aplicar({"joao": [x]})[0]
+        P = e["partes"]
+        self.assertTrue(ap({k: v for k, v in e.items() if k != "partes"}))               # sem partes
+        self.assertTrue(ap({**e, "partes": P[:2] + P[3:]}))                              # trecho sumiu
+        self.assertTrue(ap({**e, "partes": [{"x": "Pesei 77,5", "t": "medida"}] + P[1:]}))  # palavra trocada
+        self.assertTrue(ap({**e, "habitos": []}))                                        # parte sem lançamento
+        self.assertTrue(ap({**e, "partes": P[:3] + [{"x": P[3]["x"], "t": "sem"}, {"x": "Dormi mal", "t": "comida"}]}))
+        self.assertEqual(ap(e), [])
+        d = json.load(open("data.json"))
+        self.assertEqual(d["notas"], {"2026-12-28": [{"txt": "peito rendeu bem", "src": "x1"}]})
+        self.assertEqual(d["processados"]["x1"]["tudo"], {"nao": ["tapete de goiaba"],
+                         "medidas": [{"d": "2026-12-28", "peso": 77.4, "antes": {"peso": 78.0}, "era": {"peso": 77.9}}]})
+        # apagar só o comentário; depois a fala inteira
+        consolidar.consolidar([{"t": "remover", "id": "r1", "ref": "x1", "d": "2026-12-28", "slot": "lt", "n": consolidar.COMENTARIO}], d)
+        self.assertEqual((d["notas"], len(d["habitos"]["2026-12-28"]), len(d["diet"]["2026-12-28"]["almoco"])), ({}, 1, 1))
+        d["diet"]["2026-12-28"]["almoco"].append({"n": "Ovo", "k": 72, "p": 6, "c": 0, "f": 5, "src": "outro"})
+        consolidar.consolidar([ingest.clean({"v": 1, "t": "remover", "id": "r2", "ref": "x1", "d": "2026-12-28", "slot": "lt", "n": consolidar.TUDO})], d)
+        self.assertEqual((d["habitos"], d["health"]["2026-12-28"]["peso"], d["totais"]["2026-12-28"]["k"], d["processados"]["x1"]["obs"]), ({}, 77.9, 72, "apagado"))
+
+    def test_falar_tudo_so_no_dele(self):
+        p = {"v": 1, "t": "dieta", "id": "x1", "ts": "2026-12-28T17:00", "texto": "oi", "tudo": True}
+        self.assertTrue(ingest.clean(p)["tudo"])
+        self.assertNotIn("tudo", ingest.clean({k: v for k, v in p.items() if k != "tudo"}))
+        fora, ingest.OUT = ingest.OUT, "morgana/treinos.json"
+        try:
+            self.assertNotIn("tudo", ingest.clean(p))
+        finally:
+            ingest.OUT = fora
+        self.assertTrue(aplicar.aplicar({"joao": [{"id": "x1", "itens": [], "obs": "nada", "partes": [{"x": "tomei chimarrão até as 4", "t": "sem"}]}]})[0])
+
     def test_formato_antigo(self):
         self.assertEqual(self.aplica(None, itens=[{"d": "2026-12-28", "slot": "lt", "n": "Banana", "k": 90, "p": 1, "c": 23, "f": 0}]), [])
         d = json.load(open("data.json"))

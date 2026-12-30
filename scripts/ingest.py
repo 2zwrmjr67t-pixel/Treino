@@ -109,7 +109,10 @@ def clean(p):
         txt = clip(p.get("texto"), 1500)
         if not txt or not txt.strip():
             return None
-        return {"t": "dieta", "id": cid, "d": p["ts"][:10], "ts": p["ts"][:16], "texto": txt.strip()}
+        rec = {"t": "dieta", "id": cid, "d": p["ts"][:10], "ts": p["ts"][:16], "texto": txt.strip()}
+        if p.get("tudo") is True and not OUT.startswith("morgana/"):  # botão "Falar tudo" (só no app do João)
+            rec["tudo"] = True
+        return rec
     if t == "refeicao":
         if not DATE.match(str(p.get("d", ""))) or p.get("slot") not in SLOTS:
             return None

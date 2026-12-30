@@ -8,6 +8,9 @@ Entrada (stdin ou arquivo), formato fixo:
 "habitos" (opcional, só de quem autorizou em consolidar.PESSOAS): k = agua (ml, h?) | cafe, chimarrao, pre (h?) |
 sono (min? e/ou nota bem|regular|mal) | dor (txt, n? 0–5) | sintoma (txt).
 "itens" vazio = ditado sem comida (marca como processado, k 0).
+"partes" (obrigatório nos ditados com "tudo", proibido nos outros): a fala inteira, na ordem, cortada em trechos literais
+[{"x": "<trecho>", "t": DESTINOS, "d": "só em treino"}]. As palavras têm de fechar com a fala: nenhum trecho some.
+Trecho "treino" vira comentário do treino como foi dito; "nao", "sem" e "repetido" ficam em processados para o app mostrar.
 
 Tudo ou nada: se qualquer ditado/item falhar na validação, nada é gravado e o
 script sai com código 1 listando os erros.
@@ -26,6 +29,7 @@ FAIXA = {"k": (0, 2000), "p": (0, 150), "c": (0, 300), "f": (0, 150)}
 # ditado que cita comida não pode voltar vazio (em 30/12/2026 a janta da Morgana foi descartada três vezes assim)
 COMIDA = re.compile(r"\b(\d+\s*(g|gr|gramas?)|arroz|feij[aã]o|frango|carne|peixe|atum|ovos?|p[aã]o|massa|pizza|whey|shake|banana|queijo|presunto|iogurte|salada|batata|bolo|chocolate|bombo(m|ns)|sandu[ií]che|fruta)\b", re.I)
 SEM_ITENS = re.compile(r"^\s*(duplicado|sem comida|amb[ií]guo)\b", re.I)
+DESTINOS = ("comida", "medida", "treino", "sono", "habito", "repetido", "sem", "nao")
 MAX_ITENS, JANELA_DIAS, MAX_DIA_KCAL = 15, 7, 7000
 NOME = re.compile(r"^[^\x00-\x1f<>{}`]{2,90}$")
 
@@ -103,6 +107,40 @@ def validar_habito(h, ts_d):
     return None
 
 
+def palavras(s):
+    return re.findall(r"[^\W_]+", str(s).lower())
+
+
+def validar_partes(e, texto, ts_d):
+    """A fala inteira tem de estar nas partes, na ordem; e cada destino tem de ter o que lançar."""
+    ps = e.get("partes")
+    if not isinstance(ps, list) or not 1 <= len(ps) <= 40:
+        return "falta \"partes\": a fala inteira cortada em trechos literais, na ordem"
+    ditas = []
+    for i, p in enumerate(ps):
+        if not isinstance(p, dict) or set(p) - {"x", "t", "d"} or p.get("t") not in DESTINOS or not palavras(p.get("x")):
+            return f"parte {i}: use x (trecho literal) e t em {', '.join(DESTINOS)}"
+        if (p["t"] == "treino") != ("d" in p):
+            return f"parte {i}: d é obrigatório em treino e só nele"
+        if p["t"] == "treino":
+            try:
+                d = date.fromisoformat(str(p["d"]))
+            except ValueError:
+                return f"parte {i}: data inválida"
+            if not (ts_d - timedelta(days=JANELA_DIAS) <= d <= ts_d):
+                return f"parte {i}: data {d} fora da janela do ditado ({ts_d})"
+        ditas += palavras(p["x"])
+    fala = palavras(texto)
+    if ditas != fala:
+        i = next((i for i, (a, b) in enumerate(zip(ditas, fala)) if a != b), min(len(ditas), len(fala)))
+        return f"as partes não fecham com a fala: esperado '{' '.join(fala[i:i + 6])}', veio '{' '.join(ditas[i:i + 6])}'"
+    tem, hs = {p["t"] for p in ps}, [h.get("k") for h in e.get("habitos") or [] if isinstance(h, dict)]
+    for t, ha in (("comida", e.get("itens")), ("medida", e.get("medidas")), ("sono", "sono" in hs), ("habito", [k for k in hs if k != "sono"])):
+        if (t in tem) != bool(ha):
+            return f"há parte '{t}' sem nada lançado" if t in tem else f"há {t} lançado sem parte '{t}'"
+    return None
+
+
 def vazio(data, rid):
     """processado sem deixar nada: pode ser refeito"""
     return not (data["processados"].get(rid) or {}).get("k") and not any(
@@ -134,10 +172,16 @@ def aplicar(entrada, dry=False, refazer=False):
             if not isinstance(itens, list) or len(itens) > MAX_ITENS:
                 erros.append(f"{pessoa}/{rid}: itens deve ser lista com até {MAX_ITENS}")
                 continue
-            if not itens and not (e.get("medidas") or e.get("habitos") or e.get("obs")):
+            tudo = bool(dit[rid].get("tudo"))
+            if tudo or "partes" in e:
+                msg = validar_partes(e, dit[rid].get("texto"), date.fromisoformat(dit[rid]["ts"][:10])) if tudo else "partes só em ditado com tudo"
+                if msg:
+                    erros.append(f"{pessoa}/{rid}: {msg}")
+                    continue
+            if not tudo and not itens and not (e.get("medidas") or e.get("habitos") or e.get("obs")):
                 erros.append(f"{pessoa}/{rid}: nada lançado e sem obs; lance os itens ou diga em obs por que não")
                 continue
-            if not itens and COMIDA.search(dit[rid].get("texto") or "") and not SEM_ITENS.match(str(e.get("obs") or "")):
+            if not tudo and not itens and COMIDA.search(dit[rid].get("texto") or "") and not SEM_ITENS.match(str(e.get("obs") or "")):
                 erros.append(f"{pessoa}/{rid}: o ditado cita comida e veio sem itens; lance os itens (comida da Morgana também). "
                              "Só fica vazio com obs começando por 'duplicado:', 'sem comida:' ou 'ambíguo:'")
                 continue
@@ -178,7 +222,16 @@ def aplicar(entrada, dry=False, refazer=False):
                 data["diet"].setdefault(it["d"], {}).setdefault(it["slot"], []).append(
                     {"n": it["n"].strip(), "k": it["k"], "p": it["p"], "c": it["c"], "f": it["f"], "src": rid})
                 dias.add(it["d"])
+            partes, meds = e.get("partes") or [], []
             for m in e.get("medidas") or []:
+                if partes:  # guarda o que havia, para o app comparar e o Apagar desfazer
+                    antes = {}
+                    for x in ("peso", "cintura"):
+                        ant = [(d, v[x]) for d, v in data.get("health", {}).items() if d < m["d"] and v.get(x) is not None]
+                        if m.get(x) is not None:
+                            antes[x] = max(ant)[1] if ant else None
+                    era = {x: data.get("health", {}).get(m["d"], {}).get(x) for x in antes}
+                    meds.append({**m, "antes": antes, "era": era})
                 h = data.setdefault("health", {}).setdefault(m["d"], {})
                 for x in ("peso", "cintura"):
                     if m.get(x) is not None:
@@ -188,16 +241,27 @@ def aplicar(entrada, dry=False, refazer=False):
             for h in e.get("habitos") or []:
                 data.setdefault("habitos", {}).setdefault(h["d"], []).append({**{x: v for x, v in h.items() if x != "d"}, "src": rid})
                 log.append(f"[{pessoa}] {rid}: habito {h['d']} {h['k']}")
+            notas = {}
+            for p in partes:
+                if p["t"] == "treino":
+                    notas.setdefault(p["d"], []).append(p["x"].strip(" ,.;"))
+            for d, xs in notas.items():
+                data.setdefault("notas", {}).setdefault(d, []).append({"txt": ". ".join(xs)[:600], "src": rid})
+                log.append(f"[{pessoa}] {rid}: comentário do treino {d}")
             slots = {it["slot"] for it in itens}
             reg = {"d": itens[0]["d"] if itens else None, "slot": slots.pop() if len(slots) == 1 else None,
                    "k": sum(it["k"] for it in itens)}
             if e.get("obs"):
                 reg["obs"] = e["obs"].strip()
+            if partes:
+                reg["tudo"] = {**{t: [p["x"].strip(" ,.;") for p in partes if p["t"] == t] for t in ("nao", "sem", "repetido")
+                                  if any(p["t"] == t for p in partes)}, **({"medidas": meds} if meds else {})}
             data["processados"][rid] = reg
             log.append(f"[{pessoa}] {rid}: {len(itens)} item(ns), {reg['k']} kcal" + (f" — obs: {reg['obs']}" if "obs" in reg else ""))
         data["diet"] = dict(sorted(data["diet"].items()))
-        if data.get("habitos"):
-            data["habitos"] = dict(sorted(data["habitos"].items()))
+        for c in ("habitos", "notas"):
+            if data.get(c):
+                data[c] = dict(sorted(data[c].items()))
         recalcular(data, dias)
         for d in sorted(dias):
             if data["totais"][d]["k"] > MAX_DIA_KCAL:

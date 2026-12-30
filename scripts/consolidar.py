@@ -20,6 +20,7 @@ PESSOAS = {
     "joao": {"treinos": "treinos.json", "data": "data.json", "habitos": HABITOS},
     "morgana": {"treinos": "morgana/treinos.json", "data": "morgana/data.json", "habitos": ("agua",)},  # ela autorizou só água e comentário do treino (29/12/2026)
 }
+TUDO, COMENTARIO = "(tudo)", "(comentário)"  # nomes reservados do "remover" mandado pelo Falar tudo
 SLOTS = ("cafe", "lm", "almoco", "lt", "janta", "ceia")
 
 
@@ -106,6 +107,35 @@ def remover_habito(data, ref):
     return False
 
 
+def apagar_envio(data, ref):
+    """Apagar do "Falar tudo" (n = TUDO): tira tudo o que saiu daquele envio. Devolve os dias de dieta tocados."""
+    dias = set()
+    for d, slots in list(data["diet"].items()):
+        for sl, its in list(slots.items()):
+            resto = [i for i in its if i.get("src") != ref]
+            if len(resto) < len(its):
+                dias.add(d)
+                if resto:
+                    slots[sl] = resto
+                else:
+                    del slots[sl]
+    while remover_habito(data, ref):
+        pass
+    pr = data["processados"].get(ref) or {}
+    for m in (pr.get("tudo") or {}).get("medidas", []):
+        h = data["health"].get(m["d"], {})
+        for x, era in m["era"].items():
+            if h.get(x) == m.get(x):  # outra medida lançada depois não é desfeita
+                if era is None:
+                    h.pop(x, None)
+                else:
+                    h[x] = era
+        if not any(x in h for x in ("peso", "cintura")) and set(h) <= {"fonte"}:
+            data["health"].pop(m["d"], None)
+    data["processados"][ref] = {"d": None, "slot": None, "k": 0, "obs": "apagado"}
+    return dias
+
+
 def consolidar(regs, data, habitos=HABITOS):
     """Aplica os registros determinísticos. Devolve (log, dias_tocados)."""
     pr, log, dias = data["processados"], [], set()
@@ -153,6 +183,19 @@ def consolidar(regs, data, habitos=HABITOS):
             pr[rid] = {"d": d, "slot": r["slot"], "k": r["k"]}
             dias.add(d)
             log.append(f"{rid} refeicao {d} {r['slot']} +{r['k']} kcal")
+        elif t == "remover" and r.get("n") == TUDO:
+            dias |= apagar_envio(data, r.get("ref"))
+            pr[rid] = {"d": None, "slot": None, "k": 0}
+            log.append(f"{rid} remover {r.get('ref')}: envio inteiro")
+        elif t == "remover" and r.get("n") == COMENTARIO:  # comentário que veio de um "Falar tudo": só ele, naquele dia
+            ns = data.get("notas", {})
+            resto = [x for x in ns.get(d, []) if x.get("src") != r.get("ref")]
+            if resto:
+                ns[d] = resto
+            else:
+                ns.pop(d, None)
+            pr[rid] = {"d": None, "slot": None, "k": 0}
+            log.append(f"{rid} remover {r.get('ref')}: comentário {d}")
         elif t == "remover":
             if r.get("n") is None and remover_habito(data, r.get("ref")):
                 pr[rid] = {"d": None, "slot": None, "k": 0}

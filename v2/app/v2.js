@@ -58,7 +58,7 @@
   function notas(){
     var pr=DB.processados||{},rem={},vis={},a=[];
     var regs=((DB.recebidos||{}).registros||[]).filter(function(r){return !r.ignorar}).concat(fila().map(function(x){return x.p}));
-    regs.forEach(function(r){if(r.t==='remover')rem[r.ref]=1});
+    regs.forEach(function(r){if(r.t==='remover'&&(r.n==null||r.n.charAt(0)==='('))rem[r.ref]=1});  /* com nome de comida, tirou só o item */
     Object.keys(DB.notas||{}).forEach(function(d){DB.notas[d].forEach(function(n){vis[n.src]=1;a.push({d:d,txt:n.txt,dia:n.dia,src:n.src})})});
     regs.forEach(function(r){var t=r.t==='nota'?r.txt:r.t==='treino'?r.nota:'';if(!t||vis[r.id]||pr[r.id])return;vis[r.id]=1;a.push({d:r.d,txt:t,dia:r.dia,src:r.id})});
     return a.filter(function(n){return !rem[n.src]}).sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:0});
