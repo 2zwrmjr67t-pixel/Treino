@@ -3183,10 +3183,135 @@
       "cintura": null,
       "recebido": "2026-12-30T09:09",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "my9ynky9tjw43k",
+      "d": "2026-12-30",
+      "dia": "Ombros",
+      "ini": "06:35",
+      "dur": 22.0,
+      "ex": [
+        [
+          "Elevação lateral no cabo baixo bilateral",
+          7.5,
+          1,
+          "lat",
+          [
+            [
+              5.0,
+              15
+            ],
+            [
+              7.5,
+              15
+            ],
+            [
+              5.0,
+              15
+            ],
+            [
+              7.5,
+              15
+            ]
+          ]
+        ],
+        [
+          "Face pull com corda",
+          27.5,
+          1,
+          "face",
+          [
+            [
+              27.5,
+              15
+            ],
+            [
+              27.5,
+              15
+            ],
+            [
+              27.5,
+              15
+            ],
+            [
+              27.5,
+              15
+            ]
+          ]
+        ],
+        [
+          "Shrug inclinado apoiado no peito (halter",
+          32.0,
+          1,
+          "shr",
+          [
+            [
+              30.0,
+              12
+            ],
+            [
+              32.0,
+              12
+            ],
+            [
+              32.0,
+              12
+            ]
+          ]
+        ],
+        [
+          "Dead bug + Pallof press alternados",
+          30.0,
+          0,
+          "deadbug"
+        ],
+        [
+          "Extensora",
+          60.0,
+          0,
+          "ext"
+        ],
+        [
+          "Panturrilha na Rotary Calf (Technogym)",
+          60.0,
+          1,
+          "pant",
+          [
+            [
+              60.0,
+              15
+            ],
+            [
+              60.0,
+              15
+            ],
+            [
+              60.0,
+              15
+            ],
+            [
+              60.0,
+              15
+            ]
+          ]
+        ]
+      ],
+      "esf": 3,
+      "recebido": "2026-12-30T09:56",
+      "via": "reserva"
+    },
+    {
+      "t": "nota",
+      "id": "my9yozkjwobviz",
+      "d": "2026-12-30",
+      "txt": "Leve desconforto no ponto negativo das costas lado direito e radiando levemente para o braço acredito que seja o treino de sábado, ontem não consegui treinar peito exercício de pernas pesou, porém não fazem 24h00 que eu treinei dormi muito bem hoje",
+      "recebido": "2026-12-30T09:57",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798621776
+  "ultimoRelay": 1798624677
 }

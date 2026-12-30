@@ -6792,6 +6792,10 @@
     "2026-12-29": {
       "musc": "Pernas",
       "esforco": 4
+    },
+    "2026-12-30": {
+      "musc": "Ombros",
+      "esforco": 3
     }
   },
   "exames": [
@@ -7946,6 +7950,16 @@
       "d": "2026-12-30",
       "slot": null,
       "k": 0
+    },
+    "my9ynky9tjw43k": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "my9yozkjwobviz": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
     }
   },
   "habitos": {
@@ -8096,6 +8110,14 @@
         "k": "sono",
         "nota": "bem",
         "src": "my9bwpoaymvad0"
+      }
+    ]
+  },
+  "notas": {
+    "2026-12-30": [
+      {
+        "txt": "Leve desconforto no ponto negativo das costas lado direito e radiando levemente para o braço acredito que seja o treino de sábado, ontem não consegui treinar peito exercício de pernas pesou, porém não fazem 24h00 que eu treinei dormi muito bem hoje",
+        "src": "my9yozkjwobviz"
       }
     ]
   }
