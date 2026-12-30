@@ -2686,10 +2686,19 @@
       "texto": "Janta de ontem 65 g de arroz e 120 de frango",
       "recebido": "2026-12-30T09:06",
       "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "my9wy644zjgmio",
+      "d": "2026-12-30",
+      "peso": 61.3,
+      "cintura": 83.0,
+      "recebido": "2026-12-30T09:09",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798621596
+  "ultimoRelay": 1798621747
 }

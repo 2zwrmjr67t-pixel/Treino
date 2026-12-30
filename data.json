@@ -6174,6 +6174,10 @@
     "2026-12-28": {
       "peso": 78.35,
       "fonte": "app"
+    },
+    "2026-12-30": {
+      "peso": 77.9,
+      "fonte": "app"
     }
   },
   "healthWeekly": {
@@ -7937,6 +7941,11 @@
       "slot": null,
       "k": 1509,
       "obs": "Trecho 'adidas de leite caseira' não identificado: não lançado (informar o que foi, para lançar). Chimarrão retroativo sem hora: h omitido; ~300 ml não registrado (sem campo de quantidade). 'Sem dores ou sintomas' e 'treinei pernas' não lançados. Cuca: quantidade estimada como 1 pedaço de 70 g."
+    },
+    "my9wysfsvyugci": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
     }
   },
   "habitos": {
