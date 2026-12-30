@@ -34,10 +34,16 @@ def main(argv):
             d0 = date.fromisoformat(r["ts"][:10])
             dias.update({d0.isoformat(), (d0 - timedelta(days=1)).isoformat()})
         out[p] = {
-            "ditados": [{"id": r["id"], "ts": r["ts"], "texto": r["texto"]} for r in ds],
+            "ditados": [{"id": r["id"], "ts": r["ts"], "texto": r["texto"], **({"tudo": True} if r.get("tudo") else {})} for r in ds],
             "lancado": {d: {sl: [[i["n"], i["k"]] for i in its] for sl, its in data["diet"][d].items()}
                         for d in sorted(dias) if d in data["diet"]},
         }
+        if any(r.get("tudo") for r in ds):  # o que já entrou por toque ou ditado, para não lançar em dobro
+            out[p]["ja"] = {d: {c: v for c, v in (
+                ("habitos", [{x: h[x] for x in ("k", "ml", "h", "min", "nota", "txt") if x in h} for h in (data.get("habitos") or {}).get(d, [])]),
+                ("medidas", {x: data["health"].get(d, {})[x] for x in ("peso", "cintura") if x in data["health"].get(d, {})}),
+                ("treino", (data["treinos"].get(d) or {}).get("musc") or (data["treinos"].get(d) or {}).get("cardio"))) if v}
+                for d in sorted(dias)}
     print(json.dumps(out, ensure_ascii=False, separators=(",", ":")) if out else "{}")
     return 0
 

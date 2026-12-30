@@ -1,4 +1,4 @@
-/* Novidades da V2 no Dashboard: água com desfazer, última cafeína, treino protegido e avisos sobre a versão anterior.
+/* Novidades da V2 no Dashboard: água com desfazer, treino protegido e avisos sobre a versão anterior.
    (Reserva, esforço e "pode subir": treino.js. Separação do armazenamento: ambiente.js.) */
 (function(){
   var NOME={agua:'água',cafe:'café',chimarrao:'chimarrão',pre:'pré-treino',sono:'sono',dor:'dor',sintoma:'sintoma'};
@@ -13,7 +13,7 @@
     regs.forEach(function(r){if(r.t!=='habito'||vis[r.id])return;vis[r.id]=1;if(r.d===k&&!pr[r.id])a.push({k:r.k,ml:r.ml,h:r.h,src:r.id})});
     return a.filter(function(h){return !(rem[h.src]&&vis[h.src])}).map(function(h){h.botao=!!vis[h.src];return h});
   }
-  function descreve(h){return h.k==='agua'?litros(h.ml)+' de água':h.k==='sono'?'sono'+(h.nota?' '+h.nota:'')+(h.min?' '+Math.floor(h.min/60)+' h '+pad(h.min%60):''):h.txt?NOME[h.k]+': '+h.txt:NOME[h.k]+(h.h?' às '+h.h:'')}
+  function descreve(h){return h.k==='agua'?litros(h.ml)+' de água':h.k==='sono'?'sono'+(h.nota?' '+h.nota:'')+(h.min?' '+Math.floor(h.min/60)+' h '+pad(h.min%60):''):h.txt?NOME[h.k]+': '+h.txt:NOME[h.k]+(h.ml?' '+h.ml+' ml':'')+(h.h?' às '+h.h:'')}
   /* ditado sem comida: mostra o que foi entendido no lugar de "0 kcal" */
   V2.txtSrc=function(id){
     var o=[];Object.keys(DB.habitos||{}).forEach(function(d){DB.habitos[d].forEach(function(h){if(h.src===id)o.push(descreve(h))})});
@@ -48,17 +48,14 @@
   function dia(){
     var c=el('v2Dia');if(!V2.temAgua){c.hidden=true;return}c.hidden=false;
     var hs=doDia(keyOf(new Date())),ag=hs.filter(function(h){return h.k==='agua'}),ml=ag.reduce(function(a,h){return a+(h.ml||0)},0);
-    var cf=hs.filter(function(h){return h.k==='cafe'||h.k==='chimarrao'||h.k==='pre'}).sort(function(a,b){return (a.h||'')<(b.h||'')?-1:1}).pop();
     var ub=ag.filter(function(h){return h.botao}).pop();
-    c.innerHTML='<div class="v2d"><div><div class="lbl">Água hoje</div><div class="v2v">'+(ag.length?litros(ml):'sem registro')+'</div>'+(ub?'<button class="v2l" onclick="V2.desfazer(\''+esc(ub.src)+'\')">desfazer a última</button>':'')+'</div><button class="v2a" onclick="V2.agua()">+ 500 ml</button></div>'
-      +(V2.habitos?'<div class="v2c"><span>Última cafeína</span><b>'+(cf?esc(descreve(cf)):'sem registro')+'</b></div>'
-      +'<button class="v2l" onclick="V2.falar()">Falar: chimarrão, café, sono, dor</button>':'')+'<button class="v2l" style="display:block" onclick="V2.falarTreino()">Falar: como foi o treino</button>';
+    c.innerHTML='<div class="v2d"><div><div class="lbl">Água hoje</div><div class="v2v">'+(ag.length?litros(ml):'sem registro')+'</div>'+(ub?'<button class="v2l" onclick="V2.desfazer(\''+esc(ub.src)+'\')">desfazer a última</button>':'')+'</div><button class="v2a" onclick="V2.agua()">+ 500 ml</button></div>';
   }
   /* ---------- comentário do treino: o mesmo campo da dieta, na aba Treino ---------- */
   function notas(){
     var pr=DB.processados||{},rem={},vis={},a=[];
     var regs=((DB.recebidos||{}).registros||[]).filter(function(r){return !r.ignorar}).concat(fila().map(function(x){return x.p}));
-    regs.forEach(function(r){if(r.t==='remover')rem[r.ref]=1});
+    regs.forEach(function(r){if(r.t==='remover'&&(r.n==null||r.n.charAt(0)==='('))rem[r.ref]=1});  /* com nome de comida, tirou só o item */
     Object.keys(DB.notas||{}).forEach(function(d){DB.notas[d].forEach(function(n){vis[n.src]=1;a.push({d:d,txt:n.txt,dia:n.dia,src:n.src})})});
     regs.forEach(function(r){var t=r.t==='nota'?r.txt:r.t==='treino'?r.nota:'';if(!t||vis[r.id]||pr[r.id])return;vis[r.id]=1;a.push({d:r.d,txt:t,dia:r.dia,src:r.id})});
     return a.filter(function(n){return !rem[n.src]}).sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:0});
@@ -73,13 +70,11 @@
     var t=el('ntTxt'),x=t.value.trim();if(!x)return;t.value='';
     enviar({v:1,t:'nota',id:uid(),d:el('ntDia').value,txt:x.slice(0,600)});comentarios();
   };
-  V2.falarTreino=function(){go('train');setTrainTab('musc');var t=el('ntTxt');t.scrollIntoView({block:'center'});t.focus()};
   function dias(){
     var n=new Date(),h='';for(var i=0;i<7;i++){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i),k=keyOf(d),m=(treinoDia(k)||{}).musc;h+='<option value="'+k+'">'+(i===0?'Hoje':i===1?'Ontem':fmtD(k))+(m?' · '+esc(m):'')+'</option>'}
     var s=el('ntDia'),v=s.value;s.innerHTML=h;if(v)s.value=v;if(!s.value)s.selectedIndex=0;
   }
 
-  V2.falar=function(){go('diet');var t=el('ditTxt');t.scrollIntoView({block:'center'});t.focus()};
 
   /* ---------- treino protegido ---------- */
   function avisoTreino(now){
