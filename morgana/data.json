@@ -3384,6 +3384,32 @@
           "f": 11,
           "src": "my9z4j0qb0nprn"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (80 g)",
+          "k": 102,
+          "p": 2,
+          "c": 22,
+          "f": 0,
+          "src": "myadlj61ol4xsr"
+        },
+        {
+          "n": "Ovo cozido (90 g)",
+          "k": 125,
+          "p": 11,
+          "c": 0,
+          "f": 9,
+          "src": "myadlj61ol4xsr"
+        },
+        {
+          "n": "Frango grelhado (30 g)",
+          "k": 45,
+          "p": 9,
+          "c": 0,
+          "f": 1,
+          "src": "myadlj61ol4xsr"
+        }
       ]
     }
   },
@@ -4593,6 +4619,17 @@
       "d": "2026-12-30",
       "slot": null,
       "k": 0
+    },
+    "myadlj61ol4xsr": {
+      "d": "2026-12-30",
+      "slot": "almoco",
+      "k": 272,
+      "obs": "Calculei o ovo pelo peso (90 g, cerca de 2 ovos cozidos)."
+    },
+    "myadlxued2j0uo": {
+      "d": null,
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {
@@ -4801,10 +4838,10 @@
       "f": 27
     },
     "2026-12-30": {
-      "k": 425,
-      "p": 37,
-      "c": 41,
-      "f": 13
+      "k": 697,
+      "p": 59,
+      "c": 63,
+      "f": 23
     }
   },
   "habitos": {
@@ -4840,6 +4877,12 @@
         "ml": 500,
         "h": "13:54",
         "src": "myadkc45049hyx"
+      },
+      {
+        "k": "chimarrao",
+        "ml": 700,
+        "h": "13:55",
+        "src": "myadlxued2j0uo"
       }
     ]
   },
