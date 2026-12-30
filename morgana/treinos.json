@@ -2695,10 +2695,34 @@
       "cintura": 83.0,
       "recebido": "2026-12-30T09:09",
       "via": "reserva"
+    },
+    {
+      "t": "nota",
+      "id": "my9z1w8tqryo0z",
+      "d": "2026-12-30",
+      "txt": "Hoje foi cardio, fiz uma caminhada acelerada, no qual já deu para transpirar, situação que não ocorre geralmente. O objetivo principal era correr, porém estou me sentido pesada.",
+      "recebido": "2026-12-30T10:08",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "my9z1zikwyhoqe",
+      "ref": "my8ur7bmwfg17y",
+      "recebido": "2026-12-30T10:08",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9z4j0qb0nprn",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T07:10",
+      "texto": "Café da manhã: 200 ml de água de coco, 1 dose de whey, 1 dose de psyllium e uma banana.\n\nUm café preto 60ml e 2 ovos mexidos",
+      "recebido": "2026-12-30T10:10",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798621747
+  "ultimoRelay": 1798625403
 }

@@ -4520,6 +4520,16 @@
       "slot": null,
       "k": 0,
       "obs": "Ditado de alimento não lançado: Morgana autorizou só água."
+    },
+    "my9z1w8tqryo0z": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "my9z1zikwyhoqe": {
+      "d": null,
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {
@@ -4757,10 +4767,10 @@
     ]
   },
   "notas": {
-    "2026-12-29": [
+    "2026-12-30": [
       {
-        "txt": "Sigo no meu ciclo me sentindo meio indisposta",
-        "src": "my8ur7bmwfg17y"
+        "txt": "Hoje foi cardio, fiz uma caminhada acelerada, no qual já deu para transpirar, situação que não ocorre geralmente. O objetivo principal era correr, porém estou me sentido pesada.",
+        "src": "my9z1w8tqryo0z"
       }
     ]
   }
