@@ -3378,6 +3378,11 @@
     "2026-12-26": {
       "peso": 62.15,
       "fonte": "app"
+    },
+    "2026-12-30": {
+      "peso": 61.3,
+      "cintura": 83.0,
+      "fonte": "app"
     }
   },
   "dobras": [
@@ -4493,6 +4498,11 @@
       "slot": null,
       "k": 0,
       "obs": "Fora do escopo autorizado pela Morgana (só água); não lançado."
+    },
+    "my9wpkyay473ku": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {

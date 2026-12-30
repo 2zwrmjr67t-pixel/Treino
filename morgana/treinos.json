@@ -2659,10 +2659,28 @@
       "texto": "Lanche da manhã: Chimarrão 700ml",
       "recebido": "2026-12-30T00:39",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9wo59e8syxxj",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T06:01",
+      "texto": "Janta: 65g arroz \n130g frango",
+      "recebido": "2026-12-30T09:01",
+      "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "my9wpkyay473ku",
+      "d": "2026-12-30",
+      "peso": 61.3,
+      "cintura": 83.0,
+      "recebido": "2026-12-30T09:02",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798591164
+  "ultimoRelay": 1798621346
 }
