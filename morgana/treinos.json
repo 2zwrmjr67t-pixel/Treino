@@ -2641,10 +2641,88 @@
       "texto": "Lanche da tarde: café preto, 2 bombons da cacau show (cada com 8g)",
       "recebido": "2026-12-29T19:48",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9eq0c1l3r2h4",
+      "d": "2026-12-29",
+      "ts": "2026-12-29T21:38",
+      "texto": "Janta: 65g arroz\n130g frango",
+      "recebido": "2026-12-30T00:38",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9eqod8aq1v4z",
+      "d": "2026-12-29",
+      "ts": "2026-12-29T21:39",
+      "texto": "Lanche da manhã: Chimarrão 700ml",
+      "recebido": "2026-12-30T00:39",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9wo59e8syxxj",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T06:01",
+      "texto": "Janta: 65g arroz \n130g frango",
+      "recebido": "2026-12-30T09:01",
+      "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "my9wpkyay473ku",
+      "d": "2026-12-30",
+      "peso": 61.3,
+      "cintura": 83.0,
+      "recebido": "2026-12-30T09:02",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9wuxfj2co5yt",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T06:06",
+      "texto": "Janta de ontem 65 g de arroz e 120 de frango",
+      "recebido": "2026-12-30T09:06",
+      "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "my9wy644zjgmio",
+      "d": "2026-12-30",
+      "peso": 61.3,
+      "cintura": 83.0,
+      "recebido": "2026-12-30T09:09",
+      "via": "reserva"
+    },
+    {
+      "t": "nota",
+      "id": "my9z1w8tqryo0z",
+      "d": "2026-12-30",
+      "txt": "Hoje foi cardio, fiz uma caminhada acelerada, no qual já deu para transpirar, situação que não ocorre geralmente. O objetivo principal era correr, porém estou me sentido pesada.",
+      "recebido": "2026-12-30T10:08",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "my9z1zikwyhoqe",
+      "ref": "my8ur7bmwfg17y",
+      "recebido": "2026-12-30T10:08",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9z4j0qb0nprn",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T07:10",
+      "texto": "Café da manhã: 200 ml de água de coco, 1 dose de whey, 1 dose de psyllium e uma banana.\n\nUm café preto 60ml e 2 ovos mexidos",
+      "recebido": "2026-12-30T10:10",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798573696
+  "ultimoRelay": 1798625403
 }

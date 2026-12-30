@@ -1,4 +1,5 @@
 {
+ "autor": "Prumo",
  "semana": "2026-W52",
  "periodo": [
   "2026-12-21",
@@ -6,27 +7,22 @@
  ],
  "gerado": "2026-12-29",
  "joao": {
-  "conclusao": "A proteína sobrou, mas a qualidade da dieta foi ruim, Posterior ficou de fora de novo e o sono foi curto.",
+  "conclusao": "Proteína sobra. O que segura o teu resultado é Posterior, carboidrato e sono.",
   "resumo": [
-   "Foi uma semana de esforço mal distribuído. O básico está de pé: dieta registrada todos os dias, 210 g por dia de proteína e 4 de 5 treinos feitos. O que falta está nos lugares de sempre: carboidrato, hortaliça no prato, treino de perna e horas de sono.",
-   "Na dieta, os dois erros são de rotina. O presunto entra no café por hábito, e o lanche das dez some por falta dele. Trocar o presunto por ovo e retomar o lanche melhora a qualidade e, pela estimativa, cobre a energia que faltou: 277 kcal por dia.",
-   "No treino, a prioridade é Posterior. Em Peito e Pernas falta registro: hoje não dá para saber se a carga estagnou. E o sono curto, 6 h 47 por noite, pode estar pesando em tudo isso, mas uma semana medida ainda é pouco para afirmar."
+   "A base está de pé: dieta registrada todos os dias, 210 g por dia de proteína e 4 de 5 treinos. Só que o objetivo é crescer perna, e a semana trabalhou contra isso em três frentes: faltou energia, faltou Posterior e faltou cama.",
+   "A energia ficou 277 kcal por dia abaixo da meta, e o buraco tem endereço: o lanche das dez apareceu em 0 de 7 dias. Mais carne não resolve, porque proteína já sobra. O conserto é carboidrato leve no meio da manhã, sem mexer no almoço.",
+   "No treino, Posterior foi feito em 2 de 5 semanas. É a única mudança que vale para já. Lanche e hortaliça começam em 04/01, e o presunto sai depois. Duas mudanças por vez, para pegar."
   ],
   "foi_bem": [
    "Dieta registrada em 7 de 7 dias.",
    "Proteína em 210 g por dia, com o piso atingido em 6 de 7 dias.",
-   "Puxada articulada: 100 kg → 120 kg, por enquanto em uma das séries."
+   "Costas e Ombros andaram: remada baixa 60 kg → 70 kg."
   ],
   "falhou": [
    {
-    "o_que": "Posterior sem registro. A sexta foi Natal, mas Costas entrou no sábado.",
+    "o_que": "Posterior sem registro. A sexta foi Natal, e o sábado ficou com Costas.",
     "numero": "feito em 2 de 5 semanas",
     "meta": "toda semana"
-   },
-   {
-    "o_que": "Embutido todo santo dia e nenhuma hortaliça contada.",
-    "numero": "7 de 7 dias",
-    "meta": "até metade dos dias"
    },
    {
     "o_que": "Energia abaixo da meta, por falta de carboidrato: 107 g por dia a menos.",
@@ -34,44 +30,49 @@
     "meta": "3.550 kcal"
    },
    {
-    "o_que": "Sono curto: só 3 de 7 noites chegaram à meta.",
+    "o_que": "Nenhuma hortaliça contada na semana.",
+    "numero": "0 de 7 dias",
+    "meta": "todo dia"
+   },
+   {
+    "o_que": "Sono curto: a meta saiu em 3 de 7 noites.",
     "numero": "6 h 47 por noite",
     "meta": "7 h ou mais"
    }
   ],
   "recomendacao": {
-   "acao": "Fazer Posterior antes de Costas. Se a academia não abrir na sexta, 01/01, ele passa para sábado e Costas sai da semana.",
-   "motivo": "É o grupo que mais falha, feito em 2 de 5 semanas, e o objetivo é crescer perna.",
+   "acao": "Posterior na sexta, 01/01. Academia fechada: Posterior no sábado, e Costas sai da semana.",
+   "motivo": "É o grupo que mais falha, feito em 2 de 5 semanas, e é o que mais pesa no objetivo de crescer perna.",
    "prazo": "até domingo, 03/01",
    "quando_parar": "Depois de duas semanas seguidas com Posterior feito."
   },
   "temas": {
    "sono": {
-    "critica": "A média engana. O problema é a irregularidade: da noite mais curta, 5 h 50 em 24/12, à mais longa, 7 h 48, são quase duas horas de diferença. O fim de semana está pagando a conta dos dias úteis.",
-    "faca": "De domingo a quinta, deitar 30 minutos mais cedo. Vale mais do que dormir até tarde no sábado."
+    "critica": "A média esconde a oscilação: de 5 h 50 em 24/12 a 7 h 48. São quase duas horas entre a pior e a melhor noite. Uma semana com Natal no meio ainda é pouco para falar em rotina, mas não chega para quem quer crescer.",
+    "faca": "Deitar às 22h15 em pelo menos 5 noites por semana. Última cafeína até 16h15, chimarrão incluído."
    },
    "dieta": {
-    "critica": "O lanche das dez e a vitamina da noite, que estão no plano, não apareceram nenhuma vez na semana. É daí que vem o buraco de carboidrato. Proteína não é problema: já sobra, então mais carne não resolve.",
-    "faca": "Retomar o lanche das 10h todos os dias: água de coco, banana e mais uma fruta. O almoço fica como está."
+    "critica": "Lanche da manhã em 0 de 7 dias, ceia em 0 de 7 dias. O dia concentra tudo em café, almoço e jantar, e o carboidrato fica em 373 g por dia. Não é falta de fome no almoço que resolve isso, é uma refeição que some.",
+    "faca": "A partir de 04/01, lanche das 10h todos os dias: água de coco, banana e mais uma fruta. O almoço fica como está."
    },
    "qualidade": {
-    "critica": "É o pior ponto da semana. O presunto do pão entrou em 7 de 7 dias, e em 5 de 7 dias foi o único embutido. Ainda vieram pizza de calabresa e cachorro-quente. Verde, só o alho-poró de um risoto. Proteína alta não compensa isso.",
-    "faca": "Café: 2 ovos no lugar do presunto, com o mesmo pão e queijo (cerca de 100 kcal a mais, e a energia está em falta). Jantar: 100 g de hortaliça cozida com azeite, como abobrinha, brócolis ou cenoura."
+    "critica": "Embutido em 7 de 7 dias, quase sempre no pão do café. Hortaliça contada, nenhuma: só o alho-poró do risoto de Natal. Os dois são hábito, não exceção de festa.",
+    "faca": "A partir de 04/01, 100 g de abobrinha, brócolis ou cenoura no jantar, com azeite. A partir de 18/01, 2 ovos no lugar do presunto em metade dos dias."
    },
    "treino": {
-    "critica": "Não faltou treino, faltou ordem. Havia sessão no sábado e ela foi para Costas, que já estava em dia. Posterior foi feito em 2 de 5 semanas: para quem quer perna, é o furo que mais custa.",
-    "faca": "Posterior primeiro, Costas depois. Se só couber um dos dois, é Posterior."
+    "critica": "Havia uma sessão no sábado, e ela foi para Costas, que já estava em dia. Não faltou treino, faltou prioridade.",
+    "faca": "Semana de quatro treinos: sai Costas, nunca Posterior."
    },
    "cargas": {
-    "critica": "Costas e Ombros andaram. Peito e Pernas repetiram quase tudo pela terceira sessão: ou estagnou, ou o app copiou a carga anterior e ninguém corrigiu. Sem anotar repetições, não dá para separar uma coisa da outra.",
-    "faca": "Rosca martelo e face pull: próxima carga, se sobrarem 2 repetições na última série. Em Peito e Pernas, anotar carga e repetições de cada série."
+    "critica": "Face pull e rosca martelo chegaram ao topo das repetições, mas sem dizer quantas sobraram. Peito e Pernas repetem a carga, e não dá para saber se é estagnação ou se o app copiou a anterior. A puxada subiu antes de fechar as séries na mesma carga.",
+    "faca": "Cargas mantidas. Na última série, anotar quantas repetições ainda dava. Com 2 ou mais e tudo completo, sobe um degrau: face pull e rosca martelo são os primeiros. Puxada: 4 séries na mesma carga."
    },
    "corpo": {
-    "critica": "Sem balança, a discussão de calorias é no escuro: não dá para saber se a energia da semana foi pouca ou suficiente. É a lacuna mais barata de resolver.",
-    "faca": "Pesar segunda, quarta e sexta, em jejum, e medir a cintura uma vez nesta semana."
+    "critica": "Semana sem balança e cintura sem medida há 36 dias. Sem isso, qualquer ajuste de calorias seria chute, e por isso a meta não muda agora.",
+    "faca": "Pesar segunda, quarta e sexta, em jejum. Cintura uma vez até 03/01."
    }
   },
-  "status_anterior": "Posterior e energia abaixo da meta se repetiram. A energia, porém, melhorou.",
+  "status_anterior": "Posterior e energia abaixo da meta se repetiram. A energia melhorou.",
   "confianca": "média",
   "dados_faltando": [
    "nenhuma pesagem",
@@ -81,64 +82,60 @@
   ]
  },
  "morgana": {
-  "conclusao": "Pernas e superiores foram todos feitos, mas a proteína ficou longe do mínimo e o embutido virou rotina.",
+  "conclusao": "Treino em dia. O que falta está na comida: proteína à tarde e dias mais parecidos entre si.",
   "resumo": [
-   "O treino foi o melhor da semana: pernas e superiores saíram todos, e Costas subiu de carga. A comida não acompanhou. A proteína ficou em 97 g por dia, e o total variou demais de um dia para o outro.",
-   "O caminho é curto, porque quase tudo se resolve em duas refeições. À tarde, um whey cobre quase toda a proteína que falta. No café, ovo no lugar do presunto reduz o embutido. Uma mudança por vez, começando pela tarde.",
-   "Nas cargas, as pernas estão paradas, e alguns exercícios parecem prontos para subir. Do corpo, ainda não dá para falar em tendência: faltou uma pesagem na semana."
+   "O treino foi o melhor da semana: pernas e superiores saíram duas vezes cada, e Costas subiu de carga. Core é opcional, então não conta como falta.",
+   "A comida não acompanhou. A proteína ficou em 97 g por dia, e a energia foi de 1.109 kcal a 1.808 kcal. Os dias muito baixos incomodam mais do que os altos, porque atrapalham o músculo que o treino está construindo.",
+   "Uma mudança só, e ela resolve quase tudo: proteína no lanche da tarde. Nada de cortar calorias. O embutido vem depois, a partir de 04/01, sempre como troca."
   ],
   "foi_bem": [
-   "Sessões feitas: 4 de 5. Faltou só Core & mobilidade.",
+   "Pernas e superiores: as quatro sessões principais feitas.",
    "Dieta registrada em 7 de 7 dias.",
    "Remada unilateral: 12 kg → 14 kg. Puxada neutra: 35 kg → 40 kg."
   ],
   "falhou": [
    {
-    "o_que": "Proteína abaixo do mínimo, que só foi atingido em 1 de 7 dias.",
+    "o_que": "Proteína abaixo do mínimo, atingido em 1 de 7 dias.",
     "numero": "97 g por dia",
     "meta": "mínimo 125 g"
    },
    {
-    "o_que": "Energia irregular, de 1.109 kcal a 1.808 kcal.",
+    "o_que": "Dias com energia baixa demais, o menor com 1.109 kcal.",
     "numero": "2 de 7 dias",
     "meta": "nenhum abaixo de 1.400 kcal"
    },
    {
-    "o_que": "Embutido quase todo dia, e hortaliça em só 1 de 7 dias.",
+    "o_que": "Embutido quase todo dia, em geral no pão da manhã.",
     "numero": "6 de 7 dias",
     "meta": "até metade dos dias"
-   },
-   {
-    "o_que": "Hip thrust parado, como as outras cargas de perna. O app pode ter repetido a carga anterior: confirmar.",
-    "numero": "4 sessões com a mesma carga"
    }
   ],
   "recomendacao": {
-   "acao": "Pôr cerca de 25 g de proteína no lanche da tarde, todos os dias: 1 scoop de whey com água de coco, por exemplo. Em dia de pipoca ou doce, ele substitui uma parte.",
-   "motivo": "A tarde é o ponto mais fraco, com 6 g por dia, e a proteína vem antes de mexer nas calorias.",
+   "acao": "1 scoop de whey com água de coco no lanche da tarde, todos os dias. Em dia de pipoca ou doce, ele entra no lugar de uma parte.",
+   "motivo": "A tarde soma 6 g por dia de proteína: é o ponto mais fraco e o mais fácil de resolver.",
    "prazo": "até domingo, 03/01",
-   "quando_parar": "Se a média da semana passar de 1.700 kcal por dia."
+   "quando_parar": "Se a média da semana passar de 1.700 kcal por dia, ou se preferires outra opção."
   },
   "temas": {
    "dieta": {
-    "critica": "O total médio engana: a semana foi de 1.109 kcal a 1.808 kcal. E falta proteína onde é mais fácil pôr: a tarde inteira somou 6 g por dia, em geral com pipoca, fruta ou doce no lugar dela.",
-    "faca": "1 scoop de whey com água de coco à tarde, todos os dias. Sozinho, cobre quase toda a falta de proteína."
+    "critica": "A média, 1.524 kcal por dia, parece quase certa, mas 2 de 7 dias ficaram abaixo do mínimo. E a tarde quase não tem proteína: em geral é pipoca, fruta ou iogurte.",
+    "faca": "Whey à tarde todos os dias e nenhum dia abaixo de 1.400 kcal. A meta segue 1.600 a 1.700, sem corte."
    },
    "qualidade": {
-    "critica": "Presunto ou salame no pão da manhã em 5 de 7 dias, e em 4 de 7 dias foi o único embutido do dia. Verde na semana inteira, só o pepino de segunda. São dois hábitos pequenos, e o primeiro se resolve no café.",
-    "faca": "Pão da manhã com 1 ovo no lugar do presunto: menos embutido e mais proteína de uma vez. Depois que isso pegar, uma hortaliça cozida no jantar."
+    "critica": "Presunto ou salame no pão da manhã em 5 de 7 dias. É um hábito pequeno, e a troca ainda ajuda na proteína.",
+    "faca": "A partir de 04/01, de segunda a sexta, 1 ovo no lugar do presunto. Hortaliça vem depois que isso pegar."
    },
    "treino": {
-    "critica": "Semana forte: as duas sessões de pernas e as duas de superiores saíram. Core & mobilidade é o que sempre sobra, feito em 1 de 5 semanas. Se nunca cabe num dia próprio, o problema é o formato, não a disciplina.",
-    "faca": "Core em 10 minutos no fim de um treino de superiores, em vez de um dia separado."
+    "critica": "As quatro sessões que importam saíram. Core & mobilidade não apareceu, e tudo bem.",
+    "faca": "Inferiores B na quinta, 31/12, e Superiores B na sexta. Academia fechada: Superiores B no sábado, só se quiser."
    },
    "cargas": {
-    "critica": "Costas subiu, mas as pernas estão na mesma carga há quatro sessões. Búlgaro, panturrilha, supino inclinado e crucifixo inverso já chegaram ao topo das repetições: a carga ficou leve para eles, a menos que o app tenha repetido o número.",
-    "faca": "Subir para a menor carga seguinte no búlgaro e na panturrilha. Se as repetições caírem demais, voltar uma."
+    "critica": "Costas subiu. As pernas repetem a carga há várias sessões, e búlgaro e panturrilha já chegaram ao topo das repetições. Pode haver folga, mas falta anotar quantas ainda dava.",
+    "faca": "Cargas mantidas por enquanto. Na última série, anotar quantas repetições ainda dava. Com 1 ou 2, sobe na próxima. Com nenhuma, repete."
    },
    "corpo": {
     "critica": "Foram 2 pesagens: falta uma para a média valer. A cintura está sem medida há 36 dias, e ela diz mais do que a balança nesta fase.",
-    "faca": "Pesar 3 vezes, em jejum, e medir a cintura uma vez nesta semana."
+    "faca": "Cintura até 04/01, em jejum, e 3 pesagens por semana."
    }
   },
   "status_anterior": "Proteína abaixo do mínimo e dias de energia muito baixa se repetiram.",

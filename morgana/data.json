@@ -3286,6 +3286,50 @@
           "f": 0,
           "src": "my8llmomilvpmi"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (65 g)",
+          "k": 83,
+          "p": 2,
+          "c": 18,
+          "f": 0,
+          "src": "my949uag8oukb1"
+        },
+        {
+          "n": "Frango grelhado (130 g)",
+          "k": 215,
+          "p": 40,
+          "c": 0,
+          "f": 5,
+          "src": "my949uag8oukb1"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Iogurte Nestlé integral com lascas de limão (90 g) [est.]",
+          "k": 65,
+          "p": 3,
+          "c": 7,
+          "f": 3,
+          "src": "my94b8b2nx8h5h"
+        },
+        {
+          "n": "Café preto [est.]",
+          "k": 2,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "my94cacwe4ljih"
+        },
+        {
+          "n": "Bombom Cacau Show (2 un., 16 g) [est.]",
+          "k": 87,
+          "p": 1,
+          "c": 9,
+          "f": 5,
+          "src": "my94cacwe4ljih"
+        }
       ]
     }
   },
@@ -3333,6 +3377,11 @@
     },
     "2026-12-26": {
       "peso": 62.15,
+      "fonte": "app"
+    },
+    "2026-12-30": {
+      "peso": 61.3,
+      "cintura": 83.0,
       "fonte": "app"
     }
   },
@@ -4424,16 +4473,60 @@
       "k": 0
     },
     "my949uag8oukb1": {
-      "d": null,
-      "slot": null,
-      "k": 0
+      "d": "2026-12-29",
+      "slot": "almoco",
+      "k": 298
     },
     "my94b8b2nx8h5h": {
+      "d": "2026-12-29",
+      "slot": "lt",
+      "k": 65
+    },
+    "my94cacwe4ljih": {
+      "d": "2026-12-29",
+      "slot": "lt",
+      "k": 89
+    },
+    "my9eq0c1l3r2h4": {
       "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "Fora do escopo autorizado pela Morgana (só água); não lançado."
+    },
+    "my9eqod8aq1v4z": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "Fora do escopo autorizado pela Morgana (só água); não lançado."
+    },
+    "my9wpkyay473ku": {
+      "d": "2026-12-30",
       "slot": null,
       "k": 0
     },
-    "my94cacwe4ljih": {
+    "my9wy644zjgmio": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "my9wo59e8syxxj": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "Ditado de alimento não lançado: Morgana autorizou só água."
+    },
+    "my9wuxfj2co5yt": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "Ditado de alimento não lançado: Morgana autorizou só água."
+    },
+    "my9z1w8tqryo0z": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "my9z1zikwyhoqe": {
       "d": null,
       "slot": null,
       "k": 0
@@ -4639,10 +4732,10 @@
       "f": 42
     },
     "2026-12-29": {
-      "k": 426,
-      "p": 35,
-      "c": 53,
-      "f": 9
+      "k": 878,
+      "p": 81,
+      "c": 87,
+      "f": 22
     }
   },
   "habitos": {
@@ -4674,10 +4767,10 @@
     ]
   },
   "notas": {
-    "2026-12-29": [
+    "2026-12-30": [
       {
-        "txt": "Sigo no meu ciclo me sentindo meio indisposta",
-        "src": "my8ur7bmwfg17y"
+        "txt": "Hoje foi cardio, fiz uma caminhada acelerada, no qual já deu para transpirar, situação que não ocorre geralmente. O objetivo principal era correr, porém estou me sentido pesada.",
+        "src": "my9z1w8tqryo0z"
       }
     ]
   }

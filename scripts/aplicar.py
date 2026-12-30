@@ -122,6 +122,9 @@ def aplicar(entrada, dry=False):
             if not isinstance(itens, list) or len(itens) > MAX_ITENS:
                 erros.append(f"{pessoa}/{rid}: itens deve ser lista com até {MAX_ITENS}")
                 continue
+            if not itens and not (e.get("medidas") or e.get("habitos") or e.get("obs")):
+                erros.append(f"{pessoa}/{rid}: nada lançado e sem obs; lance os itens ou diga em obs por que não")
+                continue
             ts_d = date.fromisoformat(dit[rid]["ts"][:10])
             for i, it in enumerate(itens):
                 msg = validar_item(it, ts_d)

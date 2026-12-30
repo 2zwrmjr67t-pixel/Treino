@@ -31,10 +31,10 @@
     a.push(!r.treinos.feitos&&!r.curso?'nenhum treino foi registrado':f.length?lista(f)+(f.length>1?' ficaram':' ficou')+' sem registro':r.curso?'nenhum treino ficou para trás até aqui':ela()?'todas as sessões foram feitas':'todos os grupos foram treinados');
     return a.join(', e ')+'.';
   }
-  function analise(r,T,a){
-    if(!a)return '<section class="ag so" id="b-analise"><div><p class="rot">Resumo de '+PESSOAS[quem].nome+'</p><h2>'+esc(frase(r,T))+'</h2></div><p class="pe">'+(r.curso?'Semana em andamento: as médias vão até ontem. A análise do agente sai na segunda, às 10h.':'A leitura do agente desta semana não saiu. Esta frase vem direto dos registros.')+'</p></section>';
+  function analise(r,T,a,j){
+    if(!a)return '<section class="ag so" id="b-analise"><div><p class="rot">Resumo de '+PESSOAS[quem].nome+'</p><h2>'+esc(frase(r,T))+'</h2></div><p class="pe">'+(r.curso?'Semana em andamento: as médias vão até ontem. A leitura do Prumo sai depois que a semana fecha, quando vocês autorizam.':'O Prumo ainda não leu esta semana. Esta frase vem direto dos registros.')+'</p></section>';
     var rec=a.recomendacao||{};
-    return '<section class="ag" id="b-analise"><div><p class="rot">Agente</p><h2>'+esc(a.conclusao)+'</h2>'+(a.resumo?'<div class="rs">'+a.resumo.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>':'')+'</div>'
+    return '<section class="ag" id="b-analise"><div><p class="rot">'+(j&&j.autor?esc(j.autor)+' · leitura de '+dm(j.gerado):'Agente')+'</p><h2>'+esc(a.conclusao)+'</h2>'+(a.resumo?'<div class="rs">'+a.resumo.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>':'')+'</div>'
       +'<aside><p class="rot">Para a próxima semana</p><p class="acao">'+esc(rec.acao||'Não mudar nada.')+'</p>'+(rec.motivo?'<p>'+esc(rec.motivo)+'</p>':'')+(rec.prazo?'<p><small>Prazo: '+esc(rec.prazo)+'</small></p>':'')+(rec.quando_parar?'<p><small>Quando parar: '+esc(rec.quando_parar)+'</small></p>':'')+'</aside>'
       +'<div class="par"><div><h3>O que foi bem</h3><ul>'+(a.foi_bem||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><h3>Onde falhou</h3><ul>'
       +(a.falhou||[]).map(function(x){return '<li>'+esc(x.o_que)+(x.numero!=null?'<small>'+esc(x.numero)+(x.meta!=null?', meta: '+esc(x.meta):'')+'</small>':'')+'</li>'}).join('')+'</ul></div></div>'
@@ -126,11 +126,12 @@
   }
 
   /* ---------- a leitura, linha a linha: frase calculada + a prova ao lado ---------- */
+  var AUTOR='Agente'; /* quem assinou a leitura na tela */
   var TEMAS={}; /* críticas escritas pelo agente para a semana na tela */
   function ln(id,t,sub,st,frases,prova,lado){
     var a=TEMAS[id.slice(2)];
     return '<section class="ln'+(lado?' com':'')+'" id="'+id+'"><header><h2>'+t+'</h2>'+(st?selo(st):'')+(sub?'<p>'+sub+'</p>':'')+'</header><div class="tx"><p class="fr">'+frases.filter(Boolean).join(' ')+'</p>'
-      +(a?'<div class="cr"><p><b>Agente</b>'+esc(a.critica)+'</p>'+(a.faca?'<p><b>O que fazer</b>'+esc(a.faca)+'</p>':'')+'</div>':'')+'</div>'+(lado?'<div class="ld">'+lado+'</div>':'')+(prova?'<div class="pv">'+prova+'</div>':'')+'</section>';
+      +(a?'<div class="cr"><p><b>'+esc(AUTOR)+'</b>'+esc(a.critica)+'</p>'+(a.faca?'<p><b>O que fazer</b>'+esc(a.faca)+'</p>':'')+'</div>':'')+'</div>'+(lado?'<div class="ld">'+lado+'</div>':'')+(prova?'<div class="pv">'+prova+'</div>':'')+'</section>';
   }
   function med(n,v,a,b,txt){if(v==null)return '';var mx=Math.max(v,b)*1.06;return '<div class="med"><p><span>'+n+'</span><b>'+num(v)+' g</b></p><i><s style="width:'+v/mx*100+'%"></s><u style="left:'+a/mx*100+'%"></u></i><small>'+txt+'</small></div>'}
   function fx(t,v,s){return '<div><dt>'+t+'</dt><dd>'+v+'</dd>'+(s?'<small>'+s+'</small>':'')+'</div>'}
@@ -289,8 +290,8 @@
     var a=K.semana(O,K.soma(seg,-7),HOJE);
     if(!O.analises[r.iso])O.analises[r.iso]=r.curso?Promise.resolve(null):json('../analises/'+r.iso+'.json').catch(function(){return null});
     O.analises[r.iso].then(function(j){
-      if(meu!==pedido)return;TEMAS=j&&j[quem]&&j[quem].temas||{};
-      por(analise(r,T,j&&j[quem])+cartoes(metricas(r,a,T),r,T)+'<div class="bl lns">'+(ela()?'':linhaSono(r,a))+linhaDieta(r,a,T)+linhaQualidade(r)+linhaTreino(r,a,T)+cargas(r)+linhaCorpo(r)+(ela()&&!r.agua?'':linhaHabitos(r,a))+'</div>'+ladoALado(r,a)+lacunas(r)+'<footer>O painel só lê: nada é lançado aqui. Calorias e porções são estimadas. Não substitui avaliação médica.</footer>');
+      if(meu!==pedido)return;TEMAS=j&&j[quem]&&j[quem].temas||{};AUTOR=j&&j.autor||'Agente';
+      por(analise(r,T,j&&j[quem],j)+cartoes(metricas(r,a,T),r,T)+'<div class="bl lns">'+(ela()?'':linhaSono(r,a))+linhaDieta(r,a,T)+linhaQualidade(r)+linhaTreino(r,a,T)+cargas(r)+linhaCorpo(r)+(ela()&&!r.agua?'':linhaHabitos(r,a))+'</div>'+ladoALado(r,a)+lacunas(r)+'<footer>O painel só lê: nada é lançado aqui. Calorias e porções são estimadas. Não substitui avaliação médica.</footer>');
     });
   }
 

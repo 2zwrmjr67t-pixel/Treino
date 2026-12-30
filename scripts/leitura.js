@@ -69,8 +69,9 @@ function gravar(arq,subst){
   const e=[],ent=JSON.parse(fs.readFileSync(arq,'utf8'));
   if(!/^\d{4}-\d\d-\d\d$/.test(ent.segunda||'')||C.segunda(ent.segunda)!==ent.segunda)return['segunda: use a data da segunda-feira da semana, AAAA-MM-DD'];
   if(C.soma(ent.segunda,6)>=HOJE)return['a semana ainda não terminou'];
-  Object.keys(ent).forEach(k=>{if(!['segunda','joao','morgana'].includes(k))e.push('campo desconhecido: '+k)});
-  const iso=C.iso(ent.segunda),out={semana:iso,periodo:[ent.segunda,C.soma(ent.segunda,6)],gerado:HOJE};
+  Object.keys(ent).forEach(k=>{if(!['segunda','autor','joao','morgana'].includes(k))e.push('campo desconhecido: '+k)});
+  if(ent.autor!=null&&ent.autor!=='Prumo')e.push('autor: só "Prumo", e só quando ele escreveu com as regras da pasta dele');
+  const iso=C.iso(ent.segunda),out={...(ent.autor?{autor:ent.autor}:{}),semana:iso,periodo:[ent.segunda,C.soma(ent.segunda,6)],gerado:HOJE};
   for(const q in BASE){
     const a=ent[q];if(!a||typeof a!=='object'){e.push(q+': bloco ausente');continue}
     const {ch,falta,fraco,temas}=indicadores(q,ent.segunda);

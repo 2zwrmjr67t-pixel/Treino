@@ -5816,6 +5816,58 @@
           "f": 7,
           "src": "my8sxs2o5xbkvi"
         }
+      ],
+      "janta": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "my9bwrqo00j1po"
+        },
+        {
+          "n": "Frango grelhado (220 g)",
+          "k": 363,
+          "p": 68,
+          "c": 0,
+          "f": 9,
+          "src": "my9bwpoaymvad0"
+        },
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "my9bwpoaymvad0"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (200 g)",
+          "k": 330,
+          "p": 62,
+          "c": 0,
+          "f": 8,
+          "src": "my9bwpoaymvad0"
+        },
+        {
+          "n": "Arroz branco cozido (230 g)",
+          "k": 294,
+          "p": 7,
+          "c": 64,
+          "f": 0,
+          "src": "my9bwpoaymvad0"
+        },
+        {
+          "n": "Cuca caseira de doce de leite (70 g) [est.]",
+          "k": 240,
+          "p": 4,
+          "c": 35,
+          "f": 9,
+          "src": "my9bwpoaymvad0"
+        }
       ]
     }
   },
@@ -6121,6 +6173,10 @@
     },
     "2026-12-28": {
       "peso": 78.35,
+      "fonte": "app"
+    },
+    "2026-12-30": {
+      "peso": 77.9,
       "fonte": "app"
     }
   },
@@ -6530,10 +6586,10 @@
       "f": 83
     },
     "2026-12-29": {
-      "k": 1005,
-      "p": 73,
-      "c": 133,
-      "f": 17
+      "k": 2995,
+      "p": 254,
+      "c": 363,
+      "f": 49
     }
   },
   "avaliacoesProf": [
@@ -6736,6 +6792,10 @@
     "2026-12-29": {
       "musc": "Pernas",
       "esforco": 4
+    },
+    "2026-12-30": {
+      "musc": "Ombros",
+      "esforco": 3
     }
   },
   "exames": [
@@ -7854,6 +7914,57 @@
       "d": "2026-12-29",
       "slot": null,
       "k": 0
+    },
+    "my9bux1mjozt6n": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my9buxppsghcb0": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my9buzn4vt2c63": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my9bv08fv58ccw": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 0
+    },
+    "my9bwrqo00j1po": {
+      "d": "2026-12-29",
+      "slot": "janta",
+      "k": 481
+    },
+    "my9bwpoaymvad0": {
+      "d": "2026-12-29",
+      "slot": null,
+      "k": 1509,
+      "obs": "Trecho 'adidas de leite caseira' não identificado: não lançado (informar o que foi, para lançar). Chimarrão retroativo sem hora: h omitido; ~300 ml não registrado (sem campo de quantidade). 'Sem dores ou sintomas' e 'treinei pernas' não lançados. Cuca: quantidade estimada como 1 pedaço de 70 g."
+    },
+    "my9wysfsvyugci": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "my9ynky9tjw43k": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "my9yozkjwobviz": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
+    },
+    "my9yx1e45pkbx5": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
     }
   },
   "habitos": {
@@ -7971,6 +8082,55 @@
         "profundo": 31,
         "h0": "23:36",
         "src": "watch-2026-12-29"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "20:18",
+        "src": "my9bux1mjozt6n"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "20:18",
+        "src": "my9buxppsghcb0"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "20:18",
+        "src": "my9buzn4vt2c63"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "20:18",
+        "src": "my9bv08fv58ccw"
+      },
+      {
+        "k": "chimarrao",
+        "src": "my9bwpoaymvad0"
+      },
+      {
+        "k": "sono",
+        "nota": "bem",
+        "src": "my9bwpoaymvad0"
+      }
+    ],
+    "2026-12-30": [
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "07:04",
+        "src": "my9yx1e45pkbx5"
+      }
+    ]
+  },
+  "notas": {
+    "2026-12-30": [
+      {
+        "txt": "Leve desconforto no ponto negativo das costas lado direito e radiando levemente para o braço acredito que seja o treino de sábado, ontem não consegui treinar peito exercício de pernas pesou, porém não fazem 24h00 que eu treinei dormi muito bem hoje",
+        "src": "my9yozkjwobviz"
       }
     ]
   }
