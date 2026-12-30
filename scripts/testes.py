@@ -95,9 +95,9 @@ class Consolidar(unittest.TestCase):
         consolidar.consolidar([ref, ingest.clean({"v": 1, "t": "remover", "id": "r2", "ref": "c1", "d": "2026-12-28", "slot": "lt", "n": "Banana"})], d)
         self.assertEqual((d["diet"], d["totais"]), ({}, {}))
 
-    def test_morgana_so_agua(self):
+    def test_morgana_agua_e_sono(self):
         so = consolidar.PESSOAS["morgana"]["habitos"]
-        self.assertEqual(so, ("agua",))
+        self.assertEqual(so, ("agua", "sono"))
         d = vazio()
         consolidar.consolidar([ingest.clean(AGUA)] + [ingest.clean({**AGUA, "id": k, "k": k}) for k in ("cafe", "chimarrao", "pre")], d, so)
         self.assertEqual([h["k"] for h in d["habitos"]["2026-12-28"]], ["agua"])
@@ -158,9 +158,15 @@ class Aplicar(unittest.TestCase):
         self.assertEqual(open("data.json").read(), antes)
 
     def test_morgana_recusada(self):
-        self.assertTrue(self.aplica([{"d": "2026-12-28", "k": "sono", "nota": "mal"}], "morgana"))
+        for h in ({"k": "dor", "txt": "lombar"}, {"k": "sintoma", "txt": "azia"}, {"k": "cafe"}, {"k": "chimarrao"}):
+            self.assertTrue(self.aplica([{"d": "2026-12-28", **h}], "morgana"), h)
         self.assertTrue(self.aplica(None, "morgana"))  # vazio e sem obs não passa em silêncio
         self.assertEqual(aplicar.aplicar({"morgana": [{"id": "x1", "itens": [], "obs": "sem comida"}]})[0], [])
+
+    def test_morgana_sono(self):
+        self.assertEqual(self.aplica([{"d": "2026-12-28", "k": "sono", "min": 420, "nota": "bem"}], "morgana"), [])
+        self.assertEqual(json.load(open("morgana/data.json"))["habitos"]["2026-12-28"], [{"k": "sono", "min": 420, "nota": "bem", "src": "x1"}])
+        self.assertEqual(json.load(open("data.json")).get("habitos") or {}, {})
 
     def sono(self, *linhas):
         with open("s.csv", "w") as f:

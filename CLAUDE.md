@@ -15,7 +15,7 @@ Nunca editar `data.json` à mão nesse fluxo.
 ## Peso e cintura por ditado
 "Peso 77,4", "pesei 62,1 kg", "cintura 80 cm" → `"medidas": [{"d": "AAAA-MM-DD", "peso": 77.4, "cintura": 80}]` no mesmo objeto do ditado (só os campos ditos; data pela regra de data). Não vira item de dieta. Ditado só com medida → `"itens": []` + `medidas`.
 
-## Hábitos por ditado (João; da Morgana, só água)
+## Hábitos por ditado (João; da Morgana, só água e sono)
 Água, café, chimarrão, pré-treino, sono, dor e sintomas → `"habitos": [...]` no mesmo objeto do ditado. Ditado só com hábito → `"itens": []` + `habitos`.
 - `{"d", "k": "agua", "ml": 500, "h": "15:30"}` · `{"d", "k": "cafe" | "chimarrao" | "pre", "h": "16:00"}` · `{"d", "k": "sono", "min": 390, "nota": "bem" | "regular" | "mal"}` · `{"d", "k": "dor", "txt": "lombar", "n": 0–5}` · `{"d", "k": "sintoma", "txt": "azia"}`.
 - Só os campos ditos: sem quantidade de água, não lançar (dizer em `obs`); `n` só se ele der a nota.
@@ -23,7 +23,7 @@ Nunca editar `data.json` à mão nesse fluxo.
 - Sono pertence ao dia em que acordou: "dormi mal" de manhã → data do `ts`.
 - Bebida com caloria (café com leite) entra também em `itens`; café preto, chimarrão e água, só em `habitos`. Shake pré não é `pre`.
 - `txt` curto e nas palavras dele, sem interpretar nem diagnosticar. Medicamento não entra.
-- **Morgana:** esta regra vale SÓ para `habitos`. **Comida, peso e cintura da Morgana são sempre lançados, igual aos do João.** Dos hábitos, ela autorizou só água (e o comentário do treino, que não passa por ditado): café, chimarrão, sono, dor e sintomas dela não viram `habitos` nem são citados em `obs`. Café com caloria ou café preto dentro de uma refeição continua indo em `itens`.
+- **Morgana:** esta regra vale SÓ para `habitos`. **Comida, peso e cintura da Morgana são sempre lançados, igual aos do João.** Dos hábitos, entram **água e sono** (o comentário do treino não passa por ditado): "dormi 7 horas", "dormi mal" → `sono`, igual ao João. Café, chimarrão, dor e sintomas dela não viram `habitos` nem são citados em `obs`. Café com caloria ou café preto dentro de uma refeição continua indo em `itens`.
 
 ## Ditado com comida nunca fica vazio
 `"itens": []` só quando não há comida nova. O script recusa ditado que cita comida e vem sem itens; nesse caso, lance os itens. Se for mesmo repetição, `obs` começa por "duplicado:"; se a comida foi só citada, sem ter sido comida, por "sem comida:".
