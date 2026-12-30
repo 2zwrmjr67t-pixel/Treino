@@ -3308,10 +3308,20 @@
       "txt": "Leve desconforto no ponto negativo das costas lado direito e radiando levemente para o braço acredito que seja o treino de sábado, ontem não consegui treinar peito exercício de pernas pesou, porém não fazem 24h00 que eu treinei dormi muito bem hoje",
       "recebido": "2026-12-30T09:57",
       "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "my9yx1e45pkbx5",
+      "d": "2026-12-30",
+      "k": "agua",
+      "ml": 500,
+      "h": "07:04",
+      "recebido": "2026-12-30T10:04",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798624677
+  "ultimoRelay": 1798625058
 }

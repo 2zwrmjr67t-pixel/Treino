@@ -7960,6 +7960,11 @@
       "d": "2026-12-30",
       "slot": null,
       "k": 0
+    },
+    "my9yx1e45pkbx5": {
+      "d": "2026-12-30",
+      "slot": null,
+      "k": 0
     }
   },
   "habitos": {
@@ -8110,6 +8115,14 @@
         "k": "sono",
         "nota": "bem",
         "src": "my9bwpoaymvad0"
+      }
+    ],
+    "2026-12-30": [
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "07:04",
+        "src": "my9yx1e45pkbx5"
       }
     ]
   },
