@@ -2641,10 +2641,28 @@
       "texto": "Lanche da tarde: café preto, 2 bombons da cacau show (cada com 8g)",
       "recebido": "2026-12-29T19:48",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9eq0c1l3r2h4",
+      "d": "2026-12-29",
+      "ts": "2026-12-29T21:38",
+      "texto": "Janta: 65g arroz\n130g frango",
+      "recebido": "2026-12-30T00:38",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9eqod8aq1v4z",
+      "d": "2026-12-29",
+      "ts": "2026-12-29T21:39",
+      "texto": "Lanche da manhã: Chimarrão 700ml",
+      "recebido": "2026-12-30T00:39",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798573696
+  "ultimoRelay": 1798591164
 }
