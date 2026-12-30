@@ -2677,10 +2677,19 @@
       "cintura": 83.0,
       "recebido": "2026-12-30T09:02",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "my9wuxfj2co5yt",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T06:06",
+      "texto": "Janta de ontem 65 g de arroz e 120 de frango",
+      "recebido": "2026-12-30T09:06",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798621346
+  "ultimoRelay": 1798621596
 }
