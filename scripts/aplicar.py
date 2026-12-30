@@ -5,7 +5,7 @@ Entrada (stdin ou arquivo), formato fixo:
 {"joao": [{"id": "<id do ditado>", "itens": [{"d","slot","n","k","p","c","f"}], "medidas": [{"d","peso","cintura"}],
            "habitos": [{"d","k", ...}], "obs": "opcional"}],
  "morgana": [...]}
-"habitos" (opcional, só de quem autorizou em consolidar.PESSOAS): k = agua (ml, h?) | cafe, chimarrao, pre (h?) |
+"habitos" (opcional, só de quem autorizou em consolidar.PESSOAS): k = agua (ml, h?) | cafe, pre (h?) | chimarrao (ml?, h?) |
 sono (min? e/ou nota bem|regular|mal) | dor (txt, n? 0–5) | sintoma (txt).
 "itens" vazio = ditado sem comida (marca como processado, k 0).
 "partes" (obrigatório nos ditados com "tudo", proibido nos outros): a fala inteira, na ordem, cortada em trechos literais
@@ -29,7 +29,7 @@ FAIXA = {"k": (0, 2000), "p": (0, 150), "c": (0, 300), "f": (0, 150)}
 # ditado que cita comida não pode voltar vazio (em 30/12/2026 a janta da Morgana foi descartada três vezes assim)
 COMIDA = re.compile(r"\b(\d+\s*(g|gr|gramas?)|arroz|feij[aã]o|frango|carne|peixe|atum|ovos?|p[aã]o|massa|pizza|whey|shake|banana|queijo|presunto|iogurte|salada|batata|bolo|chocolate|bombo(m|ns)|sandu[ií]che|fruta)\b", re.I)
 SEM_ITENS = re.compile(r"^\s*(duplicado|sem comida|amb[ií]guo)\b", re.I)
-DESTINOS = ("comida", "medida", "treino", "sono", "habito", "repetido", "sem", "nao")
+DESTINOS = ("comida", "medida", "treino", "sono", "habito", "repetido", "sem", "nao", "saude")  # saude: só da Morgana; o trecho não é guardado
 MAX_ITENS, JANELA_DIAS, MAX_DIA_KCAL = 15, 7, 7000
 NOME = re.compile(r"^[^\x00-\x1f<>{}`]{2,90}$")
 
@@ -76,7 +76,7 @@ def validar_medida(m, ts_d):
     return None
 
 
-CAMPOS_HABITO = {"agua": {"ml", "h"}, "cafe": {"h"}, "chimarrao": {"h"}, "pre": {"h"},
+CAMPOS_HABITO = {"agua": {"ml", "h"}, "cafe": {"h"}, "chimarrao": {"ml", "h"}, "pre": {"h"},
                  "sono": {"min", "nota"}, "dor": {"txt", "n"}, "sintoma": {"txt"}}
 HORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
@@ -111,7 +111,7 @@ def palavras(s):
     return re.findall(r"[^\W_]+", str(s).lower())
 
 
-def validar_partes(e, texto, ts_d):
+def validar_partes(e, texto, ts_d, pessoa):
     """A fala inteira tem de estar nas partes, na ordem; e cada destino tem de ter o que lançar."""
     ps = e.get("partes")
     if not isinstance(ps, list) or not 1 <= len(ps) <= 40:
@@ -134,6 +134,8 @@ def validar_partes(e, texto, ts_d):
     if ditas != fala:
         i = next((i for i, (a, b) in enumerate(zip(ditas, fala)) if a != b), min(len(ditas), len(fala)))
         return f"as partes não fecham com a fala: esperado '{' '.join(fala[i:i + 6])}', veio '{' '.join(ditas[i:i + 6])}'"
+    if pessoa != "morgana" and any(p["t"] == "saude" for p in ps):
+        return "saude é só da Morgana; dor e sintoma do João vão em habito"
     tem, hs = {p["t"] for p in ps}, [h.get("k") for h in e.get("habitos") or [] if isinstance(h, dict)]
     for t, ha in (("comida", e.get("itens")), ("medida", e.get("medidas")), ("sono", "sono" in hs), ("habito", [k for k in hs if k != "sono"])):
         if (t in tem) != bool(ha):
@@ -174,7 +176,7 @@ def aplicar(entrada, dry=False, refazer=False):
                 continue
             tudo = bool(dit[rid].get("tudo"))
             if tudo or "partes" in e:
-                msg = validar_partes(e, dit[rid].get("texto"), date.fromisoformat(dit[rid]["ts"][:10])) if tudo else "partes só em ditado com tudo"
+                msg = validar_partes(e, dit[rid].get("texto"), date.fromisoformat(dit[rid]["ts"][:10]), pessoa) if tudo else "partes só em ditado com tudo"
                 if msg:
                     erros.append(f"{pessoa}/{rid}: {msg}")
                     continue
@@ -255,7 +257,8 @@ def aplicar(entrada, dry=False, refazer=False):
                 reg["obs"] = e["obs"].strip()
             if partes:
                 reg["tudo"] = {**{t: [p["x"].strip(" ,.;") for p in partes if p["t"] == t] for t in ("nao", "sem", "repetido")
-                                  if any(p["t"] == t for p in partes)}, **({"medidas": meds} if meds else {})}
+                                  if any(p["t"] == t for p in partes)}, **({"medidas": meds} if meds else {}),
+                               **({"saude": True} if any(p["t"] == "saude" for p in partes) else {})}
             data["processados"][rid] = reg
             log.append(f"[{pessoa}] {rid}: {len(itens)} item(ns), {reg['k']} kcal" + (f" — obs: {reg['obs']}" if "obs" in reg else ""))
         data["diet"] = dict(sorted(data["diet"].items()))

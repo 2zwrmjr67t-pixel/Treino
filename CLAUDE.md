@@ -15,22 +15,23 @@ Nunca editar `data.json` à mão nesse fluxo.
 ## Peso e cintura por ditado
 "Peso 77,4", "pesei 62,1 kg", "cintura 80 cm" → `"medidas": [{"d": "AAAA-MM-DD", "peso": 77.4, "cintura": 80}]` no mesmo objeto do ditado (só os campos ditos; data pela regra de data). Não vira item de dieta. Ditado só com medida → `"itens": []` + `medidas`.
 
-## Hábitos por ditado (João; da Morgana, só água)
+## Hábitos por ditado (João; da Morgana, só água, sono e chimarrão)
 Água, café, chimarrão, pré-treino, sono, dor e sintomas → `"habitos": [...]` no mesmo objeto do ditado. Ditado só com hábito → `"itens": []` + `habitos`.
-- `{"d", "k": "agua", "ml": 500, "h": "15:30"}` · `{"d", "k": "cafe" | "chimarrao" | "pre", "h": "16:00"}` · `{"d", "k": "sono", "min": 390, "nota": "bem" | "regular" | "mal"}` · `{"d", "k": "dor", "txt": "lombar", "n": 0–5}` · `{"d", "k": "sintoma", "txt": "azia"}`.
+- `{"d", "k": "agua", "ml": 500, "h": "15:30"}` · `{"d", "k": "cafe" | "chimarrao" | "pre", "h": "16:00"}` (chimarrão aceita também `"ml": 700`, se dito) · `{"d", "k": "sono", "min": 390, "nota": "bem" | "regular" | "mal"}` · `{"d", "k": "dor", "txt": "lombar", "n": 0–5}` · `{"d", "k": "sintoma", "txt": "azia"}`.
 - Só os campos ditos: sem quantidade de água, não lançar (dizer em `obs`); `n` só se ele der a nota.
 - `h` = hora do último gole ("tomei chimarrão até as 4" → `"16:00"`). Sem hora dita e não retroativo: hora do `ts`. Retroativo sem hora: omitir `h`.
 - Sono pertence ao dia em que acordou: "dormi mal" de manhã → data do `ts`.
 - Bebida com caloria (café com leite) entra também em `itens`; café preto, chimarrão e água, só em `habitos`. Shake pré não é `pre`.
 - `txt` curto e nas palavras dele, sem interpretar nem diagnosticar. Medicamento não entra.
-- **Morgana:** esta regra vale SÓ para `habitos`. **Comida, peso e cintura da Morgana são sempre lançados, igual aos do João.** Dos hábitos, ela autorizou só água (e o comentário do treino, que não passa por ditado): café, chimarrão, sono, dor e sintomas dela não viram `habitos` nem são citados em `obs`. Café com caloria ou café preto dentro de uma refeição continua indo em `itens`.
+- **Morgana:** esta regra vale SÓ para `habitos`. **Comida, peso e cintura da Morgana são sempre lançados, igual aos do João.** Dos hábitos, entram **água, sono e chimarrão**: "dormi 7 horas", "dormi mal" → `sono`; "chimarrão 700ml" → `chimarrao`, igual ao João. Café, dor e sintomas dela não viram `habitos` nem são citados em `obs`. Café com caloria ou café preto dentro de uma refeição continua indo em `itens`.
 
-## Fala com tudo junto (`"tudo": true`, só do João)
+## Fala com tudo junto (`"tudo": true`, dos dois)
 Vem do botão "Falar tudo". Vale tudo acima e abaixo, e mais: o objeto leva `"partes"`, a fala INTEIRA cortada em trechos literais, na ordem, cada um com um destino. Copiar as palavras como vieram, erros inclusive; o script recusa se faltar ou mudar uma.
 `"partes": [{"x": "almoço 200 de frango", "t": "comida"}, {"x": "treinei muito bem pernas", "t": "treino", "d": "AAAA-MM-DD"}, {"x": "e um tapete de goiaba", "t": "nao"}]`
 - `comida` → também em `itens`; `medida` → em `medidas`; `sono` → `habitos` com k sono; `habito` → `habitos` (água, café, chimarrão, pré, dor, sintoma).
 - `treino`: comentário sobre como foi (ou por que não houve) o treino. Só o trecho com `d`; o script guarda as palavras dele. Não criar treino. `d` = dia do treino de que ele fala.
 - Dor, desconforto ou sintoma, mesmo dito junto do treino: trecho à parte, `habito`, com `txt` nas palavras dele. O que ele diz da dor (lado, causa que supõe, "acredito que seja o treino de sábado") fica no mesmo trecho da dor, nunca em `treino`. "Sem dores" ou "sem sintomas" → `sem`.
+- **Morgana:** dor, sintoma, ciclo, inchaço, mal-estar ou remédio dela → `saude`, só o trecho exato, sem `habitos`, sem citar em `obs` nem no comentário do treino. "Pesada", "cansada" sobre o treino é `treino`. Café dela: item em `itens` (`comida`), nunca `habitos`. `saude` não existe para o João.
 - `nao`: SÓ o que não deu para entender. Palavra sem sentido como comida e fora do glossário é `nao`, mesmo que lembre outra: não trocar por item parecido, não estimar, não juntar ao item do lado nem ao nome dele. É trecho separado do que foi entendido.
 - Alimento claro com marca, tipo ou quantidade estranha ou ausente ("pão dos fulano"): lançar com quantidade usual, " [est.]", e dizer em `obs` o que supôs.
 - `repetido`: já está em `lancado` ou em `ja`, no mesmo dia. Mesma refeição com quantidade diferente também é `repetido`; dizer a diferença em `obs`. Sono em `ja` só com minutos (relógio) não torna a nota repetida: "dormi bem" continua `sono`. Só "outro", "mais um", "de novo" ou "segundo" indicam porção nova.

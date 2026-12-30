@@ -95,11 +95,11 @@ class Consolidar(unittest.TestCase):
         consolidar.consolidar([ref, ingest.clean({"v": 1, "t": "remover", "id": "r2", "ref": "c1", "d": "2026-12-28", "slot": "lt", "n": "Banana"})], d)
         self.assertEqual((d["diet"], d["totais"]), ({}, {}))
 
-    def test_morgana_so_agua(self):
+    def test_morgana_autorizados(self):
         so = consolidar.PESSOAS["morgana"]["habitos"]
-        self.assertEqual(so, ("agua",))
+        self.assertEqual(so, ("agua", "sono", "chimarrao"))
         d = vazio()
-        consolidar.consolidar([ingest.clean(AGUA)] + [ingest.clean({**AGUA, "id": k, "k": k}) for k in ("cafe", "chimarrao", "pre")], d, so)
+        consolidar.consolidar([ingest.clean(AGUA)] + [ingest.clean({**AGUA, "id": k, "k": k}) for k in ("cafe", "pre")], d, so)
         self.assertEqual([h["k"] for h in d["habitos"]["2026-12-28"]], ["agua"])
 
 
@@ -167,15 +167,20 @@ class Aplicar(unittest.TestCase):
         consolidar.consolidar([ingest.clean({"v": 1, "t": "remover", "id": "r2", "ref": "x1", "d": "2026-12-28", "slot": "lt", "n": consolidar.TUDO})], d)
         self.assertEqual((d["habitos"], d["health"]["2026-12-28"]["peso"], d["totais"]["2026-12-28"]["k"], d["processados"]["x1"]["obs"]), ({}, 77.9, 72, "apagado"))
 
-    def test_falar_tudo_so_no_dele(self):
+    def test_falar_tudo_nos_dois(self):
         p = {"v": 1, "t": "dieta", "id": "x1", "ts": "2026-12-28T17:00", "texto": "oi", "tudo": True}
         self.assertTrue(ingest.clean(p)["tudo"])
         self.assertNotIn("tudo", ingest.clean({k: v for k, v in p.items() if k != "tudo"}))
-        fora, ingest.OUT = ingest.OUT, "morgana/treinos.json"
-        try:
-            self.assertNotIn("tudo", ingest.clean(p))
-        finally:
-            ingest.OUT = fora
+        t = {"registros": [{**p, "d": "2026-12-28", "texto": "Chimarrão 700ml, treino bom, tive cólica"}]}
+        e = {"id": "x1", "itens": [], "habitos": [{"d": "2026-12-28", "k": "chimarrao", "ml": 700}], "partes": [
+            {"x": "Chimarrão 700ml", "t": "habito"}, {"x": "treino bom", "t": "treino", "d": "2026-12-28"}, {"x": "tive cólica", "t": "saude"}]}
+        for q, arq in (("joao", ""), ("morgana", "morgana/")):
+            json.dump(t, open(arq + "treinos.json", "w"))
+            self.assertEqual(bool(aplicar.aplicar({q: [e]})[0]), q == "joao")  # saude só existe para ela
+        d = json.load(open("morgana/data.json"))
+        self.assertNotIn("cólica", json.dumps(d, ensure_ascii=False))
+        self.assertEqual((d["processados"]["x1"]["tudo"], d["notas"]["2026-12-28"][0]["txt"]), ({"saude": True}, "treino bom"))
+        json.dump({"registros": [{"t": "dieta", "id": "x1", "d": "2026-12-28", "ts": "2026-12-28T17:00", "texto": "tomei chimarrão até as 4"}]}, open("treinos.json", "w"))
         self.assertTrue(aplicar.aplicar({"joao": [{"id": "x1", "itens": [], "obs": "nada", "partes": [{"x": "tomei chimarrão até as 4", "t": "sem"}]}]})[0])
 
     def test_formato_antigo(self):
@@ -201,9 +206,15 @@ class Aplicar(unittest.TestCase):
         self.assertEqual(open("data.json").read(), antes)
 
     def test_morgana_recusada(self):
-        self.assertTrue(self.aplica([{"d": "2026-12-28", "k": "sono", "nota": "mal"}], "morgana"))
+        for h in ({"k": "dor", "txt": "lombar"}, {"k": "sintoma", "txt": "azia"}, {"k": "cafe"}, {"k": "pre"}):
+            self.assertTrue(self.aplica([{"d": "2026-12-28", **h}], "morgana"), h)
         self.assertTrue(self.aplica(None, "morgana"))  # vazio e sem obs não passa em silêncio
         self.assertEqual(aplicar.aplicar({"morgana": [{"id": "x1", "itens": [], "obs": "sem comida"}]})[0], [])
+
+    def test_morgana_sono(self):
+        self.assertEqual(self.aplica([{"d": "2026-12-28", "k": "sono", "min": 420, "nota": "bem"}], "morgana"), [])
+        self.assertEqual(json.load(open("morgana/data.json"))["habitos"]["2026-12-28"], [{"k": "sono", "min": 420, "nota": "bem", "src": "x1"}])
+        self.assertEqual(json.load(open("data.json")).get("habitos") or {}, {})
 
     def sono(self, *linhas):
         with open("s.csv", "w") as f:

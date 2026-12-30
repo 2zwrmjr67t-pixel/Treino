@@ -20,7 +20,7 @@ OUT = os.environ.get("OUT_FILE", "treinos.json")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 HORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 BOTOES = ("agua", "cafe", "chimarrao", "pre")  # hábitos que o app V2 manda por botão; sono, dor e sintomas chegam por ditado
-HABITOS = ("agua",) if OUT.startswith("morgana/") else BOTOES  # a Morgana autorizou só água e comentário do treino (ver consolidar.PESSOAS)
+HABITOS = ("agua",) if OUT.startswith("morgana/") else BOTOES  # botões da Morgana: só água (ver consolidar.PESSOAS)
 EXID = re.compile(r"^[a-z0-9_-]{1,24}$")
 TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
 
@@ -110,7 +110,7 @@ def clean(p):
         if not txt or not txt.strip():
             return None
         rec = {"t": "dieta", "id": cid, "d": p["ts"][:10], "ts": p["ts"][:16], "texto": txt.strip()}
-        if p.get("tudo") is True and not OUT.startswith("morgana/"):  # botão "Falar tudo" (só no app do João)
+        if p.get("tudo") is True:  # botão "Falar tudo"
             rec["tudo"] = True
         return rec
     if t == "refeicao":

@@ -1,20 +1,22 @@
-/* "Falar tudo": um botão a mais, só no app do João. Fala ou texto com tudo junto; sai como o ditado da Dieta (t = dieta), com tudo:true.
+/* "Falar tudo": um botão a mais, nos dois apps. Fala ou texto com tudo junto; sai como o ditado da Dieta (t = dieta), com tudo:true.
    O robô separa (CLAUDE.md, "Fala com tudo junto") e o resultado aparece em "Enviados hoje", na Dieta, embaixo da própria fala.
    Nada aqui altera os campos que já existem. */
 (function(){
   var MAX=1500,TUDO='(tudo)',COM='(comentário)';
   var LIQ={agua:'água',cafe:'café',chimarrao:'chimarrão',pre:'pré-treino'};
+  var EX=V2.habitos?'almoço, 200 g de frango e 150 de arroz. Chimarrão até as 4. Pernas rendeu bem. Dormi mal. Pesei 77,4.':'almoço, 65 g de arroz e 130 de frango. Chimarrão 700 ml. O treino rendeu bem. Dormi 7 horas. Pesei 62,1.';
+  var NT=V2.habitos?'Comida, peso, treino, sono e hábitos. Fica em arquivo público, como o ditado.':'Comida, peso, treino, sono, água e chimarrão. Fica em arquivo público, como o ditado: nada de saúde.';
   function el(i){return document.getElementById(i)}
   function br(n){return n.toLocaleString('pt-BR',{maximumFractionDigits:1})}
 
   document.body.insertAdjacentHTML('beforeend',
     '<button id="tdBt" onclick="Tudo.abrir()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Falar tudo</button>'
     +'<div id="tdF" hidden onclick="if(event.target===this)Tudo.fechar()"><div class="td-c" role="dialog" aria-modal="true" aria-labelledby="tdT"><div class="td-h"><b id="tdT">Falar tudo</b><button onclick="Tudo.fechar()">Fechar</button></div>'
-    +'<textarea id="tdTx" maxlength="'+MAX+'" aria-label="Fale ou escreva" placeholder="Toque no microfone do teclado e fale tudo junto. Ex.: almoço, 200 g de frango e 150 de arroz. Chimarrão até as 4. Pernas rendeu bem. Dormi mal. Pesei 77,4."></textarea>'
-    +'<div class="note" id="tdN">Comida, peso, treino, sono e hábitos. Fica em arquivo público, como o ditado.</div><button class="gobtn" onclick="Tudo.enviar()">Enviar</button></div></div>');
+    +'<textarea id="tdTx" maxlength="'+MAX+'" aria-label="Fale ou escreva" placeholder="Toque no microfone do teclado e fale tudo junto. Ex.: '+EX+'"></textarea>'
+    +'<div class="note" id="tdN">'+NT+'</div><button class="gobtn" onclick="Tudo.enviar()">Enviar</button></div></div>');
   el('tdTx').addEventListener('input',function(){
     try{LS.setItem('pgTudo',this.value)}catch(e){}
-    var f=MAX-this.value.length;el('tdN').textContent=f<=150?(f>0?'Restam '+f+' letras. Se precisar, envia e fala o resto em outra.':'Chegou ao limite. Envia esta e fala o resto em outra.'):'Comida, peso, treino, sono e hábitos. Fica em arquivo público, como o ditado.';
+    var f=MAX-this.value.length;el('tdN').textContent=f<=150?(f>0?'Restam '+f+' letras. Se precisar, envia e fala o resto em outra.':'Chegou ao limite. Envia esta e fala o resto em outra.'):NT;
   });
 
   /* ---------- resultado de uma fala ---------- */
@@ -34,7 +36,7 @@
     Object.keys(DB.habitos||{}).sort().forEach(function(d){DB.habitos[d].forEach(function(h){if(h.src!==id)return;
       if(h.k==='sono')o.push(['Sono'+dia(d,base),[h.nota,h.min?Math.floor(h.min/60)+' h '+pad(h.min%60):''].filter(Boolean).join(', ')]);
       else if(h.txt)o.push([(h.k==='dor'?'Dor':'Sintoma')+dia(d,base),h.txt+(h.n!=null?' ('+h.n+' de 5)':'')]);
-      else o.push([LIQ[h.k].charAt(0).toUpperCase()+LIQ[h.k].slice(1)+dia(d,base),h.ml?br(h.ml)+' ml':h.h?'até '+h.h:'anotado'])})});
+      else o.push([LIQ[h.k].charAt(0).toUpperCase()+LIQ[h.k].slice(1)+dia(d,base),[h.ml?br(h.ml)+' ml':'',h.h&&h.k!=='agua'?'até '+h.h:''].filter(Boolean).join(', ')||'anotado'])})});
     Object.keys(DB.notas||{}).sort().forEach(function(d){DB.notas[d].forEach(function(n){if(n.src===id)o.push(['Treino'+dia(d,base),'“'+n.txt+'”'])})});
     return o;
   }
@@ -52,6 +54,7 @@
         +(t.nao?'<p class="nao"><b>Não entendi:</b> '+esc(aspas(t.nao))+'. Se importar, fala de novo só essa parte.</p>':'')
         +(t.repetido?'<p><b>Já estava lançado:</b> '+esc(aspas(t.repetido))+'</p>':'')
         +(t.sem?'<p><b>Não lancei:</b> '+esc(aspas(t.sem))+'</p>':'')
+        +(t.saude?'<p><b>Não lancei:</b> um trecho sobre saúde. O que falas aqui fica em arquivo público; melhor deixar isso de fora.</p>':'')
         +(pr.obs?'<p>'+esc(pr.obs)+'</p>':'')
         +'<div class="tdb">'+(e.length?'<button onclick="Tudo.apagar(\''+p.id+'\',this)">× Apagar tudo desta fala</button>':'')+(antigo?'<button onclick="Tudo.dispensar(\''+p.id+'\')">Dispensar</button>':'')+'</div></div>';
     }

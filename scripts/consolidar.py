@@ -18,7 +18,7 @@ import json, sys
 HABITOS = ("agua", "cafe", "chimarrao", "pre", "sono", "dor", "sintoma")
 PESSOAS = {
     "joao": {"treinos": "treinos.json", "data": "data.json", "habitos": HABITOS},
-    "morgana": {"treinos": "morgana/treinos.json", "data": "morgana/data.json", "habitos": ("agua",)},  # ela autorizou só água e comentário do treino (29/12/2026)
+    "morgana": {"treinos": "morgana/treinos.json", "data": "morgana/data.json", "habitos": ("agua", "sono", "chimarrao")},  # água e comentário do treino desde 29/12/2026; sono e chimarrão desde 30/12/2026
 }
 TUDO, COMENTARIO = "(tudo)", "(comentário)"  # nomes reservados do "remover" mandado pelo Falar tudo
 SLOTS = ("cafe", "lm", "almoco", "lt", "janta", "ceia")
