@@ -3500,10 +3500,40 @@
       "h": "21:52",
       "recebido": "2026-12-31T00:52",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mybezmspafwu87",
+      "d": "2026-12-31",
+      "ts": "2026-12-31T07:21",
+      "texto": "Café da manhã duas fatias de pão Wickbold do forno original e dois ovos também uma xícara de café com leite a noite de sono não foi das melhores acabei namorando pra dormir acordei no meio da madrugada enfim hoje o dia será sem treino tomar um chimarrão aí agora até umas umas 10h00 da manhã já pode considerar pelo -500 ml de chimarrão e também ao longo do dia devo beber",
+      "tudo": true,
+      "recebido": "2026-12-31T10:21",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mybf0f48tjx9d3",
+      "d": "2026-12-31",
+      "ts": "2026-12-31T07:22",
+      "texto": "Faltou colocar dois pães o X é uma comida um lanche tradicional gaúcho é composto por um como se fosse um hambúrguer né só que com pão de cacetinho cervejinha",
+      "tudo": true,
+      "recebido": "2026-12-31T10:22",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "mybf0l6xrgnbxx",
+      "d": "2026-12-31",
+      "k": "agua",
+      "ml": 500,
+      "h": "07:22",
+      "recebido": "2026-12-31T10:22",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798678378
+  "ultimoRelay": 1798712564
 }
