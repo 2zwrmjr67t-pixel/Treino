@@ -5879,6 +5879,38 @@
           "c": 52,
           "f": 4,
           "src": "myashn1c61twvx"
+        },
+        {
+          "n": "Salada (1 porção) [est.]",
+          "k": 20,
+          "p": 1,
+          "c": 4,
+          "f": 0,
+          "src": "myaum6jub7ro3k"
+        },
+        {
+          "n": "Ervilha cozida (50 g) [est.]",
+          "k": 42,
+          "p": 3,
+          "c": 8,
+          "f": 0,
+          "src": "myaum6jub7ro3k"
+        },
+        {
+          "n": "Milho cozido (50 g) [est.]",
+          "k": 50,
+          "p": 2,
+          "c": 10,
+          "f": 1,
+          "src": "myaum6jub7ro3k"
+        },
+        {
+          "n": "Carne cozida (100 g) [est.]",
+          "k": 250,
+          "p": 26,
+          "c": 0,
+          "f": 15,
+          "src": "myaum6jub7ro3k"
         }
       ],
       "cafe": [
@@ -5923,6 +5955,56 @@
           "c": 69,
           "f": 6,
           "src": "myashxcxqnemq8"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz branco cozido (220 g)",
+          "k": 282,
+          "p": 7,
+          "c": 62,
+          "f": 0,
+          "src": "myaulnzsx61x3s"
+        },
+        {
+          "n": "Batata frita (60 g) [est.]",
+          "k": 189,
+          "p": 2,
+          "c": 25,
+          "f": 9,
+          "src": "myaulnzsx61x3s"
+        },
+        {
+          "n": "Feijão cozido (40 g)",
+          "k": 30,
+          "p": 2,
+          "c": 5,
+          "f": 0,
+          "src": "myaulnzsx61x3s"
+        },
+        {
+          "n": "Frango grelhado (120 g)",
+          "k": 198,
+          "p": 37,
+          "c": 0,
+          "f": 5,
+          "src": "myaulnzsx61x3s"
+        },
+        {
+          "n": "Ovo cozido (2 unidades)",
+          "k": 144,
+          "p": 12,
+          "c": 0,
+          "f": 10,
+          "src": "myaulnzsx61x3s"
+        },
+        {
+          "n": "Salada de alface e cenoura ralada (50 g) [est.]",
+          "k": 20,
+          "p": 1,
+          "c": 4,
+          "f": 0,
+          "src": "myaulnzsx61x3s"
         }
       ]
     }
@@ -6648,10 +6730,10 @@
       "f": 49
     },
     "2026-12-30": {
-      "k": 2331,
-      "p": 168,
-      "c": 323,
-      "f": 33
+      "k": 3556,
+      "p": 261,
+      "c": 441,
+      "f": 73
     }
   },
   "avaliacoesProf": [
@@ -8097,6 +8179,30 @@
       "d": "2026-12-30",
       "slot": null,
       "k": 0
+    },
+    "myaulnzsx61x3s": {
+      "d": "2026-12-30",
+      "slot": "almoco",
+      "k": 863,
+      "obs": "Salada sem quantidade: supus 50 g. Batata frita: usei a média de fritura comum.",
+      "tudo": {}
+    },
+    "myaum6jub7ro3k": {
+      "d": "2026-12-30",
+      "slot": "janta",
+      "k": 362,
+      "obs": "1X salada: supus 1 porção. Ervilha e milho sem quantidade: supus 50 g de cada. Carne sem tipo: supus bovina cozida.",
+      "tudo": {}
+    },
+    "myaun0wo1adkej": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "tudo": {
+        "sem": [
+          "Eu me senti bem disposto hoje"
+        ]
+      }
     }
   },
   "habitos": {
@@ -8273,6 +8379,17 @@
         "ml": 500,
         "h": "21:52",
         "src": "myaunv1isxcvri"
+      },
+      {
+        "k": "sono",
+        "nota": "bem",
+        "src": "myaun0wo1adkej"
+      },
+      {
+        "k": "chimarrao",
+        "ml": 600,
+        "h": "10:00",
+        "src": "myaun0wo1adkej"
       }
     ]
   },
@@ -8281,6 +8398,10 @@
       {
         "txt": "Leve desconforto no ponto negativo das costas lado direito e radiando levemente para o braço acredito que seja o treino de sábado, ontem não consegui treinar peito exercício de pernas pesou, porém não fazem 24h00 que eu treinei dormi muito bem hoje",
         "src": "my9yozkjwobviz"
+      },
+      {
+        "txt": "treinei bem",
+        "src": "myaun0wo1adkej"
       }
     ]
   }
