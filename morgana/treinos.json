@@ -2775,10 +2775,46 @@
       "cintura": 83.0,
       "recebido": "2026-12-31T10:15",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mybf422icfoln6",
+      "d": "2026-12-31",
+      "ts": "2026-12-31T07:25",
+      "texto": "Lanche da tarde ontem: 60g de pipoca sem óleo",
+      "recebido": "2026-12-31T10:25",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mybf6ed4r83rum",
+      "d": "2026-12-31",
+      "ts": "2026-12-31T07:27",
+      "texto": "Janta de ontem: 1/2 de um xis coração, o que vem nele, pão, coração aproximadamente 50g, milho, ovo, queijo.",
+      "recebido": "2026-12-31T10:27",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mybf78xnjltixw",
+      "d": "2026-12-31",
+      "ts": "2026-12-31T07:27",
+      "texto": "Café da manhã hoje: um ovo com uma fatia de pão integral",
+      "recebido": "2026-12-31T10:27",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mybf7v2xv133d3",
+      "d": "2026-12-31",
+      "ts": "2026-12-31T07:28",
+      "texto": "Café de manhã: 20ml de café com leite e 60ml de café preto",
+      "recebido": "2026-12-31T10:28",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798712122
+  "ultimoRelay": 1798712898
 }
