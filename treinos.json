@@ -3446,10 +3446,64 @@
       "f": 6,
       "recebido": "2026-12-30T23:52",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myaulnzsx61x3s",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T21:51",
+      "texto": "Almoçamos 220 g de arroz uns uma 60 g de batatas fritas umas 40 g de feijão um 120 g de frango dois ovos um pouco de salada de alface e cenoura ralada",
+      "tudo": true,
+      "recebido": "2026-12-31T00:51",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myaum6jub7ro3k",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T21:51",
+      "texto": "De janta comi 1X salada sem maionese mas veio ervilha milho deve ter vindo umas 100 g de carne",
+      "tudo": true,
+      "recebido": "2026-12-31T00:51",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myaun0wo1adkej",
+      "d": "2026-12-30",
+      "ts": "2026-12-30T21:52",
+      "texto": "Eu me senti bem disposto hoje dormi bem treinei bem e tomei chimarrão pela manhã acredito que em torno de umas 600 ml de chimarrão até umas 10h00 da manhã",
+      "tudo": true,
+      "recebido": "2026-12-31T00:52",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "myaungm964s282",
+      "ref": "myashjaq72unp3",
+      "recebido": "2026-12-31T00:52",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "myaunm7n28n6at",
+      "ref": "myashe10mqyx8s",
+      "recebido": "2026-12-31T00:52",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myaunv1isxcvri",
+      "d": "2026-12-30",
+      "k": "agua",
+      "ml": 500,
+      "h": "21:52",
+      "recebido": "2026-12-31T00:52",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798674736
+  "ultimoRelay": 1798678378
 }
