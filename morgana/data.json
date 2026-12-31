@@ -3473,6 +3473,11 @@
       "peso": 61.3,
       "cintura": 83.0,
       "fonte": "app"
+    },
+    "2026-12-31": {
+      "peso": 61.55,
+      "cintura": 83.0,
+      "fonte": "app"
     }
   },
   "dobras": [
@@ -4651,6 +4656,11 @@
       "slot": "lt",
       "k": 105,
       "obs": "Contei 90 g de iogurte integral e cerca de 20 g de calda de frutas vermelhas."
+    },
+    "myber6h1cnq6e1": {
+      "d": "2026-12-31",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {

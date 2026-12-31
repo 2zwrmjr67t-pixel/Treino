@@ -2766,10 +2766,19 @@
       "texto": "Lanche da tarde iogurte com calda de frutas vermelhas com 90g",
       "recebido": "2026-12-30T20:28",
       "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "myber6h1cnq6e1",
+      "d": "2026-12-31",
+      "peso": 61.55,
+      "cintura": 83.0,
+      "recebido": "2026-12-31T10:15",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798662524
+  "ultimoRelay": 1798712122
 }
