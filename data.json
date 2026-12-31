@@ -6007,6 +6007,44 @@
           "src": "myaulnzsx61x3s"
         }
       ]
+    },
+    "2026-12-31": {
+      "cafe": [
+        {
+          "n": "Pão de forma Wickbold (2 fatias) [est.]",
+          "k": 130,
+          "p": 5,
+          "c": 24,
+          "f": 2,
+          "src": "mybezmspafwu87"
+        },
+        {
+          "n": "Ovo cozido (2 unidades)",
+          "k": 144,
+          "p": 12,
+          "c": 0,
+          "f": 10,
+          "src": "mybezmspafwu87"
+        },
+        {
+          "n": "Café com leite (1 xícara, 150 ml) [est.]",
+          "k": 90,
+          "p": 5,
+          "c": 7,
+          "f": 5,
+          "src": "mybezmspafwu87"
+        }
+      ],
+      "lt": [
+        {
+          "n": "X gaúcho (2 pães de cacetinho, hambúrguer 100 g, queijo) [est.]",
+          "k": 615,
+          "p": 32,
+          "c": 59,
+          "f": 27,
+          "src": "mybf0f48tjx9d3"
+        }
+      ]
     }
   },
   "dobras": [
@@ -6734,6 +6772,12 @@
       "p": 261,
       "c": 441,
       "f": 73
+    },
+    "2026-12-31": {
+      "k": 979,
+      "p": 54,
+      "c": 90,
+      "f": 44
     }
   },
   "avaliacoesProf": [
@@ -8208,6 +8252,28 @@
       "d": "2026-12-31",
       "slot": null,
       "k": 0
+    },
+    "mybezmspafwu87": {
+      "d": "2026-12-31",
+      "slot": "cafe",
+      "k": 364,
+      "obs": "Contei o pão como 2 fatias de pão de forma (~50 g) e o café com leite como 150 ml. A água do resto do dia não tem quantidade, então não lancei.",
+      "tudo": {
+        "sem": [
+          "e também ao longo do dia devo beber"
+        ]
+      }
+    },
+    "mybf0f48tjx9d3": {
+      "d": "2026-12-31",
+      "slot": "lt",
+      "k": 615,
+      "obs": "Contei 2 cacetinhos de 50 g, 1 hambúrguer de 100 g e 1 fatia de queijo [est.]. Você não disse quando comeu o X: lancei como lanche da tarde de hoje (slot ambíguo). A cervejinha não lancei: sem quantidade, e a conta não inclui álcool.",
+      "tudo": {
+        "sem": [
+          "cervejinha"
+        ]
+      }
     }
   },
   "habitos": {
@@ -8403,6 +8469,17 @@
         "ml": 500,
         "h": "07:22",
         "src": "mybf0l6xrgnbxx"
+      },
+      {
+        "k": "sono",
+        "nota": "regular",
+        "src": "mybezmspafwu87"
+      },
+      {
+        "k": "chimarrao",
+        "ml": 500,
+        "h": "10:00",
+        "src": "mybezmspafwu87"
       }
     ]
   },
@@ -8415,6 +8492,12 @@
       {
         "txt": "treinei bem",
         "src": "myaun0wo1adkej"
+      }
+    ],
+    "2026-12-31": [
+      {
+        "txt": "enfim hoje o dia será sem treino",
+        "src": "mybezmspafwu87"
       }
     ]
   }

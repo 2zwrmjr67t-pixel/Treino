@@ -3419,6 +3419,92 @@
           "c": 16,
           "f": 3,
           "src": "myal861vi6vo9v"
+        },
+        {
+          "n": "Pipoca sem óleo (60 g)",
+          "k": 247,
+          "p": 8,
+          "c": 47,
+          "f": 3,
+          "src": "mybf422icfoln6"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Pão de xis (1/2) [est.]",
+          "k": 75,
+          "p": 2,
+          "c": 14,
+          "f": 1,
+          "src": "mybf6ed4r83rum"
+        },
+        {
+          "n": "Coração (50 g)",
+          "k": 90,
+          "p": 13,
+          "c": 0,
+          "f": 4,
+          "src": "mybf6ed4r83rum"
+        },
+        {
+          "n": "Milho (2 colheres, 30 g) [est.]",
+          "k": 29,
+          "p": 1,
+          "c": 6,
+          "f": 0,
+          "src": "mybf6ed4r83rum"
+        },
+        {
+          "n": "Ovo cozido (1 un.) [est.]",
+          "k": 72,
+          "p": 6,
+          "c": 0,
+          "f": 5,
+          "src": "mybf6ed4r83rum"
+        },
+        {
+          "n": "Queijo (1 fatia) [est.]",
+          "k": 65,
+          "p": 4,
+          "c": 1,
+          "f": 5,
+          "src": "mybf6ed4r83rum"
+        }
+      ]
+    },
+    "2026-12-31": {
+      "cafe": [
+        {
+          "n": "Ovo cozido (1 un.)",
+          "k": 72,
+          "p": 6,
+          "c": 0,
+          "f": 5,
+          "src": "mybf78xnjltixw"
+        },
+        {
+          "n": "Pão integral (1 fatia) [est.]",
+          "k": 62,
+          "p": 3,
+          "c": 10,
+          "f": 1,
+          "src": "mybf78xnjltixw"
+        },
+        {
+          "n": "Café com leite (20 ml)",
+          "k": 12,
+          "p": 1,
+          "c": 1,
+          "f": 1,
+          "src": "mybf7v2xv133d3"
+        },
+        {
+          "n": "Café preto (60 ml)",
+          "k": 1,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mybf7v2xv133d3"
         }
       ]
     }
@@ -4661,6 +4747,28 @@
       "d": "2026-12-31",
       "slot": null,
       "k": 0
+    },
+    "mybf422icfoln6": {
+      "d": "2026-12-30",
+      "slot": "lt",
+      "k": 247
+    },
+    "mybf6ed4r83rum": {
+      "d": "2026-12-30",
+      "slot": "janta",
+      "k": 331,
+      "obs": "Pão, milho, ovo e queijo estimados para a sua metade (pão ~25 g, milho ~30 g, 1 ovo cozido, 1 fatia de queijo). O coração foi os 50 g que você falou."
+    },
+    "mybf78xnjltixw": {
+      "d": "2026-12-31",
+      "slot": "cafe",
+      "k": 134,
+      "obs": "Contei a fatia de pão integral como ~25 g e o ovo como cozido."
+    },
+    "mybf7v2xv133d3": {
+      "d": "2026-12-31",
+      "slot": "cafe",
+      "k": 13
     }
   },
   "totais": {
@@ -4869,10 +4977,16 @@
       "f": 27
     },
     "2026-12-30": {
-      "k": 802,
-      "p": 62,
-      "c": 79,
-      "f": 26
+      "k": 1380,
+      "p": 96,
+      "c": 147,
+      "f": 44
+    },
+    "2026-12-31": {
+      "k": 147,
+      "p": 10,
+      "c": 11,
+      "f": 7
     }
   },
   "habitos": {
