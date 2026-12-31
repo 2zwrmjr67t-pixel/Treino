@@ -8274,6 +8274,11 @@
           "cervejinha"
         ]
       }
+    },
+    "mybxe4l7lb6cs1": {
+      "d": "2026-12-31",
+      "slot": null,
+      "k": 0
     }
   },
   "habitos": {
@@ -8480,6 +8485,12 @@
         "ml": 500,
         "h": "10:00",
         "src": "mybezmspafwu87"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "15:57",
+        "src": "mybxe4l7lb6cs1"
       }
     ]
   },

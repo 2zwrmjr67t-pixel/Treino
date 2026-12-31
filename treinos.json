@@ -3530,10 +3530,39 @@
       "h": "07:22",
       "recebido": "2026-12-31T10:22",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mybxd4o66xt3z0",
+      "d": "2026-12-31",
+      "ts": "2026-12-31T15:56",
+      "texto": "Almoço foi torno de uma 180 g de frango com uma 180 de massa e um pouco de salada verde com pimentão e tomate",
+      "tudo": true,
+      "recebido": "2026-12-31T18:56",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mybxdzkvxxap5q",
+      "d": "2026-12-31",
+      "ts": "2026-12-31T15:56",
+      "texto": "Pode colocar aí que eu já tomei vou tomar em torno de seis Long Neck de cerveja e meia garrafa de vinho",
+      "recebido": "2026-12-31T18:56",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "mybxe4l7lb6cs1",
+      "d": "2026-12-31",
+      "k": "agua",
+      "ml": 500,
+      "h": "15:57",
+      "recebido": "2026-12-31T18:57",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798712564
+  "ultimoRelay": 1798743429
 }
