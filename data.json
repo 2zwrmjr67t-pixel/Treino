@@ -6043,6 +6043,48 @@
           "c": 59,
           "f": 27,
           "src": "mybf0f48tjx9d3"
+        },
+        {
+          "n": "Cerveja long neck (6 × 355 ml) [est.]",
+          "k": 352,
+          "p": 11,
+          "c": 77,
+          "f": 0,
+          "src": "mybxdzkvxxap5q"
+        },
+        {
+          "n": "Vinho (meia garrafa, 375 ml) [est.]",
+          "k": 32,
+          "p": 0,
+          "c": 8,
+          "f": 0,
+          "src": "mybxdzkvxxap5q"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Frango grelhado (180 g)",
+          "k": 297,
+          "p": 56,
+          "c": 0,
+          "f": 7,
+          "src": "mybxd4o66xt3z0"
+        },
+        {
+          "n": "Massa cozida (180 g) [est.]",
+          "k": 283,
+          "p": 11,
+          "c": 56,
+          "f": 2,
+          "src": "mybxd4o66xt3z0"
+        },
+        {
+          "n": "Salada verde com pimentão e tomate (1 porção) [est.]",
+          "k": 20,
+          "p": 1,
+          "c": 4,
+          "f": 0,
+          "src": "mybxd4o66xt3z0"
         }
       ]
     }
@@ -6774,10 +6816,10 @@
       "f": 73
     },
     "2026-12-31": {
-      "k": 979,
-      "p": 54,
-      "c": 90,
-      "f": 44
+      "k": 1963,
+      "p": 133,
+      "c": 235,
+      "f": 53
     }
   },
   "avaliacoesProf": [
@@ -8279,6 +8321,19 @@
       "d": "2026-12-31",
       "slot": null,
       "k": 0
+    },
+    "mybxd4o66xt3z0": {
+      "d": "2026-12-31",
+      "slot": "almoco",
+      "k": 600,
+      "obs": "Contei a massa como 180 g cozidos, porque não ficou claro o tipo. A salada de 'um pouco' estimei como 1 porção.",
+      "tudo": {}
+    },
+    "mybxdzkvxxap5q": {
+      "d": "2026-12-31",
+      "slot": "lt",
+      "k": 384,
+      "obs": "Estimei 6 long necks de 355 ml e meia garrafa de vinho. O álcool não conta na soma de macros, então o vinho ficou baixo."
     }
   },
   "habitos": {
