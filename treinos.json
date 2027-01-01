@@ -3618,10 +3618,40 @@
       "tudo": true,
       "recebido": "2027-01-01T16:58",
       "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myd90pww1t1k3l",
+      "d": "2027-01-01",
+      "k": "agua",
+      "ml": 500,
+      "h": "14:10",
+      "recebido": "2027-01-01T17:10",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myd90qafxdgwbn",
+      "d": "2027-01-01",
+      "k": "agua",
+      "ml": 500,
+      "h": "14:10",
+      "recebido": "2027-01-01T17:10",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myd91har02i87x",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T14:10",
+      "texto": "Não irei treinar hoje pois academia está fechada",
+      "tudo": true,
+      "recebido": "2027-01-01T17:10",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798822721
+  "ultimoRelay": 1798823455
 }

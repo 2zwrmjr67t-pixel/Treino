@@ -8483,6 +8483,16 @@
           "Logo não teremos esses dados"
         ]
       }
+    },
+    "myd90pww1t1k3l": {
+      "d": "2027-01-01",
+      "slot": null,
+      "k": 0
+    },
+    "myd90qafxdgwbn": {
+      "d": "2027-01-01",
+      "slot": null,
+      "k": 0
     }
   },
   "habitos": {
@@ -8716,6 +8726,18 @@
         "k": "sintoma",
         "txt": "ronco agudo na primeira hora de sono relatada por minha filha",
         "src": "myd8lqlfwzptdk"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "14:10",
+        "src": "myd90pww1t1k3l"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "14:10",
+        "src": "myd90qafxdgwbn"
       }
     ]
   },
