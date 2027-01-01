@@ -3658,10 +3658,60 @@
       "tudo": true,
       "recebido": "2027-01-01T22:12",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mydmxeuqo9p3eu",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T20:39",
+      "texto": "Jantei yakisoba com 170g de frango e ao todo 450g",
+      "tudo": true,
+      "recebido": "2027-01-01T23:39",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "mydn0zledkjjpa",
+      "ref": "mydjt8sforj6ht",
+      "d": "2027-01-01",
+      "slot": "lt",
+      "n": "Pão de forma (14 fatias) [est.]",
+      "recebido": "2027-01-01T23:42",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mydn15c685sbpf",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T20:42",
+      "texto": "À tarde foram cinco fatias de pão de forma",
+      "tudo": true,
+      "recebido": "2027-01-01T23:42",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "mydn1iuxebrma3",
+      "d": "2027-01-01",
+      "k": "agua",
+      "ml": 500,
+      "h": "20:42",
+      "recebido": "2027-01-01T23:42",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "mydn1jckzpx4sc",
+      "d": "2027-01-01",
+      "k": "agua",
+      "ml": 500,
+      "h": "20:42",
+      "recebido": "2027-01-01T23:42",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798841547
+  "ultimoRelay": 1798846977
 }

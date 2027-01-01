@@ -6185,14 +6185,6 @@
       ],
       "lt": [
         {
-          "n": "Pão de forma (14 fatias) [est.]",
-          "k": 910,
-          "p": 28,
-          "c": 168,
-          "f": 14,
-          "src": "mydjt8sforj6ht"
-        },
-        {
           "n": "Presunto (2 fatias) [est.]",
           "k": 29,
           "p": 5,
@@ -6960,10 +6952,10 @@
       "f": 104
     },
     "2027-01-01": {
-      "k": 2328,
-      "p": 95,
-      "c": 307,
-      "f": 78
+      "k": 1418,
+      "p": 67,
+      "c": 139,
+      "f": 64
     }
   },
   "avaliacoesProf": [
@@ -8548,6 +8540,21 @@
       "k": 1131,
       "obs": "Contei 14 fatias de pão (5 + 4 + 5, como você falou), a 65 kcal cada, como pão de forma [est.]. Se foram menos, me avise. Nata e doce de leite: usei 5 g e 20 g.",
       "tudo": {}
+    },
+    "mydn0zledkjjpa": {
+      "d": "2027-01-01",
+      "slot": "lt",
+      "k": 0
+    },
+    "mydn1iuxebrma3": {
+      "d": "2027-01-01",
+      "slot": null,
+      "k": 0
+    },
+    "mydn1jckzpx4sc": {
+      "d": "2027-01-01",
+      "slot": null,
+      "k": 0
     }
   },
   "habitos": {
@@ -8793,6 +8800,18 @@
         "ml": 500,
         "h": "14:10",
         "src": "myd90qafxdgwbn"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "20:42",
+        "src": "mydn1iuxebrma3"
+      },
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "20:42",
+        "src": "mydn1jckzpx4sc"
       }
     ]
   },
