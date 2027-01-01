@@ -8493,6 +8493,12 @@
       "d": "2027-01-01",
       "slot": null,
       "k": 0
+    },
+    "myd91har02i87x": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "tudo": {}
     }
   },
   "habitos": {
@@ -8756,6 +8762,12 @@
       {
         "txt": "enfim hoje o dia será sem treino",
         "src": "mybezmspafwu87"
+      }
+    ],
+    "2027-01-01": [
+      {
+        "txt": "Não irei treinar hoje pois academia está fechada",
+        "src": "myd91har02i87x"
       }
     ]
   }
