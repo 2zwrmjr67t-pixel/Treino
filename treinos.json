@@ -3608,10 +3608,20 @@
       "tudo": true,
       "recebido": "2027-01-01T16:57",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myd8lqlfwzptdk",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T13:58",
+      "texto": "Noite muito mal dormida, acordei com dor de cabeça, porém não dormi com o Apple Watch e. Logo não teremos esses dados, ronco agudo na primeira hora de sono relatada por minha filha",
+      "tudo": true,
+      "recebido": "2027-01-01T16:58",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798822664
+  "ultimoRelay": 1798822721
 }
