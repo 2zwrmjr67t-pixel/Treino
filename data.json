@@ -6037,14 +6037,6 @@
       ],
       "lt": [
         {
-          "n": "X gaúcho (2 pães de cacetinho, hambúrguer 100 g, queijo) [est.]",
-          "k": 615,
-          "p": 32,
-          "c": 59,
-          "f": 27,
-          "src": "mybf0f48tjx9d3"
-        },
-        {
           "n": "Cerveja long neck (6 × 355 ml) [est.]",
           "k": 352,
           "p": 11,
@@ -6816,10 +6808,10 @@
       "f": 73
     },
     "2026-12-31": {
-      "k": 1963,
-      "p": 133,
-      "c": 235,
-      "f": 53
+      "k": 1348,
+      "p": 101,
+      "c": 176,
+      "f": 26
     }
   },
   "avaliacoesProf": [
@@ -8334,6 +8326,11 @@
       "slot": "lt",
       "k": 384,
       "obs": "Estimei 6 long necks de 355 ml e meia garrafa de vinho. O álcool não conta na soma de macros, então o vinho ficou baixo."
+    },
+    "myd8gg4eh9fhnd": {
+      "d": "2026-12-31",
+      "slot": "lt",
+      "k": 0
     }
   },
   "habitos": {

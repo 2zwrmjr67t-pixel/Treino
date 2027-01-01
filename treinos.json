@@ -3559,10 +3559,59 @@
       "h": "15:57",
       "recebido": "2026-12-31T18:57",
       "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "myd8gg4eh9fhnd",
+      "ref": "mybf0f48tjx9d3",
+      "d": "2026-12-31",
+      "slot": "lt",
+      "n": "X gaúcho (2 pães de cacetinho, hambúrguer 100 g, queijo) [est.]",
+      "recebido": "2027-01-01T16:54",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myd8hw0si43idv",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T13:55",
+      "texto": "Como 200g de costela assada na janta, além de umas 120g de lentilha e outros 150g de carne assada. Sorvete duas bolas e um cone de casquinha",
+      "tudo": true,
+      "recebido": "2027-01-01T16:55",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myd8ixeugm4ylb",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T13:56",
+      "texto": "Café da manhã um pastel de queijo, uma fatia de pão com nata e bolo de coalhada de umas 70g, além de café com leite",
+      "recebido": "2027-01-01T16:56",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myd8jp2iwmy422",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T13:57",
+      "texto": "Almoço hoje carreteiro de carne de churrasco que sobrou, umas 250g e 60g de lentilha além de rúcula e alface",
+      "tudo": true,
+      "recebido": "2027-01-01T16:57",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myd8kizgsywwbk",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T13:57",
+      "texto": "Sobremesa duas bolas de sorvete e casquinha de sorvete",
+      "tudo": true,
+      "recebido": "2027-01-01T16:57",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798743429
+  "ultimoRelay": 1798822664
 }
