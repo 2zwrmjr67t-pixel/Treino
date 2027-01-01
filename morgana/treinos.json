@@ -2829,10 +2829,37 @@
       "texto": "Almoço de ontem: 130g de massa e 130g de frango\n5g de alface",
       "recebido": "2027-01-01T12:31",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mycz3lgr9388c9",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T09:32",
+      "texto": "Lanche da tarde de ontem: 1 fatia de bolo de laranja e um café preto",
+      "recebido": "2027-01-01T12:32",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mycz85f1zpe7wy",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T09:36",
+      "texto": "Janta de ontem: carne assada e 50g de lentilha",
+      "recebido": "2027-01-01T12:36",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mycz96y0n3fr6d",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T09:36",
+      "texto": "Janta de ontem: 60g de sorvete e 20g de pudim",
+      "recebido": "2027-01-01T12:36",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798806693
+  "ultimoRelay": 1798807019
 }
