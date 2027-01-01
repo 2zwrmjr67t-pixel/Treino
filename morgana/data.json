@@ -3585,6 +3585,50 @@
           "src": "mycz96y0n3fr6d"
         }
       ]
+    },
+    "2027-01-01": {
+      "cafe": [
+        {
+          "n": "Café preto (50 ml)",
+          "k": 1,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "mycztni1jklsn5"
+        },
+        {
+          "n": "Café com leite (20 ml)",
+          "k": 12,
+          "p": 1,
+          "c": 1,
+          "f": 0,
+          "src": "mycztni1jklsn5"
+        },
+        {
+          "n": "Pão colonial (2 fatias, 50 g) [est.]",
+          "k": 140,
+          "p": 5,
+          "c": 26,
+          "f": 2,
+          "src": "mycztni1jklsn5"
+        },
+        {
+          "n": "Nata (1 colher de sopa, 15 g) [est.]",
+          "k": 50,
+          "p": 1,
+          "c": 1,
+          "f": 5,
+          "src": "mycztni1jklsn5"
+        },
+        {
+          "n": "Pastel com queijo (30 g)",
+          "k": 84,
+          "p": 2,
+          "c": 10,
+          "f": 4,
+          "src": "mycztni1jklsn5"
+        }
+      ]
     }
   },
   "health": {
@@ -4874,6 +4918,12 @@
       "d": "2026-12-31",
       "slot": "janta",
       "k": 160
+    },
+    "mycztni1jklsn5": {
+      "d": "2027-01-01",
+      "slot": "cafe",
+      "k": 287,
+      "obs": "Contei o pão colonial como 2 fatias de 25 g e a nata como 1 colher de sopa (15 g)."
     }
   },
   "totais": {
@@ -5092,6 +5142,12 @@
       "p": 101,
       "c": 114,
       "f": 45
+    },
+    "2027-01-01": {
+      "k": 287,
+      "p": 9,
+      "c": 38,
+      "f": 11
     }
   },
   "habitos": {
