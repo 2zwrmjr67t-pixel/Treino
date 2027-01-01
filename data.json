@@ -6078,6 +6078,110 @@
           "f": 0,
           "src": "mybxd4o66xt3z0"
         }
+      ],
+      "janta": [
+        {
+          "n": "Costela assada (200 g)",
+          "k": 580,
+          "p": 50,
+          "c": 0,
+          "f": 42,
+          "src": "myd8hw0si43idv"
+        },
+        {
+          "n": "Lentilha cozida (120 g)",
+          "k": 139,
+          "p": 11,
+          "c": 24,
+          "f": 0,
+          "src": "myd8hw0si43idv"
+        },
+        {
+          "n": "Carne assada (150 g) [est.]",
+          "k": 375,
+          "p": 39,
+          "c": 0,
+          "f": 24,
+          "src": "myd8hw0si43idv"
+        },
+        {
+          "n": "Sorvete de 2 bolas (120 g) [est.]",
+          "k": 230,
+          "p": 4,
+          "c": 26,
+          "f": 11,
+          "src": "myd8hw0si43idv"
+        },
+        {
+          "n": "Casquinha de sorvete (1 unidade) [est.]",
+          "k": 35,
+          "p": 1,
+          "c": 6,
+          "f": 1,
+          "src": "myd8hw0si43idv"
+        }
+      ]
+    },
+    "2027-01-01": {
+      "cafe": [
+        {
+          "n": "Pastel de queijo (1 unidade) [est.]",
+          "k": 280,
+          "p": 8,
+          "c": 28,
+          "f": 15,
+          "src": "myd8ixeugm4ylb"
+        },
+        {
+          "n": "Pão com nata (1 fatia) [est.]",
+          "k": 115,
+          "p": 3,
+          "c": 13,
+          "f": 5,
+          "src": "myd8ixeugm4ylb"
+        },
+        {
+          "n": "Bolo de coalhada (70 g)",
+          "k": 232,
+          "p": 5,
+          "c": 35,
+          "f": 8,
+          "src": "myd8ixeugm4ylb"
+        },
+        {
+          "n": "Café com leite (1 xícara, 150 ml) [est.]",
+          "k": 90,
+          "p": 5,
+          "c": 7,
+          "f": 4,
+          "src": "myd8ixeugm4ylb"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Carreteiro de carne (250 g) [est.]",
+          "k": 400,
+          "p": 26,
+          "c": 30,
+          "f": 19,
+          "src": "myd8jp2iwmy422"
+        },
+        {
+          "n": "Lentilha cozida (60 g)",
+          "k": 70,
+          "p": 5,
+          "c": 12,
+          "f": 0,
+          "src": "myd8jp2iwmy422"
+        },
+        {
+          "n": "Rúcula e alface (1 porção) [est.]",
+          "k": 10,
+          "p": 1,
+          "c": 2,
+          "f": 0,
+          "src": "myd8jp2iwmy422"
+        }
       ]
     }
   },
@@ -6808,10 +6912,16 @@
       "f": 73
     },
     "2026-12-31": {
-      "k": 1348,
-      "p": 101,
-      "c": 176,
-      "f": 26
+      "k": 2707,
+      "p": 206,
+      "c": 232,
+      "f": 104
+    },
+    "2027-01-01": {
+      "k": 1197,
+      "p": 53,
+      "c": 127,
+      "f": 51
     }
   },
   "avaliacoesProf": [
@@ -8331,6 +8441,48 @@
       "d": "2026-12-31",
       "slot": "lt",
       "k": 0
+    },
+    "myd8hw0si43idv": {
+      "d": "2026-12-31",
+      "slot": "janta",
+      "k": 1359,
+      "obs": "Lancei no jantar de ontem (31/12), porque o jantar ainda não tinha acontecido quando você ditou. Estimei a carne e o sorvete pelo tamanho.",
+      "tudo": {}
+    },
+    "myd8ixeugm4ylb": {
+      "d": "2027-01-01",
+      "slot": "cafe",
+      "k": 717,
+      "obs": "Estimei o pastel de queijo como 1 unidade e o pão com nata como 1 fatia."
+    },
+    "myd8jp2iwmy422": {
+      "d": "2027-01-01",
+      "slot": "almoco",
+      "k": 480,
+      "obs": "Estimei o carreteiro como arroz com a carne que sobrou. Rúcula e alface sem peso: usei 1 porção.",
+      "tudo": {}
+    },
+    "myd8kizgsywwbk": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "obs": "Parece o mesmo sorvete do jantar de ontem, então não lancei de novo. Se foi outro, me avise.",
+      "tudo": {
+        "repetido": [
+          "Sobremesa duas bolas de sorvete e casquinha de sorvete"
+        ]
+      }
+    },
+    "myd8lqlfwzptdk": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "tudo": {
+        "sem": [
+          "porém não dormi com o Apple Watch e",
+          "Logo não teremos esses dados"
+        ]
+      }
     }
   },
   "habitos": {
@@ -8543,6 +8695,27 @@
         "ml": 500,
         "h": "15:57",
         "src": "mybxe4l7lb6cs1"
+      }
+    ],
+    "2027-01-01": [
+      {
+        "k": "cafe",
+        "src": "myd8ixeugm4ylb"
+      },
+      {
+        "k": "sono",
+        "nota": "mal",
+        "src": "myd8lqlfwzptdk"
+      },
+      {
+        "k": "dor",
+        "txt": "dor de cabeça",
+        "src": "myd8lqlfwzptdk"
+      },
+      {
+        "k": "sintoma",
+        "txt": "ronco agudo na primeira hora de sono relatada por minha filha",
+        "src": "myd8lqlfwzptdk"
       }
     ]
   },
