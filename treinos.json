@@ -3648,10 +3648,20 @@
       "tudo": true,
       "recebido": "2027-01-01T17:10",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mydjt8sforj6ht",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T19:12",
+      "texto": "Comi cinco fatias de pão quatro fatias de pão cinco fatias de pão duas fatias de presunto duas de queijo uma colher de chá de sopa de nata e uma colher de sopa de doce de leite à tarde",
+      "tudo": true,
+      "recebido": "2027-01-01T22:12",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798823455
+  "ultimoRelay": 1798841547
 }
