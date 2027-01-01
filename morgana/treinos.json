@@ -2811,10 +2811,28 @@
       "texto": "Café de manhã: 20ml de café com leite e 60ml de café preto",
       "recebido": "2026-12-31T10:28",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mycz1ikec1rgcl",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T09:31",
+      "texto": "Lanche da manhã de ontem: chimarrão 700ml",
+      "recebido": "2027-01-01T12:31",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mycz282b4gtuih",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T09:31",
+      "texto": "Almoço de ontem: 130g de massa e 130g de frango\n5g de alface",
+      "recebido": "2027-01-01T12:31",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798712898
+  "ultimoRelay": 1798806693
 }
