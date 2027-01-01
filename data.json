@@ -6215,6 +6215,32 @@
           "c": 12,
           "f": 1,
           "src": "mydjt8sforj6ht"
+        },
+        {
+          "n": "Pão de forma (5 fatias) [est.]",
+          "k": 324,
+          "p": 12,
+          "c": 60,
+          "f": 4,
+          "src": "mydn15c685sbpf"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Frango grelhado (170 g)",
+          "k": 275,
+          "p": 53,
+          "c": 0,
+          "f": 7,
+          "src": "mydmxeuqo9p3eu"
+        },
+        {
+          "n": "Yakisoba, massa com legumes (280 g) [est.]",
+          "k": 461,
+          "p": 17,
+          "c": 87,
+          "f": 5,
+          "src": "mydmxeuqo9p3eu"
         }
       ]
     }
@@ -6952,10 +6978,10 @@
       "f": 104
     },
     "2027-01-01": {
-      "k": 1418,
-      "p": 67,
-      "c": 139,
-      "f": 64
+      "k": 2478,
+      "p": 149,
+      "c": 286,
+      "f": 80
     }
   },
   "avaliacoesProf": [
@@ -8555,6 +8581,20 @@
       "d": "2027-01-01",
       "slot": null,
       "k": 0
+    },
+    "mydmxeuqo9p3eu": {
+      "d": "2027-01-01",
+      "slot": "janta",
+      "k": 736,
+      "obs": "Estimei o yakisoba como 450 g no total: 170 g de frango e 280 g de massa com legumes.",
+      "tudo": {}
+    },
+    "mydn15c685sbpf": {
+      "d": "2027-01-01",
+      "slot": "lt",
+      "k": 324,
+      "obs": "Estimei cada fatia de pão de forma em cerca de 65 kcal.",
+      "tudo": {}
     }
   },
   "habitos": {

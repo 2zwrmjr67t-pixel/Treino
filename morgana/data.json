@@ -3628,6 +3628,84 @@
           "f": 4,
           "src": "mycztni1jklsn5"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Arroz carreteiro (100 g) [est.]",
+          "k": 161,
+          "p": 7,
+          "c": 22,
+          "f": 5,
+          "src": "mydmi0hc1482nm"
+        },
+        {
+          "n": "Lentilha cozida (20 g)",
+          "k": 23,
+          "p": 2,
+          "c": 4,
+          "f": 0,
+          "src": "mydmi0hc1482nm"
+        },
+        {
+          "n": "Pudim (15 g)",
+          "k": 27,
+          "p": 1,
+          "c": 6,
+          "f": 0,
+          "src": "mydmi0hc1482nm"
+        }
+      ],
+      "lt": [
+        {
+          "n": "Pão colonial (1 fatia, 30 g)",
+          "k": 84,
+          "p": 3,
+          "c": 15,
+          "f": 1,
+          "src": "mydmkfqjw03f3n"
+        },
+        {
+          "n": "Presunto (1 fatia) [est.]",
+          "k": 21,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "mydmkfqjw03f3n"
+        },
+        {
+          "n": "Queijo (1 fatia) [est.]",
+          "k": 61,
+          "p": 4,
+          "c": 0,
+          "f": 5,
+          "src": "mydmkfqjw03f3n"
+        },
+        {
+          "n": "Doce de leite (10 g)",
+          "k": 33,
+          "p": 0,
+          "c": 6,
+          "f": 1,
+          "src": "mydmkfqjw03f3n"
+        }
+      ],
+      "janta": [
+        {
+          "n": "Frango grelhado (100 g)",
+          "k": 165,
+          "p": 31,
+          "c": 0,
+          "f": 4,
+          "src": "mydmlbmvenhghp"
+        },
+        {
+          "n": "Yakisoba, massa com legumes (150 g) [est.]",
+          "k": 236,
+          "p": 9,
+          "c": 46,
+          "f": 2,
+          "src": "mydmlbmvenhghp"
+        }
       ]
     }
   },
@@ -4924,6 +5002,23 @@
       "slot": "cafe",
       "k": 287,
       "obs": "Contei o pão colonial como 2 fatias de 25 g e a nata como 1 colher de sopa (15 g)."
+    },
+    "mydmi0hc1482nm": {
+      "d": "2027-01-01",
+      "slot": "almoco",
+      "k": 211,
+      "obs": "Estimei o arroz carreteiro como arroz com carne, sem receita informada."
+    },
+    "mydmkfqjw03f3n": {
+      "d": "2027-01-01",
+      "slot": "lt",
+      "k": 199
+    },
+    "mydmlbmvenhghp": {
+      "d": "2027-01-01",
+      "slot": "janta",
+      "k": 401,
+      "obs": "Estimei a massa do yakisoba em 150 g com legumes, porque a quantidade não veio."
     }
   },
   "totais": {
@@ -5144,10 +5239,10 @@
       "f": 45
     },
     "2027-01-01": {
-      "k": 287,
-      "p": 9,
-      "c": 38,
-      "f": 11
+      "k": 1098,
+      "p": 69,
+      "c": 137,
+      "f": 30
     }
   },
   "habitos": {
