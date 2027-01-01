@@ -2856,10 +2856,19 @@
       "texto": "Janta de ontem: 60g de sorvete e 20g de pudim",
       "recebido": "2027-01-01T12:36",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mycztni1jklsn5",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T09:52",
+      "texto": "Café da manhã hoje: 50ml de café preto, 20ml de café com leite, 2 fatias de pão colonial com nata e 30g de pastel com queijo.",
+      "recebido": "2027-01-01T12:52",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798807019
+  "ultimoRelay": 1798807973
 }
