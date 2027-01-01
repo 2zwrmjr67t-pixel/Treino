@@ -2874,10 +2874,28 @@
       "texto": "Almoço hoje: 100g arroz carreteiro e 20g de lentilha, \n15g de pudim",
       "recebido": "2027-01-01T23:27",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mydmkfqjw03f3n",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T20:29",
+      "texto": "Lanche da tarde hoje: uma fatia de pão colonial, uma fatia de presunto e uma fatia de queijo, 30g de pão e 10g de doce de leite",
+      "recebido": "2027-01-01T23:29",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "mydmlbmvenhghp",
+      "d": "2027-01-01",
+      "ts": "2027-01-01T20:30",
+      "texto": "Janta hoje: yakisoba de frango (100g de frango)",
+      "recebido": "2027-01-01T23:30",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798846062
+  "ultimoRelay": 1798846216
 }
