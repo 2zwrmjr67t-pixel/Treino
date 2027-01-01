@@ -6182,6 +6182,48 @@
           "f": 0,
           "src": "myd8jp2iwmy422"
         }
+      ],
+      "lt": [
+        {
+          "n": "Pão de forma (14 fatias) [est.]",
+          "k": 910,
+          "p": 28,
+          "c": 168,
+          "f": 14,
+          "src": "mydjt8sforj6ht"
+        },
+        {
+          "n": "Presunto (2 fatias) [est.]",
+          "k": 29,
+          "p": 5,
+          "c": 0,
+          "f": 1,
+          "src": "mydjt8sforj6ht"
+        },
+        {
+          "n": "Queijo (2 fatias) [est.]",
+          "k": 122,
+          "p": 8,
+          "c": 0,
+          "f": 10,
+          "src": "mydjt8sforj6ht"
+        },
+        {
+          "n": "Nata (1 colher de chá, 5 g) [est.]",
+          "k": 9,
+          "p": 0,
+          "c": 0,
+          "f": 1,
+          "src": "mydjt8sforj6ht"
+        },
+        {
+          "n": "Doce de leite (1 colher de sopa, 20 g) [est.]",
+          "k": 61,
+          "p": 1,
+          "c": 12,
+          "f": 1,
+          "src": "mydjt8sforj6ht"
+        }
       ]
     }
   },
@@ -6918,10 +6960,10 @@
       "f": 104
     },
     "2027-01-01": {
-      "k": 1197,
-      "p": 53,
-      "c": 127,
-      "f": 51
+      "k": 2328,
+      "p": 95,
+      "c": 307,
+      "f": 78
     }
   },
   "avaliacoesProf": [
@@ -8498,6 +8540,13 @@
       "d": null,
       "slot": null,
       "k": 0,
+      "tudo": {}
+    },
+    "mydjt8sforj6ht": {
+      "d": "2027-01-01",
+      "slot": "lt",
+      "k": 1131,
+      "obs": "Contei 14 fatias de pão (5 + 4 + 5, como você falou), a 65 kcal cada, como pão de forma [est.]. Se foram menos, me avise. Nata e doce de leite: usei 5 g e 20 g.",
       "tudo": {}
     }
   },
