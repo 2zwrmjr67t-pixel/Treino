@@ -3707,6 +3707,42 @@
           "src": "mydmlbmvenhghp"
         }
       ]
+    },
+    "2027-01-02": {
+      "cafe": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop)",
+          "k": 254,
+          "p": 25,
+          "c": 36,
+          "f": 2,
+          "src": "myenn6noj9q79q"
+        },
+        {
+          "n": "Pão de forma (1 fatia) [est.]",
+          "k": 65,
+          "p": 2,
+          "c": 12,
+          "f": 1,
+          "src": "myennf9lcon97i"
+        },
+        {
+          "n": "Queijo (1 fatia, 20 g) [est.]",
+          "k": 70,
+          "p": 5,
+          "c": 1,
+          "f": 5,
+          "src": "myennfppl3s90j"
+        },
+        {
+          "n": "Presunto (1 fatia) [est.]",
+          "k": 21,
+          "p": 3,
+          "c": 0,
+          "f": 1,
+          "src": "myennh3fulgloy"
+        }
+      ]
     }
   },
   "health": {
@@ -5035,6 +5071,36 @@
       "slot": null,
       "k": 0,
       "tudo": {}
+    },
+    "myenmwiub4d2y8": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 254
+    },
+    "myenn0z6g7dr93": {
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "k": 0
+    },
+    "myenn6noj9q79q": {
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "k": 254
+    },
+    "myennf9lcon97i": {
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "k": 65
+    },
+    "myennfppl3s90j": {
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "k": 70
+    },
+    "myennh3fulgloy": {
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "k": 21
     }
   },
   "totais": {
@@ -5259,6 +5325,12 @@
       "p": 69,
       "c": 137,
       "f": 30
+    },
+    "2027-01-02": {
+      "k": 410,
+      "p": 35,
+      "c": 49,
+      "f": 9
     }
   },
   "habitos": {

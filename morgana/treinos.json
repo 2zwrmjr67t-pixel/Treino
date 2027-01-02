@@ -2911,10 +2911,103 @@
       "tudo": true,
       "recebido": "2027-01-02T11:36",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myenmwiub4d2y8",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop)",
+      "k": 254,
+      "p": 25,
+      "c": 36,
+      "f": 2,
+      "recebido": "2027-01-02T16:47",
+      "via": "reserva"
+    },
+    {
+      "t": "remover",
+      "id": "myenn0z6g7dr93",
+      "ref": "myenmwiub4d2y8",
+      "d": "2026-12-29",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop)",
+      "recebido": "2027-01-02T16:47",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myenn6noj9q79q",
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop)",
+      "k": 254,
+      "p": 25,
+      "c": 36,
+      "f": 2,
+      "recebido": "2027-01-02T16:47",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myennf9lcon97i",
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "n": "Pão de forma (1 fatia) [est.]",
+      "k": 65,
+      "p": 2,
+      "c": 12,
+      "f": 1,
+      "recebido": "2027-01-02T16:47",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myennfppl3s90j",
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "n": "Queijo (1 fatia, 20 g) [est.]",
+      "k": 70,
+      "p": 5,
+      "c": 1,
+      "f": 5,
+      "recebido": "2027-01-02T16:47",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myennh3fulgloy",
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "n": "Presunto (1 fatia) [est.]",
+      "k": 21,
+      "p": 3,
+      "c": 0,
+      "f": 1,
+      "recebido": "2027-01-02T16:47",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myennwosuksf1o",
+      "d": "2027-01-02",
+      "ts": "2027-01-02T13:48",
+      "texto": "Café da manhã: café preto",
+      "recebido": "2027-01-02T16:48",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myenop6jdwp3hl",
+      "d": "2027-01-02",
+      "ts": "2027-01-02T13:48",
+      "texto": "Almoço: 90g de batata doce cozida e 130g de carne moída de primeiro misturado com carne moída de segunda",
+      "recebido": "2027-01-02T16:48",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798889766
+  "ultimoRelay": 1798908519
 }
