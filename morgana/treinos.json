@@ -2901,10 +2901,20 @@
       "cintura": 84.0,
       "recebido": "2027-01-02T10:21",
       "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myeciqia1h7z1l",
+      "d": "2027-01-02",
+      "ts": "2027-01-02T08:36",
+      "texto": "Hoje o treino foi elíptico 21 minutos e cinco minutos de esteira coloquei o esforço como moderado, pois de uma avaliação apliquei a nota 4, sendo que uma visão de 1 a 10 no quadro geral.",
+      "tudo": true,
+      "recebido": "2027-01-02T11:36",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798885285
+  "ultimoRelay": 1798889766
 }
