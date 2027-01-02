@@ -6279,6 +6279,38 @@
           "c": 12,
           "f": 7,
           "src": "myem7z1qne6npg"
+        },
+        {
+          "n": "Arroz branco cozido (230 g)",
+          "k": 294,
+          "p": 7,
+          "c": 64,
+          "f": 0,
+          "src": "myem8cyvqdpncx"
+        },
+        {
+          "n": "Feijão cozido (60 g)",
+          "k": 46,
+          "p": 3,
+          "c": 8,
+          "f": 0,
+          "src": "myem8cyvqdpncx"
+        },
+        {
+          "n": "Batata-doce cozida (70 g)",
+          "k": 60,
+          "p": 1,
+          "c": 14,
+          "f": 0,
+          "src": "myem8cyvqdpncx"
+        },
+        {
+          "n": "Carne moída de primeira com segunda (200 g)",
+          "k": 478,
+          "p": 52,
+          "c": 0,
+          "f": 30,
+          "src": "myem8cyvqdpncx"
         }
       ]
     }
@@ -7026,10 +7058,10 @@
       "f": 80
     },
     "2027-01-02": {
-      "k": 976,
-      "p": 73,
-      "c": 121,
-      "f": 19
+      "k": 1854,
+      "p": 136,
+      "c": 207,
+      "f": 49
     }
   },
   "avaliacoesProf": [
@@ -8697,6 +8729,12 @@
       "d": "2027-01-02",
       "slot": "almoco",
       "k": 160
+    },
+    "myem8cyvqdpncx": {
+      "d": "2027-01-02",
+      "slot": "almoco",
+      "k": 878,
+      "obs": "Supus arroz, feijão e batata-doce cozidos, e a carne moída já cozida."
     }
   },
   "habitos": {
