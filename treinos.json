@@ -3718,10 +3718,158 @@
       "tudo": true,
       "recebido": "2027-01-02T10:22",
       "via": "reserva"
+    },
+    {
+      "t": "treino",
+      "id": "myec2v83dx81pq",
+      "d": "2027-01-02",
+      "dia": "Costas",
+      "ini": "08:01",
+      "dur": 23.0,
+      "ex": [
+        [
+          "Puxada articulada pegada aberta (anilhas",
+          80.0,
+          1,
+          "pulldown",
+          [
+            [
+              80.0,
+              12
+            ],
+            [
+              80.0,
+              10
+            ],
+            [
+              80.0,
+              12
+            ],
+            [
+              80.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Remada articulada com apoio peitoral (an",
+          80.0,
+          1,
+          "row",
+          [
+            [
+              80.0,
+              10
+            ],
+            [
+              80.0,
+              10
+            ],
+            [
+              80.0,
+              10
+            ],
+            [
+              80.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Remada polia baixa pegada neutra",
+          70.0,
+          1,
+          "rowlow",
+          [
+            [
+              70.0,
+              9
+            ],
+            [
+              60.0,
+              12
+            ],
+            [
+              60.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Rosca direta barra EZ",
+          34.0,
+          1,
+          "rosca",
+          [
+            [
+              34.0,
+              8
+            ],
+            [
+              34.0,
+              10
+            ],
+            [
+              34.0,
+              10
+            ]
+          ]
+        ],
+        [
+          "Rosca martelo simultânea",
+          20.0,
+          1,
+          "martelo",
+          [
+            [
+              20.0,
+              12
+            ],
+            [
+              20.0,
+              12
+            ],
+            [
+              20.0,
+              12
+            ]
+          ]
+        ]
+      ],
+      "esf": 3,
+      "recebido": "2027-01-02T11:23",
+      "via": "reserva"
+    },
+    {
+      "t": "nota",
+      "id": "myec3lgqq2mft7",
+      "d": "2027-01-02",
+      "txt": "Acabei reduzindo carga em todos os exercícios pra fazer eu não dormi bem e estou com desconforto no ponto gatilho das costas",
+      "recebido": "2027-01-02T11:24",
+      "via": "reserva"
+    },
+    {
+      "t": "habito",
+      "id": "myec3slyii1pql",
+      "d": "2027-01-02",
+      "k": "agua",
+      "ml": 500,
+      "h": "08:24",
+      "recebido": "2027-01-02T11:24",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myec4ay2slqhx6",
+      "d": "2027-01-02",
+      "ts": "2027-01-02T08:24",
+      "texto": "Shake pré sem banana que não tinha, além de uma colher de doce de leite no pré treino",
+      "recebido": "2027-01-02T11:24",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798885371
+  "ultimoRelay": 1798889092
 }

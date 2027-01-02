@@ -7192,6 +7192,10 @@
     "2026-12-30": {
       "musc": "Ombros",
       "esforco": 3
+    },
+    "2027-01-02": {
+      "musc": "Costas",
+      "esforco": 3
     }
   },
   "exames": [
@@ -8618,6 +8622,21 @@
           }
         ]
       }
+    },
+    "myec2v83dx81pq": {
+      "d": "2027-01-02",
+      "slot": null,
+      "k": 0
+    },
+    "myec3lgqq2mft7": {
+      "d": "2027-01-02",
+      "slot": null,
+      "k": 0
+    },
+    "myec3slyii1pql": {
+      "d": "2027-01-02",
+      "slot": null,
+      "k": 0
     }
   },
   "habitos": {
@@ -8876,6 +8895,14 @@
         "h": "20:42",
         "src": "mydn1jckzpx4sc"
       }
+    ],
+    "2027-01-02": [
+      {
+        "k": "agua",
+        "ml": 500,
+        "h": "08:24",
+        "src": "myec3slyii1pql"
+      }
     ]
   },
   "notas": {
@@ -8899,6 +8926,12 @@
       {
         "txt": "Não irei treinar hoje pois academia está fechada",
         "src": "myd91har02i87x"
+      }
+    ],
+    "2027-01-02": [
+      {
+        "txt": "Acabei reduzindo carga em todos os exercícios pra fazer eu não dormi bem e estou com desconforto no ponto gatilho das costas",
+        "src": "myec3lgqq2mft7"
       }
     ]
   }
