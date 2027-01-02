@@ -3764,6 +3764,11 @@
       "peso": 61.55,
       "cintura": 83.0,
       "fonte": "app"
+    },
+    "2027-01-02": {
+      "peso": 62.3,
+      "cintura": 84.0,
+      "fonte": "app"
     }
   },
   "dobras": [
@@ -5019,6 +5024,11 @@
       "slot": "janta",
       "k": 401,
       "obs": "Estimei a massa do yakisoba em 150 g com legumes, porque a quantidade não veio."
+    },
+    "mye9uoe1rgbpkl": {
+      "d": "2027-01-02",
+      "slot": null,
+      "k": 0
     }
   },
   "totais": {

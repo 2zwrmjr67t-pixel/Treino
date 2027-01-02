@@ -2892,10 +2892,19 @@
       "texto": "Janta hoje: yakisoba de frango (100g de frango)",
       "recebido": "2027-01-01T23:30",
       "via": "reserva"
+    },
+    {
+      "t": "medida",
+      "id": "mye9uoe1rgbpkl",
+      "d": "2027-01-02",
+      "peso": 62.3,
+      "cintura": 84.0,
+      "recebido": "2027-01-02T10:21",
+      "via": "reserva"
     }
   ],
   "ultimoId": "C1MixBoZyxXj",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798846216
+  "ultimoRelay": 1798885285
 }
