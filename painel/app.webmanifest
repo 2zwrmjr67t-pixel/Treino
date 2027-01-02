@@ -1,0 +1,12 @@
+{
+  "name": "Performance Control",
+  "short_name": "Performance Control",
+  "lang": "pt-BR",
+  "id": "/Treino/painel/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0c0a",
+  "theme_color": "#0d0c0a",
+  "icons": [{ "src": "../icon.png", "sizes": "180x180", "type": "image/png" }]
+}
