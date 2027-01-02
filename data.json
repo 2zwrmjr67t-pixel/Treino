@@ -6552,6 +6552,10 @@
     "2026-12-30": {
       "peso": 77.9,
       "fonte": "app"
+    },
+    "2027-01-02": {
+      "peso": 78.75,
+      "fonte": "ditado"
     }
   },
   "healthWeekly": {
@@ -8595,6 +8599,25 @@
       "k": 324,
       "obs": "Estimei cada fatia de pão de forma em cerca de 65 kcal.",
       "tudo": {}
+    },
+    "mye9wje276c8bt": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "tudo": {
+        "medidas": [
+          {
+            "d": "2027-01-02",
+            "peso": 78.75,
+            "antes": {
+              "peso": 77.9
+            },
+            "era": {
+              "peso": null
+            }
+          }
+        ]
+      }
     }
   },
   "habitos": {
