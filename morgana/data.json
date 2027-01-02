@@ -3741,6 +3741,32 @@
           "c": 0,
           "f": 1,
           "src": "myennh3fulgloy"
+        },
+        {
+          "n": "Café preto (50 ml)",
+          "k": 1,
+          "p": 0,
+          "c": 0,
+          "f": 0,
+          "src": "myennwosuksf1o"
+        }
+      ],
+      "almoco": [
+        {
+          "n": "Batata doce cozida (90 g)",
+          "k": 77,
+          "p": 1,
+          "c": 18,
+          "f": 0,
+          "src": "myenop6jdwp3hl"
+        },
+        {
+          "n": "Carne moída, primeira e segunda misturadas (130 g) [est.]",
+          "k": 286,
+          "p": 26,
+          "c": 0,
+          "f": 20,
+          "src": "myenop6jdwp3hl"
         }
       ]
     }
@@ -5101,6 +5127,17 @@
       "d": "2027-01-02",
       "slot": "cafe",
       "k": 21
+    },
+    "myennwosuksf1o": {
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "k": 1
+    },
+    "myenop6jdwp3hl": {
+      "d": "2027-01-02",
+      "slot": "almoco",
+      "k": 363,
+      "obs": "Não informou a proporção das duas carnes moídas; estimei como carne moída mista."
     }
   },
   "totais": {
@@ -5327,10 +5364,10 @@
       "f": 30
     },
     "2027-01-02": {
-      "k": 410,
-      "p": 35,
-      "c": 49,
-      "f": 9
+      "k": 774,
+      "p": 62,
+      "c": 67,
+      "f": 29
     }
   },
   "habitos": {
