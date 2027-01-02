@@ -3866,10 +3866,45 @@
       "texto": "Shake pré sem banana que não tinha, além de uma colher de doce de leite no pré treino",
       "recebido": "2027-01-02T11:24",
       "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myem7ynwsfaw7r",
+      "d": "2027-01-02",
+      "slot": "almoco",
+      "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+      "k": 481,
+      "p": 33,
+      "c": 69,
+      "f": 6,
+      "recebido": "2027-01-02T16:07",
+      "via": "reserva"
+    },
+    {
+      "t": "refeicao",
+      "id": "myem7z1qne6npg",
+      "d": "2027-01-02",
+      "slot": "almoco",
+      "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+      "k": 160,
+      "p": 11,
+      "c": 12,
+      "f": 7,
+      "recebido": "2027-01-02T16:07",
+      "via": "reserva"
+    },
+    {
+      "t": "dieta",
+      "id": "myem8cyvqdpncx",
+      "d": "2027-01-02",
+      "ts": "2027-01-02T13:07",
+      "texto": "Almoço foram 230 g de arroz 60 de feijão 70 de batata-doce e 200 g de carne moída de primeira com segunda",
+      "recebido": "2027-01-02T16:07",
+      "via": "reserva"
     }
   ],
   "ultimoId": "iwkASHzM1uOn",
   "ultimoTeste": "2026-12-17T01:00",
   "ultimoTesteId": "teste-49946306116",
-  "ultimoRelay": 1798889092
+  "ultimoRelay": 1798906077
 }

@@ -6262,6 +6262,24 @@
           "f": 2,
           "src": "myec4ay2slqhx6"
         }
+      ],
+      "almoco": [
+        {
+          "n": "Shake (água de coco 200 ml, banana, whey 1 scoop, aveia 2 scoops)",
+          "k": 481,
+          "p": 33,
+          "c": 69,
+          "f": 6,
+          "src": "myem7ynwsfaw7r"
+        },
+        {
+          "n": "Pão de forma 1 fatia + presunto 2 fatias + queijo 1 fatia",
+          "k": 160,
+          "p": 11,
+          "c": 12,
+          "f": 7,
+          "src": "myem7z1qne6npg"
+        }
       ]
     }
   },
@@ -7008,10 +7026,10 @@
       "f": 80
     },
     "2027-01-02": {
-      "k": 335,
-      "p": 29,
-      "c": 40,
-      "f": 6
+      "k": 976,
+      "p": 73,
+      "c": 121,
+      "f": 19
     }
   },
   "avaliacoesProf": [
@@ -8669,6 +8687,16 @@
       "slot": "cafe",
       "k": 335,
       "obs": "Contei o doce de leite como 1 colher de sopa (20 g)."
+    },
+    "myem7ynwsfaw7r": {
+      "d": "2027-01-02",
+      "slot": "almoco",
+      "k": 481
+    },
+    "myem7z1qne6npg": {
+      "d": "2027-01-02",
+      "slot": "almoco",
+      "k": 160
     }
   },
   "habitos": {
