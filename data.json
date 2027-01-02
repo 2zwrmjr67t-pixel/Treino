@@ -6243,6 +6243,26 @@
           "src": "mydmxeuqo9p3eu"
         }
       ]
+    },
+    "2027-01-02": {
+      "cafe": [
+        {
+          "n": "Shake pré sem banana (água de coco 200 ml, 1 scoop whey, 1 scoop aveia, 3 g creatina)",
+          "k": 274,
+          "p": 28,
+          "c": 29,
+          "f": 4,
+          "src": "myec4ay2slqhx6"
+        },
+        {
+          "n": "Doce de leite (1 colher de sopa, 20 g) [est.]",
+          "k": 61,
+          "p": 1,
+          "c": 11,
+          "f": 2,
+          "src": "myec4ay2slqhx6"
+        }
+      ]
     }
   },
   "dobras": [
@@ -6986,6 +7006,12 @@
       "p": 149,
       "c": 286,
       "f": 80
+    },
+    "2027-01-02": {
+      "k": 335,
+      "p": 29,
+      "c": 40,
+      "f": 6
     }
   },
   "avaliacoesProf": [
@@ -8637,6 +8663,12 @@
       "d": "2027-01-02",
       "slot": null,
       "k": 0
+    },
+    "myec4ay2slqhx6": {
+      "d": "2027-01-02",
+      "slot": "cafe",
+      "k": 335,
+      "obs": "Contei o doce de leite como 1 colher de sopa (20 g)."
     }
   },
   "habitos": {

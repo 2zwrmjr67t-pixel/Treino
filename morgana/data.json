@@ -5029,6 +5029,12 @@
       "d": "2027-01-02",
       "slot": null,
       "k": 0
+    },
+    "myeciqia1h7z1l": {
+      "d": null,
+      "slot": null,
+      "k": 0,
+      "tudo": {}
     }
   },
   "totais": {
@@ -5315,6 +5321,12 @@
       {
         "txt": "Hoje foi cardio, fiz uma caminhada acelerada, no qual já deu para transpirar, situação que não ocorre geralmente. O objetivo principal era correr, porém estou me sentido pesada.",
         "src": "my9z1w8tqryo0z"
+      }
+    ],
+    "2027-01-02": [
+      {
+        "txt": "Hoje o treino foi elíptico 21 minutos e cinco minutos de esteira coloquei o esforço como moderado, pois de uma avaliação apliquei a nota 4, sendo que uma visão de 1 a 10 no quadro geral",
+        "src": "myeciqia1h7z1l"
       }
     ]
   }
